@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/6775cd1c-f5db-497d-a3fa-2e5c9c13f64a>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 88152d8f-6940-4274-95c3-94bb69e07366
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 88152d8f-6940-4274-95c3-94bb69e07366
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 170d55ec-bd92-417e-bd8d-7282ec13ce93
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/170d55ec-bd92-417e-bd8d-7282ec13ce93>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: f850d916-9ddc-4877-afe0-1d91de4d1031
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    femaleRoot: false
+    floorAnchor: false
+    maleRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - maleRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      femaleRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      floorAnchor: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input SceneObject maleRoot {\"hint\":\"Wrapper node Skeleton_Male_Root (not the GLB's inner root)\"}"
+    - "// @input SceneObject femaleRoot {\"hint\":\"Wrapper node Skeleton_Female_Root (not the GLB's inner root)\"}"
+    - '// @input SceneObject floorAnchor {"hint":"Floor anchor both skeletons hang from; used to measure floor offset"}'

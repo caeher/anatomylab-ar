@@ -1,0 +1,80 @@
+- !<AssetImportMetadata/33eaf64a-a9b8-4b27-aba9-56b47cecbf51>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> aa5fce33-b8d7-4cec-8ef5-0933587126b4
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> aa5fce33-b8d7-4cec-8ef5-0933587126b4
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8b35539d-d419-4ed7-8086-c12ee6b410aa
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8b35539d-d419-4ed7-8086-c12ee6b410aa>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 85e90136-7008-4b8f-9b77-1b8f54514cd6
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    btnFemale: false
+    btnMale: false
+    btnRegions: false
+    btnReset: false
+    btnSideBySide: false
+    camera: false
+    dockBacking: false
+    dockContent: false
+    dockRoot: false
+    rowActions: false
+    rowModes: false
+    statusLabel: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dockRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dockBacking: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dockContent: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      statusLabel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      rowModes: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      rowActions: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnSideBySide: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnMale: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnFemale: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnReset: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnRegions: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject camera {"hint":"Main camera SceneObject"}'
+    - '// @input SceneObject dockRoot {"hint":"Dock root (toggled as one host: backing + content)"}'
+    - // @input SceneObject dockBacking
+    - // @input SceneObject dockContent
+    - // @input SceneObject statusLabel
+    - // @input SceneObject rowModes
+    - // @input SceneObject rowActions
+    - // @input SceneObject btnSideBySide
+    - // @input SceneObject btnMale
+    - // @input SceneObject btnFemale
+    - // @input SceneObject btnReset
+    - '// @input SceneObject btnRegions {"hint":"Reserved for Milestone 3 (Regions); left disabled"}'

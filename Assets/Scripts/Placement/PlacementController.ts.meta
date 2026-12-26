@@ -1,0 +1,77 @@
+- !<AssetImportMetadata/885551c2-04e4-4058-9045-1a07b82631a1>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 8e9b1da4-40e9-4f1c-8cd3-822d39ca3679
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 8e9b1da4-40e9-4f1c-8cd3-822d39ca3679
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 39381923-85d4-4f81-8614-9d791daf29cd
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/39381923-85d4-4f81-8614-9d791daf29cd>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 713e4662-67f7-4c52-aeb5-1c6698ebf1ae
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    autoConfirmFallbackInEditor: false
+    camera: false
+    debugLogHits: false
+    distanceCm: false
+    fallbackDelaySec: false
+    floorAnchor: false
+    hintText: false
+    maxFloorTiltDeg: false
+    previewFloorYcm: false
+    reticleMaterial: false
+    reticleRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      floorAnchor: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      reticleRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      reticleMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      hintText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      distanceCm: !<float> 240.000000
+      fallbackDelaySec: !<float> 3.000000
+      autoConfirmFallbackInEditor: true
+      previewFloorYcm: !<float> -160.000000
+      maxFloorTiltDeg: !<float> 15.000000
+      debugLogHits: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject camera {"hint":"Main camera SceneObject (Camera Object with DeviceTracking)"}'
+    - '// @input SceneObject floorAnchor {"hint":"FloorAnchor: parent of both skeleton wrappers"}'
+    - '// @input SceneObject reticleRoot {"hint":"PlacementGuide root: carries the floor reticle mesh"}'
+    - '// @input Asset.Material reticleMaterial {"hint":"Unlit material for the reticle (light color; additive display)"}'
+    - "// @input Component.Text hintText {\"hint\":\"Optional 'Pinch to place' hint text\"}"
+    - '// @input float distanceCm = 240 {"hint":"Default placement distance in front of the user (cm)"}'
+    - '// @input float fallbackDelaySec = 3 {"hint":"Seconds without a gaze floor hit before the deterministic fallback is used"}'
+    - '// @input bool autoConfirmFallbackInEditor = true {"hint":"Editor only: auto-confirm at the fallback after fallbackDelaySec without manual placement"}'
+    - '// @input float previewFloorYcm = -175 {"hint":"Editor: approximate Interactive Preview floor height in Lens world space (cm)"}'
+    - '// @input float maxFloorTiltDeg = 15 {"hint":"Max angle between a surface normal and world up to accept it as floor (deg)"}'
+    - '// @input bool debugLogHits {"hint":"Diagnostics: print accepted/rejected World Query hits (~2 per second)"}'

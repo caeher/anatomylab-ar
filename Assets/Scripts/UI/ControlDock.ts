@@ -1,0 +1,290 @@
+import {Button} from "UIKit.lspkg/Scripts/Components/Button/Button"
+import {ElementContent} from "UIKit.lspkg/Scripts/Components/Content/ElementContent"
+import {addContentToElement} from "UIKit.lspkg/Scripts/Components/Content/ElementContentFactory"
+import {FlexItem} from "UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexItem"
+import {FlexLayout} from "UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexLayout"
+import {FlexAlign, FlexDirection, FlexJustify} from "UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexTypes"
+import {CanvasController} from "UIKit.lspkg/Scripts/Utility/CanvasController"
+import {RoundedRectangle} from "UIKit.lspkg/Scripts/Visuals/RoundedRectangle/RoundedRectangle"
+import {ExperienceStateMachine, StateChange} from "../App/ExperienceStateMachine"
+import {ExperienceContext, MODE_LABELS, SkeletonMode} from "../App/ExperienceTypes"
+
+// Additive-display palette (design brief "Visual style").
+const TEXT_COLOR = new vec4(0xf2 / 255, 0xf5 / 255, 0xf7 / 255, 1) // #F2F5F7
+const BACKING_COLOR = new vec4(0x27 / 255, 0x34 / 255, 0x3d / 255, 0.88) // #27343D
+const ACCENT_COLOR = new vec4(0x8c / 255, 0xf2 / 255, 0xff / 255, 1) // #8CF2FF
+
+// Geometry (cm). Buttons >= 4 cm tall at ~1 m (brief: min 4, preferred 6 at 110 cm).
+const PANEL_W = 40
+const PANEL_H = 18
+const CONTENT_W = 37
+const BUTTON_W = 11.4
+const BUTTON_H = 4.6
+const ROW_GAP = 1.1
+const STATUS_H = 3.2
+const CONTENT_Z = 0.3
+
+// Placement relative to the user (cm): ~104 cm away, lower-left, below eye level.
+const DOCK_FORWARD = 95
+const DOCK_LEFT = 30
+const DOCK_DOWN = 30
+const REPOSITION_DISTANCE_CM = 150
+const REPOSITION_OUT_OF_VIEW_SEC = 2
+const OUT_OF_VIEW_COS = Math.cos((50 * Math.PI) / 180)
+
+/**
+ * Compact floating spatial dock: Side-by-Side / Male / Female / Reset
+ * (Btn_Regions host is authored and reserved for Milestone 3).
+ *
+ * Host SceneObjects are authored in Scene.scene (Dock, Dock_Backing, Dock_Content, rows, Btn_*);
+ * this script attaches the UIKit components at runtime and only emits state-machine commands.
+ * Not head-locked: placed once after floor placement, repositioned only if the user walks
+ * > 1.5 m away or loses sight of it for 2 s.
+ */
+@component
+export class ControlDock extends BaseScriptComponent {
+  @input
+  @hint("Main camera SceneObject")
+  camera: SceneObject
+
+  @input
+  @hint("Dock root (toggled as one host: backing + content)")
+  dockRoot: SceneObject
+
+  @input dockBacking: SceneObject
+  @input dockContent: SceneObject
+  @input statusLabel: SceneObject
+  @input rowModes: SceneObject
+  @input rowActions: SceneObject
+  @input btnSideBySide: SceneObject
+  @input btnMale: SceneObject
+  @input btnFemale: SceneObject
+  @input btnReset: SceneObject
+
+  @input
+  @allowUndefined
+  @hint("Reserved for Milestone 3 (Regions); left disabled")
+  btnRegions: SceneObject
+
+  private stateMachine: ExperienceStateMachine | null = null
+  private unsubscribe: (() => void) | null = null
+  private status: ElementContent | null = null
+  private buttons: Button[] = []
+  private built = false
+  private visible = false
+  private outOfViewSince = -1
+  private needsPlacement = true
+
+  onAwake(): void {
+    this.createEvent("UpdateEvent").bind(() => this.onUpdate())
+    this.createEvent("OnDestroyEvent").bind(() => this.unsubscribe?.())
+  }
+
+  /** Called once by AppBootstrap (from its OnStartEvent). */
+  init(stateMachine: ExperienceStateMachine): void {
+    this.stateMachine = stateMachine
+    if (!this.validateInputs()) return
+    this.build()
+    this.unsubscribe?.()
+    this.unsubscribe = stateMachine.onChange((change: StateChange) => this.onStateChange(change))
+    // Let Flex measure while the dock is enabled, then apply the real visibility.
+    const delayed = this.createEvent("DelayedCallbackEvent")
+    delayed.bind(() => this.applyContext(stateMachine.getContext(), true))
+    delayed.reset(0.15)
+  }
+
+  isVisible(): boolean {
+    return this.visible
+  }
+
+  // ---- Build -----------------------------------------------------------------
+
+  private validateInputs(): boolean {
+    const required: Array<[string, SceneObject]> = [
+      ["camera", this.camera],
+      ["dockRoot", this.dockRoot],
+      ["dockBacking", this.dockBacking],
+      ["dockContent", this.dockContent],
+      ["statusLabel", this.statusLabel],
+      ["rowModes", this.rowModes],
+      ["rowActions", this.rowActions],
+      ["btnSideBySide", this.btnSideBySide],
+      ["btnMale", this.btnMale],
+      ["btnFemale", this.btnFemale],
+      ["btnReset", this.btnReset]
+    ]
+    const missing = required.filter(([, v]) => !v).map(([k]) => k)
+    if (missing.length > 0) {
+      print(`[ControlDock] ERROR: missing inputs: ${missing.join(", ")}`)
+      return false
+    }
+    return true
+  }
+
+  private build(): void {
+    if (this.built) return
+    this.built = true
+
+    // Canvas on the screen root: deterministic hierarchy sorting for the stacked layers.
+    new CanvasController(this.dockRoot).ensure(new vec2(PANEL_W, PANEL_H))
+
+    // Layer 0: single dark translucent backing.
+    const backing = this.dockBacking.createComponent(RoundedRectangle.getTypeName()) as RoundedRectangle
+    backing.size = new vec2(PANEL_W, PANEL_H)
+    backing.cornerRadius = 1.6
+    backing.backgroundColor = BACKING_COLOR
+    this.setLocalZ(this.dockBacking, 0)
+
+    // Layer 1: all content lifted once toward the viewer (Flex only writes x/y).
+    this.setLocalZ(this.dockContent, CONTENT_Z)
+    const column = this.dockContent.createComponent(FlexLayout.getTypeName()) as FlexLayout
+    column.direction = FlexDirection.Column
+    column.width = CONTENT_W
+    column.height = PANEL_H - 2.4
+    column.justifyContent = FlexJustify.Center
+    column.alignItems = FlexAlign.Center
+    column.rowGap = ROW_GAP
+
+    // Status line (standalone content: explicit sizeOverride + textSize).
+    const statusItem = this.statusLabel.createComponent(FlexItem.getTypeName()) as FlexItem
+    statusItem.overrideWidth = CONTENT_W
+    statusItem.overrideHeight = STATUS_H
+    statusItem.flexShrink = 0
+    this.status = addContentToElement(this.statusLabel, {
+      text: "View: Side-by-Side",
+      textSize: 30,
+      sizeOverride: new vec2(CONTENT_W, STATUS_H)
+    })
+    this.status.useTextColorOverride = true
+    this.status.textColorOverride = ACCENT_COLOR
+
+    this.buildRow(this.rowModes)
+    this.buildRow(this.rowActions)
+
+    this.addButton(this.btnSideBySide, MODE_LABELS.side_by_side, () => this.stateMachine?.setMode("side_by_side"))
+    this.addButton(this.btnMale, MODE_LABELS.male, () => this.stateMachine?.setMode("male"))
+    this.addButton(this.btnFemale, MODE_LABELS.female, () => this.stateMachine?.setMode("female"))
+    this.addButton(this.btnReset, "Reset", () => this.stateMachine?.reset())
+
+    if (this.btnRegions && this.btnRegions.enabled) {
+      // Milestone 3 wires this; keep it out of the layout until then.
+      this.btnRegions.enabled = false
+    }
+
+    const rowLayouts = [this.rowModes, this.rowActions].map(
+      (o) => o.getComponent(FlexLayout.getTypeName()) as FlexLayout
+    )
+    for (const row of rowLayouts) row.refreshChildren()
+    column.refreshChildren()
+    print(`[ControlDock] built dock with ${this.buttons.length} buttons`)
+  }
+
+  private buildRow(row: SceneObject): void {
+    const item = row.createComponent(FlexItem.getTypeName()) as FlexItem
+    item.overrideWidth = CONTENT_W
+    item.overrideHeight = BUTTON_H
+    item.flexShrink = 0
+    const layout = row.createComponent(FlexLayout.getTypeName()) as FlexLayout
+    layout.direction = FlexDirection.Row
+    layout.justifyContent = FlexJustify.Center
+    layout.alignItems = FlexAlign.Center
+    layout.columnGap = ROW_GAP
+  }
+
+  private addButton(host: SceneObject, label: string, onPress: () => void): void {
+    const item = host.createComponent(FlexItem.getTypeName()) as FlexItem
+    item.flexShrink = 0
+    const button = host.createComponent(Button.getTypeName()) as Button
+    button.setVariant({theme: "System3", shape: "Rectangle", style: "Secondary"})
+    button.size = new vec3(BUTTON_W, BUTTON_H, 1)
+    button.initialize()
+    const content = addContentToElement(host, {text: label, textSize: 34})
+    content.useTextColorOverride = true
+    content.textColorOverride = TEXT_COLOR
+    // Wire synchronously right after initialize() (UIKit lifecycle rule).
+    button.onTriggerUp.add(() => {
+      print(`[ControlDock] ${host.name} pressed`)
+      onPress()
+    })
+    this.buttons.push(button)
+  }
+
+  // ---- State -----------------------------------------------------------------
+
+  private onStateChange(change: StateChange): void {
+    if (!change.previousContext.placed && change.context.placed) this.needsPlacement = true
+    this.applyContext(change.context, false)
+  }
+
+  private applyContext(ctx: Readonly<ExperienceContext>, initial: boolean): void {
+    this.setStatus(ctx.mode)
+    this.setVisible(ctx.placed)
+    if (initial) print(`[ControlDock] initial visibility: ${this.visible}`)
+  }
+
+  private setStatus(mode: SkeletonMode): void {
+    if (this.status) this.status.text = `View: ${MODE_LABELS[mode]}`
+  }
+
+  private setVisible(visible: boolean): void {
+    this.visible = visible
+    if (visible && this.needsPlacement) {
+      this.placeNearUser()
+      this.needsPlacement = false
+    }
+    if (this.dockRoot.enabled !== visible) this.dockRoot.enabled = visible
+  }
+
+  // ---- Placement -------------------------------------------------------------
+
+  private onUpdate(): void {
+    if (!this.visible || !this.camera || !this.dockRoot) return
+    const camT = this.camera.getTransform()
+    const camPos = camT.getWorldPosition()
+    const dockPos = this.dockRoot.getTransform().getWorldPosition()
+    const horiz = Math.hypot(dockPos.x - camPos.x, dockPos.z - camPos.z)
+    if (horiz > REPOSITION_DISTANCE_CM) {
+      this.placeNearUser()
+      return
+    }
+    const look = camT.getWorldRotation().multiplyVec3(new vec3(0, 0, -1))
+    const toDock = dockPos.sub(camPos).normalize()
+    if (look.dot(toDock) < OUT_OF_VIEW_COS) {
+      if (this.outOfViewSince < 0) this.outOfViewSince = getTime()
+      else if (getTime() - this.outOfViewSince > REPOSITION_OUT_OF_VIEW_SEC) this.placeNearUser()
+    } else {
+      this.outOfViewSince = -1
+    }
+  }
+
+  private placeNearUser(): void {
+    this.outOfViewSince = -1
+    const camT = this.camera.getTransform()
+    const camPos = camT.getWorldPosition()
+    const look = camT.getWorldRotation().multiplyVec3(new vec3(0, 0, -1))
+    let fwd = new vec3(look.x, 0, look.z)
+    fwd = fwd.length > 1e-4 ? fwd.normalize() : new vec3(0, 0, -1)
+    const right = fwd.cross(vec3.up()).normalize()
+    const pos = camPos
+      .add(fwd.uniformScale(DOCK_FORWARD))
+      .add(right.uniformScale(-DOCK_LEFT))
+      .add(new vec3(0, -DOCK_DOWN, 0))
+
+    // Face the eye: yaw toward the camera, then tilt back so the panel is perpendicular to the gaze.
+    const d = camPos.sub(pos)
+    const yaw = Math.atan2(d.x, d.z)
+    const pitch = Math.atan2(d.y, Math.hypot(d.x, d.z))
+    const rot = quat.angleAxis(yaw, vec3.up()).multiply(quat.angleAxis(-pitch, vec3.right()))
+
+    const t = this.dockRoot.getTransform()
+    t.setWorldPosition(pos)
+    t.setWorldRotation(rot)
+    t.setWorldScale(vec3.one())
+  }
+
+  private setLocalZ(obj: SceneObject, z: number): void {
+    const t = obj.getTransform()
+    const p = t.getLocalPosition()
+    t.setLocalPosition(new vec3(p.x, p.y, z))
+  }
+}

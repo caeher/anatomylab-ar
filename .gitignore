@@ -29,4 +29,10 @@ __pycache__/
 Thumbs.db
 Packages/AiPreviewAgentInspect.lspkg
 Packages/AiPreviewAgentInspect.lspkg.meta
+Packages/AiPreviewAgentInteract.lspkg
+Packages/AiPreviewAgentInteract.lspkg.meta
+Packages/Bitmoji 3D.lsc
+Packages/Bitmoji 3D.lsc.meta
+.clad/
+Plugins/
 

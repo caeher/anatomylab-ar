@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/f4e75e9c-fe17-4140-82e5-3729aa8df3d9>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e1763262-4ad7-4e44-b125-ef58343cd6aa
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e1763262-4ad7-4e44-b125-ef58343cd6aa
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> f75607ee-0cf3-467f-a6e6-66861a80fa68
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/f75607ee-0cf3-467f-a6e6-66861a80fa68>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: d670d238-7eea-4f3f-9c56-6a41d6c4db31
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    dock: false
+    placement: false
+    skeletons: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - placement: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      skeletons: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      dock: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 placement
+    - // @input AssignableType_2 skeletons
+    - // @input AssignableType_3 dock
