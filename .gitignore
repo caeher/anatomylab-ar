@@ -27,4 +27,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+Packages/AiPreviewAgentInspect.lspkg
+Packages/AiPreviewAgentInspect.lspkg.meta
 

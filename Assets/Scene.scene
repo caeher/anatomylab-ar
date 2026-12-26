@@ -5,6 +5,8 @@
     - !<own> 00000000-0000-0065-0000-000000000064
     - !<own> 0005641c-028d-459a-0000-000000014b4d
     - !<own> f5d74682-203a-4970-81ea-9fa7b88c96bb
+    - !<own> 604d63c7-876c-4f49-ade4-f96f7fcf5c3b
+    - !<own> 2a55ace2-a795-43b6-85a8-58746b7c41dd
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -177,6 +179,21 @@
   FalloffType: None
   FalloffRange: .inf
   ShadowType: None
+- !<SceneObject/01099d60-0288-41ca-b682-6d779d909be2>
+  PrefabRemaps:
+    []
+  Name: grp_joint_hip_labrum
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 1613f524-c62c-463c-b774-824f1cf2d0fc
 - !<SceneObject/012a3973-9507-4230-a6ff-2b8dfd2154fe>
   PrefabRemaps:
     []
@@ -192,6 +209,26 @@
     - !<own> 276368e3-f687-4cc6-947d-24de3a78c9af
   Components:
     []
+- !<RenderMeshVisual/02a0fd13-26d9-41e8-97d4-9fef5ebc9a3c>
+  PrefabRemaps:
+    []
+  Name: grp_skull_mandible_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> e9c370a7-7773-498c-abe8-87a30a3cf0a8
+  Mesh: !<reference> 2b4cc03f-64bf-4666-accf-9b02d62a7541
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/0451d993-a1f7-464e-9b69-32c0d9af8ed7>
   PrefabRemaps:
     []
@@ -207,6 +244,21 @@
     []
   Components:
     - !<own> 35501b69-b651-41e6-9b64-72a252df8105
+- !<SceneObject/047b7422-96cc-460d-8c85-1b81cca9ae61>
+  PrefabRemaps:
+    []
+  Name: grp_hand_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d14d3dc6-6b2a-4659-b72c-4fb83b2b25d3
 - !<SceneObject/05147ea1-cb6b-4629-9484-199a4aa4d92a>
   PrefabRemaps:
     []
@@ -237,6 +289,71 @@
     []
   Components:
     []
+- !<RenderMeshVisual/057ae877-6d30-45fd-8b3a-10493718ee08>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_scapula_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> fb3bdae2-7e1a-4e79-a902-d18d2e3c98f4
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/06b02215-9534-4046-8e4a-000e6cfb18ac>
+  PrefabRemaps:
+    []
+  Name: grp_leg_tibia_fibula_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b97cb80d-6a31-465d-92b4-7ce316080ad3
+- !<SceneObject/06b0a77c-d50e-42ac-ad52-8da031de60de>
+  PrefabRemaps:
+    []
+  Name: grp_arm_forearm_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 1a34fead-cc24-454d-be5a-0c0183ce2ae0
+- !<SceneObject/0824b286-f792-4f01-8069-93f624658ea5>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_false_floating_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 1882ee51-d8f1-4b54-8658-eb362c8bb28b
 - !<ScriptComponent/0847d2bb-a13f-4c4a-a404-169f67308f6f>
   PrefabRemaps:
     []
@@ -256,6 +373,41 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/08981bc4-87de-46e4-b736-41bb1069e3e8>
+  PrefabRemaps:
+    []
+  Name: grp_joint_tmj_discs_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 82b8d15e-d233-4c58-b5e5-421e5772b306
+  Mesh: !<reference> d938363a-615b-4b7e-b60d-889c453184ac
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/08c2c8cc-8398-4cf8-b0a5-fcc8658d17cb>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c9d0e454-6471-4de8-a6e3-37548b440a01
+  Components:
+    []
 - !<SceneObject/08e3cc22-f2e1-49fb-9ddc-145fe6547ce3>
   PrefabRemaps:
     []
@@ -286,6 +438,61 @@
     - !<own> 6a99bdcf-c194-46c1-ba16-945f1d48a1dd
   Components:
     []
+- !<RenderMeshVisual/0970a183-a3d1-43b2-b096-271c619f8da3>
+  PrefabRemaps:
+    []
+  Name: ScaleRef_Cube_100cm_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> e3e86e5c-8631-47aa-959f-d5610fcc5612
+  Mesh: !<reference> 23e6efdf-28e2-431c-b008-878667e367b5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/0970e0e6-9ba0-4856-a5a5-dc67acf669dd>
+  PrefabRemaps:
+    []
+  Name: Skeleton_Male_Root
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -37.500000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5a08cb89-c796-4fdf-96c2-88e04043cdaa
+  Components:
+    []
+- !<RenderMeshVisual/09a2bcbe-a620-41b1-bd77-a9c8fbe18ac6>
+  PrefabRemaps:
+    []
+  Name: grp_leg_tibia_fibula_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 886d05aa-adb1-4da6-b9d1-a9423a51ba2d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/0a0e1d78-8246-4f5b-ab1a-fdc51837956d>
   PrefabRemaps:
     []
@@ -301,6 +508,26 @@
     - !<own> 05147ea1-cb6b-4629-9484-199a4aa4d92a
   Components:
     []
+- !<RenderMeshVisual/0b8fb51c-c62c-42da-8dab-3e837c9a41a8>
+  PrefabRemaps:
+    []
+  Name: grp_skull_mandible_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 921052ec-5a15-4491-8ce4-6eb51570054a
+  Mesh: !<reference> 2e681e08-0941-43f2-a818-bd1970713955
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/0c355300-e635-47c1-a8c3-5ddef30b8824>
   PrefabRemaps:
     []
@@ -316,6 +543,26 @@
     - !<own> d90b4bdf-2fbf-4edc-afa1-d23c2d5ba257
   Components:
     []
+- !<RenderMeshVisual/0cdf76f0-bb3e-4597-8b38-715c05698c22>
+  PrefabRemaps:
+    []
+  Name: grp_neck_hyoid_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> fd51945a-10d8-426f-a19d-329da6f74f20
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/0cffb60e-73f6-43c5-bb4f-286d39e0f1f6>
   PrefabRemaps:
     []
@@ -331,6 +578,26 @@
     []
   Components:
     []
+- !<RenderMeshVisual/0d3a82a3-b7ac-4093-b5d5-5744e2b06e6d>
+  PrefabRemaps:
+    []
+  Name: grp_leg_patella_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 03a42918-6d37-456a-b85e-fbc57cc94b5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/0e778a10-bd57-4a2a-b20a-b6f4326e8058>
   PrefabRemaps:
     []
@@ -418,6 +685,26 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/11ed8729-c28f-4a21-86c1-3b782132e5de>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_false_floating_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> b730011b-264c-4dfd-8f53-1595c4233c1b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/126f3577-bc27-4a20-8d6e-a511bc459c49>
   PrefabRemaps:
     []
@@ -433,6 +720,113 @@
     - !<own> a6af4948-9adc-4052-ae22-db902dd2764e
   Components:
     []
+- !<RenderMeshVisual/135f87b0-ebe1-4724-8bbe-f17769774e52>
+  PrefabRemaps:
+    []
+  Name: grp_joint_shoulder_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5ed6726c-f007-4cce-a865-f2d3faa5f5b4
+  Mesh: !<reference> e3247ffa-a62d-432d-a1fc-65e6b8698de9
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/1442a2a1-4b32-418a-bb42-deafdcb156f9>
+  PrefabRemaps:
+    - 0970a183-a3d1-43b2-b096-271c619f8da3: 4f8916fa-a8d8-4102-571f-9d08e31f330c
+    - 1442a2a1-4b32-418a-bb42-deafdcb156f9: 32525f31-7dc2-4597-6c0b-42e31863cf0d
+    - 2ef8f22f-05e7-4d3a-9ff3-609bfbd8a2c2: 77031419-39b9-42e0-6c3b-ebf963f4222c
+    - 41047d59-798c-4f40-9eca-2b07bcb30637: 9fc683d3-9ba6-466d-406e-1c3e7cc5e217
+    - 5ce85c93-e187-4e71-8aaf-0528f205f58b: 345f4a5c-da1c-4f1b-516b-ed84a0454f96
+    - 9c09411d-ce1d-4bbb-9279-3ed460aa0624: 3f131dcf-1306-4f22-5031-74db89ffa30d
+    - c9c5e20b-8ce1-46e0-b797-aeea9f0ecb46: f88f872e-3762-4803-7cb3-b515c7381e08
+    - da8a3c19-1da9-429d-83b2-6ccf6150c8ca: 52e4d170-73a4-4b31-6715-a0785f8b75a9
+  Name: scale_reference_170cm
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 2ef8f22f-05e7-4d3a-9ff3-609bfbd8a2c2
+  Components:
+    []
+- !<SceneObject/156b4fad-5b73-456a-a424-6fbb6e8a4103>
+  PrefabRemaps:
+    []
+  Name: grp_foot_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 864dabff-2388-4c0e-83d5-a0d7b0351c59
+- !<SceneObject/15ba3902-88d8-4916-a272-ba46d871d8c3>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_hip_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5b13ea96-9804-46ce-bf75-2b934eae4dca
+- !<RenderMeshVisual/1613f524-c62c-463c-b774-824f1cf2d0fc>
+  PrefabRemaps:
+    []
+  Name: grp_joint_hip_labrum_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 82b8d15e-d233-4c58-b5e5-421e5772b306
+  Mesh: !<reference> edd641d2-53bf-45ae-b2ef-f5f6ac7adf99
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/161491d7-45f1-4af4-b2f4-75097f035deb>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_hip_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> caf4ce9d-c090-4ffe-871a-afe2673c4cd9
 - !<SceneObject/181c239f-175e-4912-94fc-d37a2599b2d6>
   PrefabRemaps:
     []
@@ -448,6 +842,62 @@
     []
   Components:
     []
+- !<RenderMeshVisual/1882ee51-d8f1-4b54-8658-eb362c8bb28b>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_false_floating_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 5fd0fef7-ebab-4e62-9806-bd267afe9e19
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/18eb50a7-6574-48db-9f5c-67bf7817a765>
+  PrefabRemaps:
+    []
+  Name: region_05_hands
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 8eb021ca-d5b4-4d90-985f-5f6a750ebc8b
+    - !<own> 2a9fd8c6-3340-4fe0-ac4d-26d8ce5916b4
+  Components:
+    []
+- !<RenderMeshVisual/1a34fead-cc24-454d-be5a-0c0183ce2ae0>
+  PrefabRemaps:
+    []
+  Name: grp_arm_forearm_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> d9d501ac-b334-4587-ac98-9d44e3641918
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/1f969daa-5809-4500-b314-98d91ccba131>
   PrefabRemaps:
     []
@@ -483,6 +933,56 @@
     []
   Components:
     - !<own> e1031f7e-3474-489f-a529-282f7192f812
+- !<RenderMeshVisual/201079e0-c2f8-4072-90ab-9cd94e432a36>
+  PrefabRemaps:
+    []
+  Name: grp_leg_tibia_fibula_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> b303a5bc-7c4a-4168-b760-2b421323274e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/208e21c6-92ab-425b-af8d-5dd43504d679>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_scapula_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 45a0d782-2742-41fc-8886-c046f1e63fa7
+- !<SceneObject/211f86d2-28f4-40c6-b156-28b88915ed99>
+  PrefabRemaps:
+    []
+  Name: grp_joint_pelvic_symphyses
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d9753d9f-ecda-46d0-b5f1-5c6bb8e981e5
 - !<SceneObject/23018601-1041-4785-a20e-9ad5ab722f95>
   PrefabRemaps:
     []
@@ -528,6 +1028,61 @@
     []
   Components:
     []
+- !<RenderMeshVisual/2588ad22-5197-4b3e-b3d3-70330a20a80b>
+  PrefabRemaps:
+    []
+  Name: grp_leg_patella_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> e9f9d6d5-1e76-49c4-9cdb-8ba397d88c47
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/25a3bd7f-7ec0-43d0-9170-f70fef1a1ff6>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_clavicle_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 757ec2cd-6eee-4bb5-9f67-fabf0c78b0b1
+- !<RenderMeshVisual/25d8daa3-189b-4eb6-b5a6-e5504f924e2c>
+  PrefabRemaps:
+    []
+  Name: grp_spine_lumbar_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 5d5b5e59-9c8c-4d8f-8064-c10b94c729f2
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/264571d0-f879-411b-8deb-ff6d9921317f>
   PrefabRemaps:
     []
@@ -543,6 +1098,21 @@
     - !<own> d9071294-12e8-425f-98f1-bf308a02639e
   Components:
     []
+- !<SceneObject/2711f23b-11bd-48f5-a09b-3d4f16d08001>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_clavicle_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d9340ad2-f882-4fc4-9cbd-ae1a81d2f957
 - !<ScriptComponent/275aeb4d-77ac-4b1b-811e-907652542110>
   PrefabRemaps:
     []
@@ -630,6 +1200,56 @@
     ring-3_end_end_end: !<reference> b93dfa60-41bd-4999-ac0f-4b2f1df2bdaf
     thumb-3_end_end_end_end: !<reference> 08e3cc22-f2e1-49fb-9ddc-145fe6547ce3
     pinky-3_end_end: !<reference> d08269e3-acd4-4156-b5b9-477ca259611d
+- !<SceneObject/2a55ace2-a795-43b6-85a8-58746b7c41dd>
+  PrefabRemaps:
+    []
+  Name: AiPreviewAgent Handler
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 817093ee-7573-4fd8-80f8-1b5f5683940e
+- !<SceneObject/2a9fd8c6-3340-4fe0-ac4d-26d8ce5916b4>
+  PrefabRemaps:
+    []
+  Name: grp_hand_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> aefe1b9b-7bc1-4f22-979e-4d9407056f3d
+- !<RenderMeshVisual/2b12193a-c2a3-4649-82e1-3bd788fcc60a>
+  PrefabRemaps:
+    []
+  Name: grp_leg_femur_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 408a9398-20c9-4171-a4c5-2f2a270d2f6b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/2dae2a27-8ce6-466a-8bff-622195c1b3a8>
   PrefabRemaps:
     []
@@ -645,6 +1265,136 @@
     - !<own> a7da4af4-3d84-4acd-a31e-920a56b4c5c8
   Components:
     []
+- !<RenderMeshVisual/2ebdaf23-69e7-4492-bc0c-d21624c4ab7c>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_true_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 3cca26d1-2594-4e13-83f6-59a8f81a3251
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/2ecc75fe-92f8-4573-8f1a-cc00da68c621>
+  PrefabRemaps:
+    []
+  Name: grp_arm_humerus_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> db856f18-edad-442f-9876-2757f0ad3d8b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/2ef8f22f-05e7-4d3a-9ff3-609bfbd8a2c2>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 9c09411d-ce1d-4bbb-9279-3ed460aa0624
+  Components:
+    []
+- !<SceneObject/2f959d33-6d0d-48a3-84fb-a52cdf13ac1c>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_sacrum
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 333d1c2a-3a39-4b7d-a7ee-fdf05ed27170
+- !<RenderMeshVisual/30668b7c-7457-446c-a05f-a260e7579828>
+  PrefabRemaps:
+    []
+  Name: grp_skull_mandible_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 2e66b1bb-bb1a-41eb-b83d-83f2d9c05e65
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/3157a4d0-5350-44fa-b4f0-950349ca344e>
+  PrefabRemaps:
+    []
+  Name: grp_joint_tmj_discs_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5ed6726c-f007-4cce-a865-f2d3faa5f5b4
+  Mesh: !<reference> 7710da92-7b76-4d6c-a6fb-bab5fa45f6d4
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/333d1c2a-3a39-4b7d-a7ee-fdf05ed27170>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_sacrum_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> ec3b1f36-6cde-4c58-bd16-2ff00507c571
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/335c5f8b-2917-49e8-8af5-220696e9bc09>
   PrefabRemaps:
     []
@@ -716,6 +1466,51 @@
     - !<own> cec12eef-3a06-4b4a-b0ba-3de212ca34dc
   Components:
     []
+- !<SceneObject/3675b224-4bb2-4d5b-b4fd-a13846d2e455>
+  PrefabRemaps:
+    []
+  Name: grp_arm_forearm_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 666c3544-1ad0-4d10-94c7-f47d0d65911b
+- !<SceneObject/367f75d4-8947-472d-a1be-932e76ec41ba>
+  PrefabRemaps:
+    []
+  Name: grp_arm_humerus_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a9d75275-7df8-40d3-a9f1-84676e505280
+- !<SceneObject/3743b09e-4041-4c43-a4ae-edd5cc9f13e4>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_true_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5c9ca925-e82e-4554-ace2-26b554cdc074
 - !<SceneObject/38562bff-09c5-4232-bff1-7ea62a1e7ec5>
   PrefabRemaps:
     []
@@ -731,6 +1526,21 @@
     - !<own> 4051028a-c608-4a97-b3d5-1a3912a7c007
   Components:
     []
+- !<SceneObject/393c8b4d-e5e8-4f77-ad78-48d078da5ac5>
+  PrefabRemaps:
+    []
+  Name: grp_neck_hyoid
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 724ba95e-f14c-4e47-bc2c-8c0893883ba7
 - !<SceneObject/3a794764-c758-4d72-9d89-bf3ed978113f>
   PrefabRemaps:
     []
@@ -791,6 +1601,41 @@
     - !<own> 7aa85bd8-d423-42cd-b190-473711e94929
   Components:
     []
+- !<RenderMeshVisual/4062d1cf-f7f5-46a1-91dc-38f70ed531c1>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_clavicle_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> ced7ab51-2f64-4add-a913-705eea687589
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/41047d59-798c-4f40-9eca-2b07bcb30637>
+  PrefabRemaps:
+    []
+  Name: ScaleRef_Ruler_170cm
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> da8a3c19-1da9-429d-83b2-6ccf6150c8ca
 - !<SceneObject/421c3378-3246-429d-bd2f-4ee81f6751a7>
   PrefabRemaps:
     []
@@ -821,6 +1666,71 @@
     []
   Components:
     []
+- !<SceneObject/4459900e-bfc8-41f7-bfd7-3ae9016a7dfd>
+  PrefabRemaps:
+    []
+  Name: grp_skull_cranium
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> bb43ae9a-2af1-490c-9985-6d2c2c032cd3
+- !<SceneObject/44c1b8fb-aff6-4379-9899-a17a211a1848>
+  PrefabRemaps:
+    []
+  Name: grp_spine_lumbar
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 7cb44f65-19c8-4c54-ac4d-5412cf4b5451
+- !<RenderMeshVisual/45a0d782-2742-41fc-8886-c046f1e63fa7>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_scapula_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 6692aefd-d6bf-45da-a73f-29a514a3507c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/460d00f3-81d8-4d51-92aa-1356b9a96c4c>
+  PrefabRemaps:
+    []
+  Name: grp_skull_cranium
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 7f853b45-a01c-4708-ab47-642ad2f16c5f
 - !<SceneObject/46b79537-a269-46f1-9483-500d7a4170d6>
   PrefabRemaps:
     []
@@ -851,6 +1761,83 @@
     - !<own> 8fe2a532-9bf3-4cde-b598-04ce5470718d
   Components:
     []
+- !<SceneObject/4807e108-29d9-403a-9166-d59021081e3c>
+  PrefabRemaps:
+    []
+  Name: region_04_shoulder_arms
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 66c51e59-9e40-4179-9a79-dcb312307398
+    - !<own> 2711f23b-11bd-48f5-a09b-3d4f16d08001
+    - !<own> e9f3733b-f836-41a2-89b0-67cf67ffb192
+    - !<own> 208e21c6-92ab-425b-af8d-5dd43504d679
+    - !<own> 75ceccec-43c9-4cb4-9ce8-dd1065bfb991
+    - !<own> a051657e-df29-4232-9d5c-078921b250be
+    - !<own> 3675b224-4bb2-4d5b-b4fd-a13846d2e455
+    - !<own> 06b0a77c-d50e-42ac-ad52-8da031de60de
+  Components:
+    []
+- !<SceneObject/49ef6646-9ff4-4106-bde2-d0c4ccb5daa7>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_scapula_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ca6d6629-9a78-46bc-9961-4d6e44860fc8
+- !<RenderMeshVisual/4aeea465-374e-436d-82cb-d3d93e1e07c1>
+  PrefabRemaps:
+    []
+  Name: grp_leg_tibia_fibula_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> e409fcc2-c49b-41a2-8a53-4a56d0f5925a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/4c11470e-92f9-4272-90d9-90378ebc6d0f>
+  PrefabRemaps:
+    []
+  Name: grp_spine_cervical_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> fc521ba8-2a74-480e-9510-2b484c3491aa
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/4c195c04-c397-454e-bd08-3485f37d84fe>
   PrefabRemaps:
     []
@@ -866,6 +1853,26 @@
     - !<own> 9c3a7929-faa9-4369-a85c-c75a6ab4eee7
   Components:
     []
+- !<RenderMeshVisual/4c7cb510-f470-4a74-83f3-7765e76062d1>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_false_floating_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 5289da5d-5f6b-4c13-a530-8440927f0387
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/4cb212ad-5246-4215-adf1-aaf3ccfc0e9c>
   PrefabRemaps:
     []
@@ -881,6 +1888,61 @@
     []
   Components:
     - !<own> 5f153ad7-2baa-4fd9-a298-0dcfad86da3b
+- !<SceneObject/4f305e84-4848-45a8-bb66-1452d67f2915>
+  PrefabRemaps:
+    []
+  Name: grp_leg_tibia_fibula_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4aeea465-374e-436d-82cb-d3d93e1e07c1
+- !<RenderMeshVisual/5222c13e-86b2-4b58-a624-e665207d314d>
+  PrefabRemaps:
+    []
+  Name: grp_joint_knee_menisci_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5ed6726c-f007-4cce-a865-f2d3faa5f5b4
+  Mesh: !<reference> 0c0ba3b2-e3af-4952-b0ef-2c758b4c47bf
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/5270f11b-590f-4f9b-b386-e4b9392a424e>
+  PrefabRemaps:
+    []
+  Name: grp_skull_mandible_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 0e486957-8b6f-4d7e-85f3-374cc18d0a84
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/52ecefe4-5642-445a-ad16-52ce818076bc>
   PrefabRemaps:
     []
@@ -911,6 +1973,108 @@
     - !<own> 46b79537-a269-46f1-9483-500d7a4170d6
   Components:
     []
+- !<SceneObject/56719067-9dc5-4ba1-8ae7-c7e4bee74689>
+  PrefabRemaps:
+    []
+  Name: Skeleton_Female_Root
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 37.500000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c186237a-855b-4eeb-a45c-0270250a056d
+  Components:
+    []
+- !<SceneObject/56969b4b-2aca-4b2c-9262-f023692fc00d>
+  PrefabRemaps:
+    []
+  Name: grp_joint_intervertebral_discs
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> e9053937-da18-4b01-8758-984cdee4d4d1
+- !<SceneObject/56d2425d-9517-40f9-b7db-1ce1b56363da>
+  PrefabRemaps:
+    []
+  Name: grp_joint_costal_cartilages
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8e64858f-05cc-471f-b4a2-99bc99df7706
+- !<RenderMeshVisual/577713c3-4b72-4d89-8807-bfdad414f5a7>
+  PrefabRemaps:
+    []
+  Name: grp_joint_pelvic_symphyses_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 82b8d15e-d233-4c58-b5e5-421e5772b306
+  Mesh: !<reference> c1edb24a-ed50-4b35-8e63-c45fef75506a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/588527a8-4b47-48c0-99aa-c728002500dd>
+  PrefabRemaps:
+    []
+  Name: region_02_spine
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ad01ebf2-12b7-4319-a82b-b38fcaf3b62b
+    - !<own> dc73a60c-b8a4-4a16-9c3a-5559472942bd
+    - !<own> 44c1b8fb-aff6-4379-9899-a17a211a1848
+  Components:
+    []
+- !<RenderMeshVisual/58e84c91-a016-469c-a882-38748aea026f>
+  PrefabRemaps:
+    []
+  Name: grp_joint_intervertebral_discs_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 82b8d15e-d233-4c58-b5e5-421e5772b306
+  Mesh: !<reference> 7586ce28-7e76-4e36-938b-c216c1bd1ad0
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/58ef319f-850e-40dd-8295-e6dc36ab4854>
   PrefabRemaps:
     []
@@ -924,6 +2088,314 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> bf2095b6-c6f8-48c8-b840-e0a6cec0dc99
+  Components:
+    []
+- !<SceneObject/5a08cb89-c796-4fdf-96c2-88e04043cdaa>
+  PrefabRemaps:
+    - 01099d60-0288-41ca-b682-6d779d909be2: f7810fe2-bebf-4e4c-4373-4928f6050977
+    - 057ae877-6d30-45fd-8b3a-10493718ee08: 4ab1de97-5ed5-4df1-76eb-09bad554d7fe
+    - 06b02215-9534-4046-8e4a-000e6cfb18ac: 465f1f76-a3ea-4345-6236-daaba6b09a78
+    - 0824b286-f792-4f01-8069-93f624658ea5: 12072bfb-1ffb-43b3-4a17-ea84cfbb912f
+    - 08981bc4-87de-46e4-b736-41bb1069e3e8: aa9ae63d-a6a3-4ef5-68a7-bf6c98044038
+    - 08c2c8cc-8398-4cf8-b0a5-fcc8658d17cb: fb77cf10-b73f-47b5-7a8f-e6659eb3bfe8
+    - 0b8fb51c-c62c-42da-8dab-3e837c9a41a8: ca0e9caa-2f5a-4ff8-5433-e16572f5b64f
+    - 0d3a82a3-b7ac-4093-b5d5-5744e2b06e6d: b83f4e0a-8bbb-4793-5044-94e37531d2d2
+    - 11ed8729-c28f-4a21-86c1-3b782132e5de: 10493d5b-63d0-4aae-53ce-c3fade36560a
+    - 156b4fad-5b73-456a-a424-6fbb6e8a4103: a83d70af-5479-4dfd-7adf-8f1d8aaefcc4
+    - 15ba3902-88d8-4916-a272-ba46d871d8c3: 48f93ea3-4b93-4945-533d-0817a8698239
+    - 1613f524-c62c-463c-b774-824f1cf2d0fc: ed09922e-53f5-40e8-757a-5945e3d4f90d
+    - 1882ee51-d8f1-4b54-8658-eb362c8bb28b: eaf51842-682d-4c7f-63e5-a56a8933b079
+    - 18eb50a7-6574-48db-9f5c-67bf7817a765: 6774e872-5c52-480d-50fb-daa0999d95fc
+    - 25a3bd7f-7ec0-43d0-9170-f70fef1a1ff6: 77025703-281b-4f3f-7d8f-752dd58bbd5c
+    - 25d8daa3-189b-4eb6-b5a6-e5504f924e2c: ef2984f4-5bea-40aa-689a-1b607f8e5cac
+    - 2a9fd8c6-3340-4fe0-ac4d-26d8ce5916b4: 756810e4-72d3-4ed5-70d3-586a7cbf6f0f
+    - 367f75d4-8947-472d-a1be-932e76ec41ba: b9c3b26b-9a7f-4ea3-74dc-53c8e6a58d7f
+    - 3743b09e-4041-4c43-a4ae-edd5cc9f13e4: 941be96a-cc7c-403a-79a1-0babd541b3a8
+    - 393c8b4d-e5e8-4f77-ad78-48d078da5ac5: b4303389-cf59-4747-5b22-8b35292dcbfd
+    - 4062d1cf-f7f5-46a1-91dc-38f70ed531c1: 834ce66d-bf8e-465a-49f2-caa0ac0b2ce6
+    - 4459900e-bfc8-41f7-bfd7-3ae9016a7dfd: 02b8f054-8ac5-4229-51c0-10da71e89ee9
+    - 49ef6646-9ff4-4106-bde2-d0c4ccb5daa7: 42819952-5e05-41f6-4e42-e9faf0ca71b4
+    - 4aeea465-374e-436d-82cb-d3d93e1e07c1: 2b1259b2-e9b9-44f8-584b-a0998f998f13
+    - 4c11470e-92f9-4272-90d9-90378ebc6d0f: f8f596d6-f9d1-4f41-4193-1861b2055c75
+    - 4f305e84-4848-45a8-bb66-1452d67f2915: 4dd5e177-d3d9-4079-4175-d7ce4b6ca9e7
+    - 5270f11b-590f-4f9b-b386-e4b9392a424e: c1130056-67ae-47bb-574a-0ca8329667ec
+    - 577713c3-4b72-4d89-8807-bfdad414f5a7: 07b8e31f-ce2f-4d89-6940-af13a07e7cba
+    - 58e84c91-a016-469c-a882-38748aea026f: bac25ed3-2236-49d4-5356-188950d6a518
+    - 5a08cb89-c796-4fdf-96c2-88e04043cdaa: dd5c3b56-11f3-4486-6238-4bf085b2ad16
+    - 5a71bc95-ccd4-4cb8-8263-c4675e6c37fc: a450643c-71f3-4325-5749-2731987009ae
+    - 5b13ea96-9804-46ce-bf75-2b934eae4dca: 4a6f8728-0830-49f7-5bdb-1f691973e604
+    - 5c9ca925-e82e-4554-ace2-26b554cdc074: 6f3d7611-aa10-4ae3-6f53-825ff2d31fdf
+    - 5cb7bc19-3660-4954-be22-865eef91e16b: ac3f8fa2-a8e9-4fbf-5bf1-723c16ba9dd6
+    - 5df5ea48-e1ce-4287-b7bd-c88c6dc098af: 67fdc95b-5353-4257-481f-cc8172c58761
+    - 61a958a8-ac6c-4367-9f02-b944a5e89d38: 497a44cb-a3d5-4040-62f3-7f9a7b683b61
+    - 640389f0-0276-4ea0-8b91-debdc63724ab: f4952562-56b3-473d-7ed4-0a0f4597bb3c
+    - 65f9a641-4c94-411e-b467-aa78de4ef5df: 6fbce2ea-1a56-4927-7390-934403f498b7
+    - 6ad78d9a-e226-43db-b63b-69cd7b07c47b: eba52938-637b-43e5-4252-499c8cddee45
+    - 6c7346bd-30c4-4e62-962e-cf0c3d8f1571: 8b787623-f1bc-4b86-66f6-44706e6094ce
+    - 6d8ea8e7-9bf3-422e-9cdf-c488f7eb7941: 0494352e-0fb8-496a-4be9-4b6127792d6b
+    - 724ba95e-f14c-4e47-bc2c-8c0893883ba7: 4dfc5b81-83ac-4f4c-58a6-eec995155f36
+    - 757ec2cd-6eee-4bb5-9f67-fabf0c78b0b1: 6d67b703-6ab5-4f1c-7426-db3656574957
+    - 758b6548-52f5-4b31-b84a-b15ca43fcc5f: 0a7fbc83-0f53-4c4a-45b6-971cae9ba36c
+    - 76f2ea81-da96-4507-9e87-c1c749c976be: a0d7fc24-28d4-4d77-5583-8b60503eaf85
+    - 77e117a6-afb9-4cf2-82ef-c20f35b6a002: cf97d312-1a62-4f41-540c-4b4c1555abdf
+    - 7832ad83-877a-4bf3-ad60-e0c20f0ca0fb: 3e9b1687-9765-4211-49bc-727fc4cdc4a6
+    - 82261cd5-afa3-4688-b6da-633ed1bfa11f: 68343f32-7dd1-462f-4ccd-f361a6f9d1f2
+    - 82773fae-c46a-4c19-a639-7db4499a5ea0: 186f7943-75dd-4ea4-7f13-9436d90a8812
+    - 864dabff-2388-4c0e-83d5-a0d7b0351c59: 34aedbf2-21d4-4a13-78c8-79763c2c225d
+    - 86f50cc3-9136-481c-8b3f-84b5bc40bf7b: 8392b693-d3bc-419b-4680-924cafa3f888
+    - 8742e1ce-850b-45c4-b83e-58f5caeec242: f32dff74-6029-4ca7-7937-1dbaf2b3f7e5
+    - 88248223-8822-43aa-801f-36b69e5b6172: ba9c16df-42a9-4d9d-5e59-afc864f78f41
+    - 8cc8307d-c8e6-4a78-9879-556884225646: d6f1df84-b17c-4156-522d-b8c5dc5e4dd1
+    - 8e79af3e-cfa3-4d45-ab4a-01f20b78d80e: a48b1fc3-35d5-424d-4052-0e69d9a114dc
+    - 8eb021ca-d5b4-4d90-985f-5f6a750ebc8b: b6bbaea0-02e1-495e-4a02-7101c8e5043b
+    - 94f6a965-750c-4dff-9069-f4dc64ad41fc: 8985bac9-4579-47b6-7a6f-12eed32627e3
+    - 9c3cda39-43da-4e76-a7a0-564d8aa18beb: c0751356-8707-430c-530b-fb77df19bb23
+    - a160ae46-20a4-40da-b4a1-40199cb25ff0: 162b7e6d-502d-46ae-4e80-89c8be1f2ea5
+    - a4d597f0-31f4-4d36-a114-a97d7953b8dd: 57d9ced0-c18f-4ffe-4344-7e1d6723c413
+    - a8445fd2-f592-472f-a3a5-1debba456257: 17abd618-770e-4376-6e82-cc850e522156
+    - a9d75275-7df8-40d3-a9f1-84676e505280: 68c9f689-0886-4ccb-4115-bbc6010b7b28
+    - acd3ac1c-827f-4be1-ad6d-1f33827d5383: 1649330d-93b0-48ba-658b-40557a90ae56
+    - aea3eccc-44c4-4716-a77d-7f1b46834d9c: 50bf5624-24aa-4998-57ee-d609f5af9211
+    - aefe1b9b-7bc1-4f22-979e-4d9407056f3d: 87d0db91-85b0-4422-458d-1b79aafb0f61
+    - b1aa6d66-06f0-4ee4-aa45-a917e517c7db: d97648d6-baa3-4fd4-52aa-e2dbaf24a69b
+    - b2df33a5-6f6b-4b15-b54d-8da770df0309: e561302e-2509-4c4e-51a0-1f11499ae1d2
+    - b7fba059-4590-42ba-adfa-c68ce980904d: 375aa5ca-0ce3-4c3c-7e73-3e05717865c2
+    - b97cb80d-6a31-465d-92b4-7ce316080ad3: 334ef51c-bdea-482e-6da8-462a12f49a70
+    - bb43ae9a-2af1-490c-9985-6d2c2c032cd3: 83ba588f-15f6-4106-5cfc-af9014579e79
+    - bd67dc75-a5f3-4ced-bbde-8cba5325c405: 36a26925-0ea6-4648-52d7-7123e1fb258b
+    - bf361864-a6b7-4e3c-a770-287dd1db9918: 6a422d7b-8e3a-4767-635b-1c2e3e56d0a6
+    - c0a88346-5d1c-4539-b7a7-e930fd6d7fd8: d13e34c7-ab9b-4fc1-7dec-f94a55fa071b
+    - c0a8fd48-a1ca-4e09-abf4-37efb3fcc56c: 645c0770-d936-406a-60c3-84945cf5de09
+    - c6e6aa77-ec3e-4dd1-a3f4-3bf93138dd69: 6ecfde1f-d91f-471a-7423-5c8814f59d1c
+    - c6e829bc-bc6b-4323-87cd-5d084d11bae7: 9c89bdc4-2040-48a5-51c2-bf03beafaaec
+    - c9d0e454-6471-4de8-a6e3-37548b440a01: d55e2d1c-86aa-456c-79d8-156ca46baca5
+    - ca6d6629-9a78-46bc-9961-4d6e44860fc8: 26a47fd9-f775-40ec-7102-4f177774387d
+    - cba71de6-3080-4528-9c0d-4bb5e7a145af: 3a115dde-7988-4fb3-785e-9808d20d6d37
+    - cf364d83-fa54-4f9b-b353-5c667d5cb6a6: 6db4f79f-a5da-495c-70b9-7e58dcc00590
+    - d0af9208-6ec8-4f88-ad10-9095d9870995: 38bc1217-661e-476e-62a6-9f9415ec72d4
+    - d584acb9-f23a-4892-91d0-76d314801a1a: f4a33353-fa76-47fe-6277-76db60fb3b45
+    - d68f2944-ba99-48e7-b7e7-665f781a2936: f267b632-bc85-4656-6c0c-a46a9c656227
+    - dce32c1e-5ff5-429c-b696-281d95e4e125: 5c6948a1-9dde-4633-5ebd-a5d44172dd95
+    - e5d244e3-ac3e-47bf-a29b-9b972d898718: 53fd3cb2-45e0-4e75-7436-76bd66ca4ece
+    - e873aa47-704b-42e1-a4af-ed584bfeb489: 46dc4de6-9d23-4a3d-79d7-90236e0e4c9d
+    - eb6e407a-1b03-4972-a5c9-afba0db24ac2: 53b3be12-0183-400e-5967-92180a1c45fa
+    - ef674265-721c-4083-a0d5-8d0e65efa079: d51c43fa-11f2-4a1c-42cd-2735e783b4f0
+    - f0a367a7-43ba-4b39-9ac3-47bedff4707d: 05f674ab-7151-47e9-6806-990345257c45
+    - f2818ff8-b1ed-4f94-a9b7-bd9d896755b0: 48f1f7bf-a264-4538-65c4-212871e86ecd
+    - f3428591-1f29-48c5-b871-a6ae81e3c38e: cc6a91a2-a7e1-41eb-7d41-f4a632b6d176
+    - f8d4e770-6265-4b21-91a9-0d75a32de759: 07afb554-f008-4c19-43ff-de50f1e72399
+    - fafddded-583d-4d2a-aa57-c59c403c1728: e20c9748-4775-4d1e-61d5-53328da8fc24
+    - fbb6188e-2b5a-4611-8193-d93fc081426d: 5a32c705-0207-4f92-65a0-f35fcca5dfb2
+    - ff076c36-f229-44d2-a18c-f57a021e444a: f82e5626-28b4-4ea4-4eed-baf935433503
+  Name: skeleton_male_ar
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 08c2c8cc-8398-4cf8-b0a5-fcc8658d17cb
+  Components:
+    []
+- !<SceneObject/5a71bc95-ccd4-4cb8-8263-c4675e6c37fc>
+  PrefabRemaps:
+    []
+  Name: region_06_pelvis
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 15ba3902-88d8-4916-a272-ba46d871d8c3
+    - !<own> e873aa47-704b-42e1-a4af-ed584bfeb489
+    - !<own> fbb6188e-2b5a-4611-8193-d93fc081426d
+  Components:
+    []
+- !<SceneObject/5ad9d4c8-822e-45fc-ac12-8073e0523ea4>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_true_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 680e4233-1942-40c4-b67d-399b3ad44533
+- !<RenderMeshVisual/5b13ea96-9804-46ce-bf75-2b934eae4dca>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_hip_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> fde7be83-accb-4243-8fbc-442b3e91e01b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/5c9ca925-e82e-4554-ace2-26b554cdc074>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_true_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 5722c5c1-a638-4842-ad73-0e94621f39c5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/5cb7bc19-3660-4954-be22-865eef91e16b>
+  PrefabRemaps:
+    []
+  Name: grp_arm_humerus_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c6e829bc-bc6b-4323-87cd-5d084d11bae7
+- !<SceneObject/5ce85c93-e187-4e71-8aaf-0528f205f58b>
+  PrefabRemaps:
+    []
+  Name: ScaleRef_Root
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c9c5e20b-8ce1-46e0-b797-aeea9f0ecb46
+    - !<own> 41047d59-798c-4f40-9eca-2b07bcb30637
+  Components:
+    []
+- !<RenderMeshVisual/5d190d48-90ca-47cb-9f29-a757cb995a87>
+  PrefabRemaps:
+    []
+  Name: grp_skull_face_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 20dbb391-6949-4df8-84eb-7f553853632a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/5da54b44-2f75-4054-a646-ed3c1088f5eb>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_hip_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 99295274-8329-4e93-b1ac-4ca5fe59bc50
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/5df5ea48-e1ce-4287-b7bd-c88c6dc098af>
+  PrefabRemaps:
+    []
+  Name: region_07_thighs_legs
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 758b6548-52f5-4b31-b84a-b15ca43fcc5f
+    - !<own> bf361864-a6b7-4e3c-a770-287dd1db9918
+    - !<own> d0af9208-6ec8-4f88-ad10-9095d9870995
+    - !<own> f8d4e770-6265-4b21-91a9-0d75a32de759
+    - !<own> 4f305e84-4848-45a8-bb66-1452d67f2915
+    - !<own> 06b02215-9534-4046-8e4a-000e6cfb18ac
+  Components:
+    []
+- !<RenderMeshVisual/5e146e12-c323-4bf9-a62d-b5f032781b68>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_false_floating_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 44d4a896-6e79-4c13-9cf9-105c80458df9
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/5e97bd5d-3136-4051-9662-173494cfab77>
+  PrefabRemaps:
+    []
+  Name: region_08_feet
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 8ca1f8dd-13b3-4dfd-a9ed-c52e5045bf14
+    - !<own> 8b85669d-724c-466c-b020-cbaacdb5d81f
   Components:
     []
 - !<ScriptComponent/5f153ad7-2baa-4fd9-a298-0dcfad86da3b>
@@ -950,6 +2422,36 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/604d63c7-876c-4f49-ade4-f96f7fcf5c3b>
+  PrefabRemaps:
+    []
+  Name: AnatomyLabRoot
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> b525738e-424f-4110-86bd-de888aa6a856
+  Components:
+    []
+- !<SceneObject/61a958a8-ac6c-4367-9f02-b944a5e89d38>
+  PrefabRemaps:
+    []
+  Name: grp_arm_forearm_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> dce32c1e-5ff5-429c-b696-281d95e4e125
 - !<ScriptComponent/62967490-d66e-4479-8829-e5c9da5b5b57>
   PrefabRemaps:
     []
@@ -974,6 +2476,22 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/640389f0-0276-4ea0-8b91-debdc63724ab>
+  PrefabRemaps:
+    []
+  Name: grp_skull_mandible
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5270f11b-590f-4f9b-b386-e4b9392a424e
+    - !<own> 0b8fb51c-c62c-42da-8dab-3e837c9a41a8
 - !<ScriptComponent/64f27597-c99d-4c59-8a08-05459cc2258d>
   PrefabRemaps:
     []
@@ -1011,6 +2529,91 @@
     - !<own> 80574bd1-697b-4bb5-b9ce-13b340146d82
   Components:
     - !<own> ccf4d3bc-d3c2-4580-b9c5-62f164ef7eef
+- !<SceneObject/65f9a641-4c94-411e-b467-aa78de4ef5df>
+  PrefabRemaps:
+    []
+  Name: grp_joint_knee_menisci
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 88248223-8822-43aa-801f-36b69e5b6172
+- !<RenderMeshVisual/666c3544-1ad0-4d10-94c7-f47d0d65911b>
+  PrefabRemaps:
+    []
+  Name: grp_arm_forearm_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 24c944ea-72e4-443a-9e9c-a805846a51d9
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/66ace4f0-caa3-4634-ac90-c869efb346e6>
+  PrefabRemaps:
+    []
+  Name: grp_neck_hyoid
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 0cdf76f0-bb3e-4597-8b38-715c05698c22
+- !<SceneObject/66c51e59-9e40-4179-9a79-dcb312307398>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_clavicle_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b3b7c571-5084-4ca2-b2e6-54d879b60119
+- !<RenderMeshVisual/680e4233-1942-40c4-b67d-399b3ad44533>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_true_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 85c52814-166d-4b73-9644-fd3605001f64
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/6a7a67db-5675-49bb-8f31-ba0588e3cffc>
   PrefabRemaps:
     []
@@ -1039,6 +2642,29 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> f0394c5d-4c44-4c65-a77c-e1c7e05ca905
+  Components:
+    []
+- !<SceneObject/6ad78d9a-e226-43db-b63b-69cd7b07c47b>
+  PrefabRemaps:
+    []
+  Name: Skeleton_Male_Root
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 82773fae-c46a-4c19-a639-7db4499a5ea0
+    - !<own> 8cc8307d-c8e6-4a78-9879-556884225646
+    - !<own> cf364d83-fa54-4f9b-b353-5c667d5cb6a6
+    - !<own> 6c7346bd-30c4-4e62-962e-cf0c3d8f1571
+    - !<own> 18eb50a7-6574-48db-9f5c-67bf7817a765
+    - !<own> 5a71bc95-ccd4-4cb8-8263-c4675e6c37fc
+    - !<own> 5df5ea48-e1ce-4287-b7bd-c88c6dc098af
+    - !<own> b1aa6d66-06f0-4ee4-aa45-a917e517c7db
+    - !<own> f2818ff8-b1ed-4f94-a9b7-bd9d896755b0
   Components:
     []
 - !<SceneObject/6ae8bf8e-a2cb-4898-a4da-25d119a01856>
@@ -1071,6 +2697,80 @@
     - !<own> 0e778a10-bd57-4a2a-b20a-b6f4326e8058
   Components:
     []
+- !<SceneObject/6c541728-bebd-408f-862b-72460a24f296>
+  PrefabRemaps:
+    []
+  Name: grp_leg_femur_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ee39f7f1-46db-431d-aee2-0e642343dbb7
+- !<SceneObject/6c7346bd-30c4-4e62-962e-cf0c3d8f1571>
+  PrefabRemaps:
+    []
+  Name: region_04_shoulder_arms
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> b2df33a5-6f6b-4b15-b54d-8da770df0309
+    - !<own> 25a3bd7f-7ec0-43d0-9170-f70fef1a1ff6
+    - !<own> d584acb9-f23a-4892-91d0-76d314801a1a
+    - !<own> 49ef6646-9ff4-4106-bde2-d0c4ccb5daa7
+    - !<own> 367f75d4-8947-472d-a1be-932e76ec41ba
+    - !<own> 5cb7bc19-3660-4954-be22-865eef91e16b
+    - !<own> 61a958a8-ac6c-4367-9f02-b944a5e89d38
+    - !<own> 77e117a6-afb9-4cf2-82ef-c20f35b6a002
+  Components:
+    []
+- !<SceneObject/6cb797ce-b069-474a-b6d7-5246ee390980>
+  PrefabRemaps:
+    []
+  Name: region_06_pelvis
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ebaaeca0-1785-49de-b95d-003134e0cb47
+    - !<own> 161491d7-45f1-4af4-b2f4-75097f035deb
+    - !<own> 2f959d33-6d0d-48a3-84fb-a52cdf13ac1c
+  Components:
+    []
+- !<RenderMeshVisual/6d8ea8e7-9bf3-422e-9cdf-c488f7eb7941>
+  PrefabRemaps:
+    []
+  Name: grp_spine_thoracic_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> cf6806b8-7fc1-428d-a187-85e93e987110
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/6dbaab8f-d98a-4f36-b836-1d7c8a0cca87>
   PrefabRemaps:
     []
@@ -1086,6 +2786,21 @@
     - !<own> 4c195c04-c397-454e-bd08-3485f37d84fe
   Components:
     []
+- !<SceneObject/6dea21a0-7b43-49e2-bb76-cd97f6181cc9>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_false_floating_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5e146e12-c323-4bf9-a62d-b5f032781b68
 - !<SceneObject/7037a633-4899-4f2e-bc97-2e3f35395687>
   PrefabRemaps:
     []
@@ -1116,6 +2831,66 @@
     - !<own> 879ce45b-bd5e-40ff-a3fe-d821523427e4
   Components:
     - !<own> 64f27597-c99d-4c59-8a08-05459cc2258d
+- !<RenderMeshVisual/724ba95e-f14c-4e47-bc2c-8c0893883ba7>
+  PrefabRemaps:
+    []
+  Name: grp_neck_hyoid_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 45d1ade6-8337-49da-9c18-bbeed8454c92
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/73916f37-8ad4-4e8f-a1aa-d5d248fa8a59>
+  PrefabRemaps:
+    []
+  Name: grp_leg_patella_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> b3f6f985-a971-41e8-9103-6219b47a6a27
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/74689447-3336-48ac-af53-2146557f39b0>
+  PrefabRemaps:
+    []
+  Name: grp_arm_humerus_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 243a71ff-bd80-454a-a641-3a1170ffded9
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/74d13517-1dbf-42e6-b536-27afc4909c65>
   PrefabRemaps:
     []
@@ -1131,6 +2906,56 @@
     - !<own> f666b5eb-6a03-4db0-9d84-5b34c6e8905a
   Components:
     []
+- !<RenderMeshVisual/757ec2cd-6eee-4bb5-9f67-fabf0c78b0b1>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_clavicle_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> e013d848-c66d-45d9-9a78-08d22a1ea622
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/758b6548-52f5-4b31-b84a-b15ca43fcc5f>
+  PrefabRemaps:
+    []
+  Name: grp_leg_femur_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ef674265-721c-4083-a0d5-8d0e65efa079
+- !<SceneObject/75ceccec-43c9-4cb4-9ce8-dd1065bfb991>
+  PrefabRemaps:
+    []
+  Name: grp_arm_humerus_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 2ecc75fe-92f8-4573-8f1a-cc00da68c621
 - !<SceneObject/7605c62c-4c45-4fc0-b364-2d76d26f2b82>
   PrefabRemaps:
     []
@@ -1146,6 +2971,41 @@
     - !<own> 241be3d8-6f45-47d7-8b71-53778e375dc2
   Components:
     []
+- !<RenderMeshVisual/76f2ea81-da96-4507-9e87-c1c749c976be>
+  PrefabRemaps:
+    []
+  Name: grp_skull_face_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 921052ec-5a15-4491-8ce4-6eb51570054a
+  Mesh: !<reference> f4e4860e-4a9b-40b7-86fb-072c1dd03779
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/7723fcf2-63c5-4539-aa58-565d870a9e73>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_sternum
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 95925a9e-d35a-4b6f-bc58-0711c4be80db
 - !<SceneObject/77a79970-63f4-4c7c-984a-539d2ef0c92a>
   PrefabRemaps:
     []
@@ -1176,6 +3036,74 @@
     []
   Components:
     - !<own> c8e031d3-a8a1-468a-a419-427f8556de4c
+- !<SceneObject/77e117a6-afb9-4cf2-82ef-c20f35b6a002>
+  PrefabRemaps:
+    []
+  Name: grp_arm_forearm_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 94f6a965-750c-4dff-9069-f4dc64ad41fc
+- !<SceneObject/7832ad83-877a-4bf3-ad60-e0c20f0ca0fb>
+  PrefabRemaps:
+    []
+  Name: grp_joint_intervertebral_discs
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 58e84c91-a016-469c-a882-38748aea026f
+- !<SceneObject/7a4217ae-7a82-4633-8f9f-ce632721a2ef>
+  PrefabRemaps:
+    []
+  Name: region_01_head_neck
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 460d00f3-81d8-4d51-92aa-1356b9a96c4c
+    - !<own> ba938fd7-7c83-4842-8137-e7567d345735
+    - !<own> c719b777-961d-4238-9a3d-6e8b90888ba5
+    - !<own> 66ace4f0-caa3-4634-ac90-c869efb346e6
+  Components:
+    []
+- !<RenderMeshVisual/7a56f48a-3f00-4f93-8b72-5fba2aa2f7c9>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_scapula_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 5f4aac9e-872b-4fcc-bf3a-15069366a7dc
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/7aa85bd8-d423-42cd-b190-473711e94929>
   PrefabRemaps:
     []
@@ -1210,6 +3138,41 @@
     - !<own> 3b4f5057-b516-4d3b-9c8d-14c81af2f505
   Components:
     []
+- !<RenderMeshVisual/7cb44f65-19c8-4c54-ac4d-5412cf4b5451>
+  PrefabRemaps:
+    []
+  Name: grp_spine_lumbar_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 724fdbff-5f97-443b-89ce-cbf74b99605a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/7d859878-be85-4ab1-adf5-4055e7d63eab>
+  PrefabRemaps:
+    []
+  Name: grp_hand_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> dbe76c6b-f08b-421d-9978-27862ffb0fc2
 - !<SceneObject/7e2075c6-0882-4275-8365-16a03da73298>
   PrefabRemaps:
     []
@@ -1225,6 +3188,26 @@
     - !<own> 58ef319f-850e-40dd-8295-e6dc36ab4854
   Components:
     []
+- !<RenderMeshVisual/7f853b45-a01c-4708-ab47-642ad2f16c5f>
+  PrefabRemaps:
+    []
+  Name: grp_skull_cranium_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> cfe75f0a-f5be-4c64-9611-40575757f7a1
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/7fb3591f-54a2-4aee-b07d-fd10d56538c8>
   PrefabRemaps:
     []
@@ -1270,6 +3253,55 @@
     []
   Components:
     - !<own> 335c5f8b-2917-49e8-8af5-220696e9bc09
+- !<ScriptComponent/817093ee-7573-4fd8-80f8-1b5f5683940e>
+  PrefabRemaps:
+    []
+  Name: AgentInspectScript
+  Enabled: true
+  ScriptAsset: !<reference> 0b25079c-f5bf-4c6d-96c4-f43b89dfa213
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/82261cd5-afa3-4688-b6da-633ed1bfa11f>
+  PrefabRemaps:
+    []
+  Name: grp_joint_pelvic_symphyses
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 577713c3-4b72-4d89-8807-bfdad414f5a7
+- !<SceneObject/82773fae-c46a-4c19-a639-7db4499a5ea0>
+  PrefabRemaps:
+    []
+  Name: region_01_head_neck
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 4459900e-bfc8-41f7-bfd7-3ae9016a7dfd
+    - !<own> 9c3cda39-43da-4e76-a7a0-564d8aa18beb
+    - !<own> 640389f0-0276-4ea0-8b91-debdc63724ab
+    - !<own> 393c8b4d-e5e8-4f77-ad78-48d078da5ac5
+  Components:
+    []
 - !<SceneObject/82a4b4e8-283b-441c-8b94-9fdc50c958f2>
   PrefabRemaps:
     []
@@ -1285,6 +3317,21 @@
     []
   Components:
     - !<own> 62967490-d66e-4479-8829-e5c9da5b5b57
+- !<SceneObject/83001330-b835-4caa-b039-1f5b4a4b408d>
+  PrefabRemaps:
+    []
+  Name: grp_leg_patella_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 2588ad22-5197-4b3e-b3d3-70330a20a80b
 - !<SceneObject/8363e9a6-cd83-4889-abd4-6521e394f244>
   PrefabRemaps:
     []
@@ -1300,6 +3347,21 @@
     - !<own> dcc36a33-e23d-48f3-8e96-f9c9fd3cd030
   Components:
     []
+- !<SceneObject/83c1e787-b0c4-4722-a85f-b8f1c03931d2>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_false_floating_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4c7cb510-f470-4a74-83f3-7765e76062d1
 - !<SceneObject/83ef588c-5040-4344-b15f-0554c739da0b>
   PrefabRemaps:
     []
@@ -1330,6 +3392,76 @@
     - !<own> 6c1f70d7-86d0-4972-b203-29780f8798e6
   Components:
     []
+- !<RenderMeshVisual/864dabff-2388-4c0e-83d5-a0d7b0351c59>
+  PrefabRemaps:
+    []
+  Name: grp_foot_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> ab19da48-0577-4a10-804b-1e28fff07b35
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/86d285a0-56b3-4709-9fca-a174b0bf4a74>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 87de3ff3-871a-48dd-9c1e-f95d7f2d695d
+  Components:
+    []
+- !<RenderMeshVisual/86f50cc3-9136-481c-8b3f-84b5bc40bf7b>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_sternum_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 27460647-960f-4686-8110-e9ed539eb825
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/8713f945-e4d7-481f-afd4-b90ee12bd26b>
+  PrefabRemaps:
+    []
+  Name: grp_leg_tibia_fibula_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 09a2bcbe-a620-41b1-bd77-a9c8fbe18ac6
 - !<ScriptComponent/8729b982-a0ed-49a3-bfd0-400bb465f64f>
   PrefabRemaps:
     []
@@ -1346,6 +3478,26 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/8742e1ce-850b-45c4-b83e-58f5caeec242>
+  PrefabRemaps:
+    []
+  Name: grp_foot_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 44022139-5938-4b19-bf6e-0257eabb029a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/879ce45b-bd5e-40ff-a3fe-d821523427e4>
   PrefabRemaps:
     []
@@ -1364,6 +3516,91 @@
     - !<own> 1fc7fa3e-6910-4741-b8a7-1b6660a39a9d
   Components:
     - !<own> 28e05826-1521-46fa-a54c-80f2957ec80c
+- !<SceneObject/87de3ff3-871a-48dd-9c1e-f95d7f2d695d>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 9d812d79-bd3b-4ff6-9bc7-72fe4bc44425
+  Components:
+    []
+- !<SceneObject/881475c1-ea91-4b56-b427-05b099b86c8d>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_true_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 2ebdaf23-69e7-4492-bc0c-d21624c4ab7c
+- !<RenderMeshVisual/88248223-8822-43aa-801f-36b69e5b6172>
+  PrefabRemaps:
+    []
+  Name: grp_joint_knee_menisci_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 82b8d15e-d233-4c58-b5e5-421e5772b306
+  Mesh: !<reference> a2d3067c-5898-417c-9f45-4c596e263eda
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/89c2c965-433d-467d-b5d3-f8318055dda7>
+  PrefabRemaps:
+    []
+  Name: grp_foot_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 31b2e127-27a5-45c5-9194-4c0c9f1ee1e5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/8b85669d-724c-466c-b020-cbaacdb5d81f>
+  PrefabRemaps:
+    []
+  Name: grp_foot_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 89c2c965-433d-467d-b5d3-f8318055dda7
 - !<SceneObject/8b877074-7eee-4be1-b669-714f8d5a1da3>
   PrefabRemaps:
     []
@@ -1402,6 +3639,21 @@
     Fingers_length: 0.000000
     Thumb_inflate: 0.000000
     Thumb_length: 0.000000
+- !<SceneObject/8ca1f8dd-13b3-4dfd-a9ed-c52e5045bf14>
+  PrefabRemaps:
+    []
+  Name: grp_foot_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b1bd71cf-df4e-40d6-99f8-7951549e83df
 - !<SceneObject/8cb3dd13-6ebf-41e6-9a23-94a69dd96f87>
   PrefabRemaps:
     []
@@ -1417,6 +3669,99 @@
     - !<own> b859e31c-4c76-46bd-bd6a-042228e52728
   Components:
     []
+- !<SceneObject/8cc8307d-c8e6-4a78-9879-556884225646>
+  PrefabRemaps:
+    []
+  Name: region_02_spine
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> e5d244e3-ac3e-47bf-a29b-9b972d898718
+    - !<own> a8445fd2-f592-472f-a3a5-1debba456257
+    - !<own> a160ae46-20a4-40da-b4a1-40199cb25ff0
+  Components:
+    []
+- !<RenderMeshVisual/8e64858f-05cc-471f-b4a2-99bc99df7706>
+  PrefabRemaps:
+    []
+  Name: grp_joint_costal_cartilages_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5ed6726c-f007-4cce-a865-f2d3faa5f5b4
+  Mesh: !<reference> 2dea7250-7f03-4369-8f87-054c347b9e4f
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/8e79af3e-cfa3-4d45-ab4a-01f20b78d80e>
+  PrefabRemaps:
+    []
+  Name: grp_skull_face_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> ed4ab97f-9887-4f4d-9f4f-c438d15b2a80
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/8e7d4d96-ebdb-4958-b9ce-cb5d1dc9902d>
+  PrefabRemaps:
+    []
+  Name: region_09_cartilage_joints
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 56969b4b-2aca-4b2c-9262-f023692fc00d
+    - !<own> 56d2425d-9517-40f9-b7db-1ce1b56363da
+    - !<own> b1f500d7-df4b-4041-8f3a-5eb4241f6e90
+    - !<own> c4e103ab-eef3-4547-97e3-eee899f43217
+    - !<own> c33c4cf7-ec59-40b5-bf14-a7b02e6503f8
+    - !<own> 211f86d2-28f4-40c6-b156-28b88915ed99
+    - !<own> f26b41a9-ca5e-48a7-aa81-2d94c4016760
+  Components:
+    []
+- !<SceneObject/8eb021ca-d5b4-4d90-985f-5f6a750ebc8b>
+  PrefabRemaps:
+    []
+  Name: grp_hand_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f3428591-1f29-48c5-b871-a6ae81e3c38e
 - !<SceneObject/8fe2a532-9bf3-4cde-b598-04ce5470718d>
   PrefabRemaps:
     []
@@ -1448,6 +3793,46 @@
     - !<own> e9454e66-5d09-4a8a-bcd7-dea762326a48
   Components:
     []
+- !<RenderMeshVisual/94f6a965-750c-4dff-9069-f4dc64ad41fc>
+  PrefabRemaps:
+    []
+  Name: grp_arm_forearm_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 0b33a402-38be-4a7a-8be8-0aa9214142c6
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/95925a9e-d35a-4b6f-bc58-0711c4be80db>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_sternum_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> efec1dfe-2a3c-47cd-909c-81641b1d107e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/988c408a-99dc-47e6-b7c4-efbf4bf8dc3c>
   PrefabRemaps:
     []
@@ -1461,6 +3846,21 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> a4de4ce7-f468-4966-8a06-e29eea60c023
+  Components:
+    []
+- !<SceneObject/9c09411d-ce1d-4bbb-9279-3ed460aa0624>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5ce85c93-e187-4e71-8aaf-0528f205f58b
   Components:
     []
 - !<SceneObject/9c3a7929-faa9-4369-a85c-c75a6ab4eee7>
@@ -1478,6 +3878,22 @@
     - !<own> 0cffb60e-73f6-43c5-bb4f-286d39e0f1f6
   Components:
     []
+- !<SceneObject/9c3cda39-43da-4e76-a7a0-564d8aa18beb>
+  PrefabRemaps:
+    []
+  Name: grp_skull_face
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8e79af3e-cfa3-4d45-ab4a-01f20b78d80e
+    - !<own> 76f2ea81-da96-4507-9e87-c1c749c976be
 - !<ScriptComponent/9ca8bf6a-28e9-4f4c-ac5d-5d4f9a41debd>
   PrefabRemaps:
     []
@@ -1494,6 +3910,29 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/9d812d79-bd3b-4ff6-9bc7-72fe4bc44425>
+  PrefabRemaps:
+    []
+  Name: Skeleton_Female_Root
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 7a4217ae-7a82-4633-8f9f-ce632721a2ef
+    - !<own> 588527a8-4b47-48c0-99aa-c728002500dd
+    - !<own> a2ecee70-80c1-4d43-bfe3-acccbe0eb868
+    - !<own> 4807e108-29d9-403a-9166-d59021081e3c
+    - !<own> a9ccca6d-e468-468e-a52b-ed35269c628e
+    - !<own> 6cb797ce-b069-474a-b6d7-5246ee390980
+    - !<own> e0cd0487-d9f6-452f-866b-1be86bead0df
+    - !<own> 5e97bd5d-3136-4051-9662-173494cfab77
+    - !<own> 8e7d4d96-ebdb-4958-b9ce-cb5d1dc9902d
+  Components:
+    []
 - !<SceneObject/9e373d68-993f-4c8f-83a0-6644f1d9fefd>
   PrefabRemaps:
     []
@@ -1524,6 +3963,55 @@
     - !<own> 46ea93d6-d161-4453-9064-6ac11e1d6523
   Components:
     []
+- !<SceneObject/a051657e-df29-4232-9d5c-078921b250be>
+  PrefabRemaps:
+    []
+  Name: grp_arm_humerus_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 74689447-3336-48ac-af53-2146557f39b0
+- !<SceneObject/a160ae46-20a4-40da-b4a1-40199cb25ff0>
+  PrefabRemaps:
+    []
+  Name: grp_spine_lumbar
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 25d8daa3-189b-4eb6-b5a6-e5504f924e2c
+- !<SceneObject/a2ecee70-80c1-4d43-bfe3-acccbe0eb868>
+  PrefabRemaps:
+    []
+  Name: region_03_thorax
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 7723fcf2-63c5-4539-aa58-565d870a9e73
+    - !<own> 5ad9d4c8-822e-45fc-ac12-8073e0523ea4
+    - !<own> 881475c1-ea91-4b56-b427-05b099b86c8d
+    - !<own> 6dea21a0-7b43-49e2-bb76-cd97f6181cc9
+    - !<own> 83c1e787-b0c4-4722-a85f-b8f1c03931d2
+  Components:
+    []
 - !<SceneObject/a4b1ce71-4840-4493-bc52-58f3c13933e1>
   PrefabRemaps:
     []
@@ -1543,6 +4031,26 @@
     - !<own> 82a4b4e8-283b-441c-8b94-9fdc50c958f2
   Components:
     []
+- !<RenderMeshVisual/a4d597f0-31f4-4d36-a114-a97d7953b8dd>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_true_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 023b6987-cf33-4f15-90f6-5f711c895bda
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/a4de4ce7-f468-4966-8a06-e29eea60c023>
   PrefabRemaps:
     []
@@ -1588,6 +4096,26 @@
     - !<own> d5f63266-b1ce-419f-847b-3c9f347b3ee2
   Components:
     []
+- !<RenderMeshVisual/a73dc364-1523-43eb-b853-4defd6e4442f>
+  PrefabRemaps:
+    []
+  Name: grp_spine_cervical_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 40c456de-82fc-49b2-97d1-ad93b382a79f
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/a7526b33-fca3-4f28-8e32-b0e9aa13c4b4>
   PrefabRemaps:
     []
@@ -1633,6 +4161,21 @@
     - !<own> 0c355300-e635-47c1-a8c3-5ddef30b8824
   Components:
     []
+- !<SceneObject/a8445fd2-f592-472f-a3a5-1debba456257>
+  PrefabRemaps:
+    []
+  Name: grp_spine_thoracic
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 6d8ea8e7-9bf3-422e-9cdf-c488f7eb7941
 - !<SceneObject/a98a7d22-28b9-4357-97cd-1486e721ac5d>
   PrefabRemaps:
     []
@@ -1648,6 +4191,62 @@
     []
   Components:
     - !<own> 11c4bb09-7c38-4023-9802-74f9f28709a9
+- !<SceneObject/a9ccca6d-e468-468e-a52b-ed35269c628e>
+  PrefabRemaps:
+    []
+  Name: region_05_hands
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 047b7422-96cc-460d-8c85-1b81cca9ae61
+    - !<own> 7d859878-be85-4ab1-adf5-4055e7d63eab
+  Components:
+    []
+- !<RenderMeshVisual/a9d75275-7df8-40d3-a9f1-84676e505280>
+  PrefabRemaps:
+    []
+  Name: grp_arm_humerus_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 7531e057-9bed-4f3f-b184-7acc269dc85f
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/ab066699-600c-48c3-b8b0-8954f967e3e4>
+  PrefabRemaps:
+    []
+  Name: grp_skull_face_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> e9c370a7-7773-498c-abe8-87a30a3cf0a8
+  Mesh: !<reference> f7ad9b37-3301-4f6f-97b4-1ab2d63535da
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/abfa4c71-3560-46f0-9471-90e212f21185>
   PrefabRemaps:
     []
@@ -1663,6 +4262,142 @@
     - !<own> f6687ab7-52ac-408d-a892-8a9559125450
   Components:
     []
+- !<SceneObject/acd3ac1c-827f-4be1-ad6d-1f33827d5383>
+  PrefabRemaps:
+    []
+  Name: grp_foot_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8742e1ce-850b-45c4-b83e-58f5caeec242
+- !<SceneObject/ad01ebf2-12b7-4319-a82b-b38fcaf3b62b>
+  PrefabRemaps:
+    []
+  Name: grp_spine_cervical
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a73dc364-1523-43eb-b853-4defd6e4442f
+- !<SceneObject/adba0744-138a-44fa-9bea-5e88a0e49c48>
+  PrefabRemaps:
+    []
+  Name: ScaleReference_Temp
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 200.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 1442a2a1-4b32-418a-bb42-deafdcb156f9
+  Components:
+    []
+- !<RenderMeshVisual/aea3eccc-44c4-4716-a77d-7f1b46834d9c>
+  PrefabRemaps:
+    []
+  Name: grp_leg_patella_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 103fb52b-ce96-46a7-a6b3-a137c4224d21
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/aefe1b9b-7bc1-4f22-979e-4d9407056f3d>
+  PrefabRemaps:
+    []
+  Name: grp_hand_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 2500213a-2478-498a-9dd3-d6151349ecc1
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/b1aa6d66-06f0-4ee4-aa45-a917e517c7db>
+  PrefabRemaps:
+    []
+  Name: region_08_feet
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 156b4fad-5b73-456a-a424-6fbb6e8a4103
+    - !<own> acd3ac1c-827f-4be1-ad6d-1f33827d5383
+  Components:
+    []
+- !<RenderMeshVisual/b1bd71cf-df4e-40d6-99f8-7951549e83df>
+  PrefabRemaps:
+    []
+  Name: grp_foot_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> ba879c29-80cb-403d-a148-0f9fd5c35d64
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/b1f500d7-df4b-4041-8f3a-5eb4241f6e90>
+  PrefabRemaps:
+    []
+  Name: grp_joint_shoulder
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 135f87b0-ebe1-4724-8bbe-f17769774e52
 - !<SceneObject/b22d97e6-4c06-4135-af29-d26adb2b9d86>
   PrefabRemaps:
     []
@@ -1678,6 +4413,41 @@
     - !<own> 3de2c7ea-1525-465a-9056-68565a4014a7
   Components:
     []
+- !<SceneObject/b2df33a5-6f6b-4b15-b54d-8da770df0309>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_clavicle_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4062d1cf-f7f5-46a1-91dc-38f70ed531c1
+- !<RenderMeshVisual/b3b7c571-5084-4ca2-b2e6-54d879b60119>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_clavicle_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 5d48b63a-5f84-402f-acaa-ac2de02e548e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/b463be13-dddb-4b36-a3dd-c344bd3d8ef5>
   PrefabRemaps:
     []
@@ -1706,6 +4476,23 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 23018601-1041-4785-a20e-9ad5ab722f95
+  Components:
+    []
+- !<SceneObject/b525738e-424f-4110-86bd-de888aa6a856>
+  PrefabRemaps:
+    []
+  Name: FloorAnchor
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -240.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 0970e0e6-9ba0-4856-a5a5-dc67acf669dd
+    - !<own> 56719067-9dc5-4ba1-8ae7-c7e4bee74689
+    - !<own> adba0744-138a-44fa-9bea-5e88a0e49c48
   Components:
     []
 - !<SceneObject/b54dc8b5-dbcf-4fcc-a310-fb436127cc60>
@@ -1738,6 +4525,41 @@
     []
   Components:
     []
+- !<SceneObject/b7fba059-4590-42ba-adfa-c68ce980904d>
+  PrefabRemaps:
+    []
+  Name: grp_joint_shoulder
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ff076c36-f229-44d2-a18c-f57a021e444a
+- !<RenderMeshVisual/b855c6a4-9a72-4c61-8fad-52054c46b31e>
+  PrefabRemaps:
+    []
+  Name: grp_spine_thoracic_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 01c1e289-a8b3-4cb6-8042-51503d5ebcd3
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/b859e31c-4c76-46bd-bd6a-042228e52728>
   PrefabRemaps:
     []
@@ -1753,6 +4575,26 @@
     - !<own> 44097eaf-01da-45fb-8973-3bd8172618de
   Components:
     []
+- !<RenderMeshVisual/b8e1a9df-40c8-4b15-a7ce-3e8f7b2da6b2>
+  PrefabRemaps:
+    []
+  Name: grp_joint_hip_labrum_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5ed6726c-f007-4cce-a865-f2d3faa5f5b4
+  Mesh: !<reference> d52894bb-def9-407a-8223-c57236d7d079
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/b93dfa60-41bd-4999-ac0f-4b2f1df2bdaf>
   PrefabRemaps:
     []
@@ -1768,6 +4610,62 @@
     - !<own> 11ac73c9-b802-4eb6-abf5-f73054ca7e20
   Components:
     []
+- !<RenderMeshVisual/b97cb80d-6a31-465d-92b4-7ce316080ad3>
+  PrefabRemaps:
+    []
+  Name: grp_leg_tibia_fibula_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> ed88afd7-ee6c-469b-b49d-82cc445b5826
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/ba938fd7-7c83-4842-8137-e7567d345735>
+  PrefabRemaps:
+    []
+  Name: grp_skull_face
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5d190d48-90ca-47cb-9f29-a757cb995a87
+    - !<own> ab066699-600c-48c3-b8b0-8954f967e3e4
+- !<RenderMeshVisual/bb43ae9a-2af1-490c-9985-6d2c2c032cd3>
+  PrefabRemaps:
+    []
+  Name: grp_skull_cranium_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 5c74f907-6613-4822-975e-bab65e16e427
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/bb75b5ea-8baf-4d8d-bcf8-49bd79873881>
   PrefabRemaps:
     []
@@ -1828,6 +4726,21 @@
     - !<own> fe93d992-1114-4f1f-8bef-0a0bbd75747d
   Components:
     []
+- !<SceneObject/bd67dc75-a5f3-4ced-bbde-8cba5325c405>
+  PrefabRemaps:
+    []
+  Name: grp_joint_costal_cartilages
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f0a367a7-43ba-4b39-9ac3-47bedff4707d
 - !<SceneObject/bf2095b6-c6f8-48c8-b840-e0a6cec0dc99>
   PrefabRemaps:
     []
@@ -1843,6 +4756,246 @@
     []
   Components:
     []
+- !<SceneObject/bf361864-a6b7-4e3c-a770-287dd1db9918>
+  PrefabRemaps:
+    []
+  Name: grp_leg_femur_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d68f2944-ba99-48e7-b7e7-665f781a2936
+- !<SceneObject/c0a88346-5d1c-4539-b7a7-e930fd6d7fd8>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_false_floating_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 11ed8729-c28f-4a21-86c1-3b782132e5de
+- !<SceneObject/c0a8fd48-a1ca-4e09-abf4-37efb3fcc56c>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_ribs_true_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a4d597f0-31f4-4d36-a114-a97d7953b8dd
+- !<SceneObject/c186237a-855b-4eeb-a45c-0270250a056d>
+  PrefabRemaps:
+    - 02a0fd13-26d9-41e8-97d4-9fef5ebc9a3c: 55c62c22-44ec-4176-758f-ce48502c21b2
+    - 047b7422-96cc-460d-8c85-1b81cca9ae61: 9708d6b9-875f-40e1-6aed-16c452f7d3c5
+    - 06b0a77c-d50e-42ac-ad52-8da031de60de: 6c28bd4a-32b9-4b34-6dfd-2c6190da11ba
+    - 09a2bcbe-a620-41b1-bd77-a9c8fbe18ac6: 7b5ce565-8365-4ec0-40a6-6e0eb25ede0b
+    - 0cdf76f0-bb3e-4597-8b38-715c05698c22: 266daf5e-2cf7-4ec2-6a63-4f62b0525c25
+    - 135f87b0-ebe1-4724-8bbe-f17769774e52: 57c45117-1485-4e98-592e-3b409971609b
+    - 161491d7-45f1-4af4-b2f4-75097f035deb: 7ce570ab-62a6-49ea-45e8-a7dfa1d2c09f
+    - 1a34fead-cc24-454d-be5a-0c0183ce2ae0: 329a925f-1cb5-4057-5a5d-20e6a47ce57b
+    - 201079e0-c2f8-4072-90ab-9cd94e432a36: 5124c4c8-7bda-4529-401b-c92318a2e9b9
+    - 208e21c6-92ab-425b-af8d-5dd43504d679: 5e0b5c68-60f1-47e1-40f7-199829bb509b
+    - 211f86d2-28f4-40c6-b156-28b88915ed99: 5ebdda57-a495-4555-5e42-27547a16d5f4
+    - 2588ad22-5197-4b3e-b3d3-70330a20a80b: 505574ca-e119-4e17-4f77-6016c1f3d259
+    - 2711f23b-11bd-48f5-a09b-3d4f16d08001: 81833a54-34cd-462e-6ac0-7d5f4ee56817
+    - 2b12193a-c2a3-4649-82e1-3bd788fcc60a: 4351fc3f-deca-4729-69ac-417b83187093
+    - 2ebdaf23-69e7-4492-bc0c-d21624c4ab7c: 8163ea83-8e74-4418-6950-59c2a91892fa
+    - 2ecc75fe-92f8-4573-8f1a-cc00da68c621: 96f2151c-3200-404c-6f8e-53cb8bf23fc9
+    - 2f959d33-6d0d-48a3-84fb-a52cdf13ac1c: cc9ec051-8065-47ac-6cc3-cd3731613aff
+    - 30668b7c-7457-446c-a05f-a260e7579828: 188c5090-56e0-4ef3-5ca7-6dfa2dd38f0e
+    - 3157a4d0-5350-44fa-b4f0-950349ca344e: 70023dc0-0572-4b63-6374-e4e03f68c092
+    - 333d1c2a-3a39-4b7d-a7ee-fdf05ed27170: 43a2f366-095c-46d5-673a-2698233a1102
+    - 3675b224-4bb2-4d5b-b4fd-a13846d2e455: 5a089391-223e-4542-6e6d-1f951fdf4e9d
+    - 44c1b8fb-aff6-4379-9899-a17a211a1848: 713619cf-c62a-421e-71e6-401b0583ab50
+    - 45a0d782-2742-41fc-8886-c046f1e63fa7: 034fef15-df56-4ba2-47ff-2b27340330ec
+    - 460d00f3-81d8-4d51-92aa-1356b9a96c4c: 75a70e52-e8e1-4330-63ae-02fbbca9f734
+    - 4807e108-29d9-403a-9166-d59021081e3c: 53a881e0-8db4-4993-61d7-841c4045c01f
+    - 4c7cb510-f470-4a74-83f3-7765e76062d1: 09390747-95e1-40a0-5b30-53bdb6aa5d4c
+    - 5222c13e-86b2-4b58-a624-e665207d314d: 53e3ef17-0f21-48ac-5026-0200acdef021
+    - 56969b4b-2aca-4b2c-9262-f023692fc00d: 06d34662-cf9b-420d-6e46-6ba64bf3b7a9
+    - 56d2425d-9517-40f9-b7db-1ce1b56363da: 2e2a3c4d-c619-4811-4cd2-dff00816432e
+    - 588527a8-4b47-48c0-99aa-c728002500dd: 9157dc0c-10da-4ac1-6781-52187c702217
+    - 5ad9d4c8-822e-45fc-ac12-8073e0523ea4: 47831cc0-e25c-4359-4726-2460bfecb09a
+    - 5d190d48-90ca-47cb-9f29-a757cb995a87: 247c1659-adc9-44c8-61b2-065760668aff
+    - 5da54b44-2f75-4054-a646-ed3c1088f5eb: 43e88ffa-52b7-4b4e-6023-81d9a668f97d
+    - 5e146e12-c323-4bf9-a62d-b5f032781b68: 4f5d3957-e64e-494e-4c9f-4a7473eee854
+    - 5e97bd5d-3136-4051-9662-173494cfab77: e6c92fd4-b248-4669-61ef-ab7c5870ccc3
+    - 666c3544-1ad0-4d10-94c7-f47d0d65911b: 225dcc89-67e3-429b-5548-5edf96b9ca73
+    - 66ace4f0-caa3-4634-ac90-c869efb346e6: 3bae9469-4fe6-49fb-5c96-5820b849f54b
+    - 66c51e59-9e40-4179-9a79-dcb312307398: af3f3970-8de7-40f8-68fd-a212cbfef07d
+    - 680e4233-1942-40c4-b67d-399b3ad44533: 8c33a11d-8e67-4169-6270-10c129e2c843
+    - 6c541728-bebd-408f-862b-72460a24f296: 4cee4442-7a59-488c-5935-580edcb45a8c
+    - 6cb797ce-b069-474a-b6d7-5246ee390980: d28ea1df-2edd-4dca-7624-f2f5e651c7c3
+    - 6dea21a0-7b43-49e2-bb76-cd97f6181cc9: 1c99cbdc-68c2-49e1-6b67-f0839aab6bf9
+    - 73916f37-8ad4-4e8f-a1aa-d5d248fa8a59: b6a5a21d-f88d-4a19-7ea1-a45de6a6cb81
+    - 74689447-3336-48ac-af53-2146557f39b0: 6577d970-2853-4628-4983-5453e2f5c8cf
+    - 75ceccec-43c9-4cb4-9ce8-dd1065bfb991: c3866798-d1a7-42f7-4ff4-719a277e1a19
+    - 7723fcf2-63c5-4539-aa58-565d870a9e73: 4a3ece04-31eb-43e1-6627-7e7e0f4575e3
+    - 7a4217ae-7a82-4633-8f9f-ce632721a2ef: fd86af6d-7926-4e74-6a81-06515ed07d62
+    - 7a56f48a-3f00-4f93-8b72-5fba2aa2f7c9: f203c074-cbc2-4450-53e1-0062b58b204c
+    - 7cb44f65-19c8-4c54-ac4d-5412cf4b5451: 6f4efecc-dfff-4962-7320-db0ad60041a8
+    - 7d859878-be85-4ab1-adf5-4055e7d63eab: 430f76ea-a305-4bf2-4497-91febd6b78cd
+    - 7f853b45-a01c-4708-ab47-642ad2f16c5f: b988bf38-83cf-4782-52c1-f3ac2c53c942
+    - 83001330-b835-4caa-b039-1f5b4a4b408d: 22b7a3c3-6b25-43f0-7eb5-d04432442b49
+    - 83c1e787-b0c4-4722-a85f-b8f1c03931d2: 72e7cb38-116b-4135-4d47-a505352f9e67
+    - 86d285a0-56b3-4709-9fca-a174b0bf4a74: 05742137-d5c2-465b-4b13-a54f5fc74b55
+    - 8713f945-e4d7-481f-afd4-b90ee12bd26b: 9bb2fc32-8cb7-414a-6672-d2db425737f7
+    - 87de3ff3-871a-48dd-9c1e-f95d7f2d695d: f9f57fe4-27c0-48e3-4dd0-63470449e05c
+    - 881475c1-ea91-4b56-b427-05b099b86c8d: b6d45f5f-20a1-4e53-7837-a51504b83b61
+    - 89c2c965-433d-467d-b5d3-f8318055dda7: e48a2f57-1db9-4e92-7f14-b0b6c78e4b5f
+    - 8b85669d-724c-466c-b020-cbaacdb5d81f: 99930e1d-3bcd-4a00-5ada-ecc1af060cb8
+    - 8ca1f8dd-13b3-4dfd-a9ed-c52e5045bf14: 6daffad8-1ce2-4f74-515f-20e75724bf6b
+    - 8e64858f-05cc-471f-b4a2-99bc99df7706: c2bd4f95-618c-4198-6b7c-032ba42be873
+    - 8e7d4d96-ebdb-4958-b9ce-cb5d1dc9902d: 6407b98d-3b00-44f6-44da-7a6ed8c432a6
+    - 95925a9e-d35a-4b6f-bc58-0711c4be80db: a8a6fec0-e299-4548-661f-956737af93d7
+    - 9d812d79-bd3b-4ff6-9bc7-72fe4bc44425: c4874e3b-62af-4df9-5783-62fa245738db
+    - a051657e-df29-4232-9d5c-078921b250be: b66c7271-2a4d-46b0-42f5-93a4276dfd09
+    - a2ecee70-80c1-4d43-bfe3-acccbe0eb868: be281b26-74ca-4ae6-4242-7210e0126811
+    - a73dc364-1523-43eb-b853-4defd6e4442f: c0129b64-3702-41c2-6d73-fd48758f2cf0
+    - a9ccca6d-e468-468e-a52b-ed35269c628e: b8f3823e-3756-4b89-4679-449c8540be70
+    - ab066699-600c-48c3-b8b0-8954f967e3e4: 8064491c-7325-4a07-50ec-3c0ad17a6fe3
+    - ad01ebf2-12b7-4319-a82b-b38fcaf3b62b: a8e608de-d1a8-4e78-5d22-7a291671046f
+    - b1bd71cf-df4e-40d6-99f8-7951549e83df: fdf9aee8-0a7f-4098-51d0-82038ed1e3cf
+    - b1f500d7-df4b-4041-8f3a-5eb4241f6e90: 68f467ba-fcd8-4621-60b2-85d71c22fb50
+    - b3b7c571-5084-4ca2-b2e6-54d879b60119: 50a1a624-1bcf-4419-51c4-a710b6644027
+    - b855c6a4-9a72-4c61-8fad-52054c46b31e: 39009eb3-03b7-468b-5ab7-7b3a0346b088
+    - b8e1a9df-40c8-4b15-a7ce-3e8f7b2da6b2: 0c5b8c59-4721-418f-5d86-876e153ff3cb
+    - ba938fd7-7c83-4842-8137-e7567d345735: 4bf30f35-e0aa-45df-57e3-2cbaa4c72ebe
+    - c186237a-855b-4eeb-a45c-0270250a056d: 8adbeb98-56d8-4e57-543e-e2b222a70fd4
+    - c33c4cf7-ec59-40b5-bf14-a7b02e6503f8: eb6ceb6d-feee-4830-5df5-35ed04ffc8e2
+    - c4e103ab-eef3-4547-97e3-eee899f43217: b32fcd4e-800e-4019-5a37-83fc3f5b0815
+    - c719b777-961d-4238-9a3d-6e8b90888ba5: 55706d5a-1ac8-4532-6804-97421d2c0961
+    - c97af651-e588-415d-ab11-26a4846b2fa1: 7e66afa6-dd9c-468d-47f9-160265c6d3ce
+    - caf4ce9d-c090-4ffe-871a-afe2673c4cd9: ec2b9a02-2955-4b02-76ff-bde48b66315a
+    - d14d3dc6-6b2a-4659-b72c-4fb83b2b25d3: 996bf55a-0518-44dc-413f-7bddd493a108
+    - d9340ad2-f882-4fc4-9cbd-ae1a81d2f957: 73054f6a-3b62-476e-4030-cd77c99bd367
+    - d9753d9f-ecda-46d0-b5f1-5c6bb8e981e5: afefa862-eef9-471a-7207-fc5fd0cee2eb
+    - dbe76c6b-f08b-421d-9978-27862ffb0fc2: 97603682-efb9-469b-42f1-808e409fb0a5
+    - dc73a60c-b8a4-4a16-9c3a-5559472942bd: 4eb55080-9f81-4fe3-659f-d31594ba6ec3
+    - dee8f325-5b88-4024-b073-7fc8429a4196: fa5486dc-2b33-43b5-5414-fbc5d1addc18
+    - e0cd0487-d9f6-452f-866b-1be86bead0df: 42744edc-6f52-4439-5378-7a4de3472174
+    - e9053937-da18-4b01-8758-984cdee4d4d1: a840be58-d3f2-401d-4112-a4ac4ce6253f
+    - e9f3733b-f836-41a2-89b0-67cf67ffb192: f4ffcb93-70f7-4019-7b9d-e262377c8097
+    - ebaaeca0-1785-49de-b95d-003134e0cb47: f7ef4e2d-a23f-4297-5811-0c392766405e
+    - ee39f7f1-46db-431d-aee2-0e642343dbb7: 480b2def-caee-4f73-746c-4c3e6bda6dfb
+    - f26b41a9-ca5e-48a7-aa81-2d94c4016760: 47202f02-cda5-442f-6af6-d6995bf2220d
+    - fe8c6693-e464-4547-90e1-b71117abb7c8: 0da6d387-69ac-41ff-7c12-062b73e4c765
+  Name: skeleton_female_ar
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 86d285a0-56b3-4709-9fca-a174b0bf4a74
+  Components:
+    []
+- !<SceneObject/c33c4cf7-ec59-40b5-bf14-a7b02e6503f8>
+  PrefabRemaps:
+    []
+  Name: grp_joint_knee_menisci
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5222c13e-86b2-4b58-a624-e665207d314d
+- !<SceneObject/c4e103ab-eef3-4547-97e3-eee899f43217>
+  PrefabRemaps:
+    []
+  Name: grp_joint_hip_labrum
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b8e1a9df-40c8-4b15-a7ce-3e8f7b2da6b2
+- !<RenderMeshVisual/c6e6aa77-ec3e-4dd1-a3f4-3bf93138dd69>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_sacrum_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> a202e080-df7d-472c-96b0-84a18187be70
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/c6e829bc-bc6b-4323-87cd-5d084d11bae7>
+  PrefabRemaps:
+    []
+  Name: grp_arm_humerus_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 6ba997be-5fac-410d-999b-89b3d72e07d7
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/c719b777-961d-4238-9a3d-6e8b90888ba5>
+  PrefabRemaps:
+    []
+  Name: grp_skull_mandible
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 30668b7c-7457-446c-a05f-a260e7579828
+    - !<own> 02a0fd13-26d9-41e8-97d4-9fef5ebc9a3c
 - !<ScriptComponent/c8e031d3-a8a1-468a-a419-427f8556de4c>
   PrefabRemaps:
     []
@@ -1871,6 +5024,51 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/c97af651-e588-415d-ab11-26a4846b2fa1>
+  PrefabRemaps:
+    []
+  Name: grp_leg_tibia_fibula_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 201079e0-c2f8-4072-90ab-9cd94e432a36
+- !<SceneObject/c9c5e20b-8ce1-46e0-b797-aeea9f0ecb46>
+  PrefabRemaps:
+    []
+  Name: ScaleRef_Cube_100cm
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 0970a183-a3d1-43b2-b096-271c619f8da3
+- !<SceneObject/c9d0e454-6471-4de8-a6e3-37548b440a01>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6ad78d9a-e226-43db-b63b-69cd7b07c47b
+  Components:
+    []
 - !<SceneObject/ca40734c-262f-48d3-affa-9f99cd2940f7>
   PrefabRemaps:
     []
@@ -1886,6 +5084,66 @@
     - !<own> 0a0e1d78-8246-4f5b-ab1a-fdc51837956d
   Components:
     []
+- !<RenderMeshVisual/ca6d6629-9a78-46bc-9961-4d6e44860fc8>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_scapula_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 282d5664-bd3b-44b8-b7a3-a58e1b7d6482
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/caf4ce9d-c090-4ffe-871a-afe2673c4cd9>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_hip_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> af90ac3c-d4ae-45a7-b865-5a9349565d56
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/cba71de6-3080-4528-9c0d-4bb5e7a145af>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_hip_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> c66bfa8a-8ce0-4aa6-9e67-3a6470ba3e0d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<Skin/ccf4d3bc-d3c2-4580-b9c5-62f164ef7eef>
   PrefabRemaps:
     []
@@ -1971,6 +5229,25 @@
     - !<own> 650dc0b4-8d22-4aab-87b4-d8e56fb59a67
   Components:
     - !<own> 0847d2bb-a13f-4c4a-a404-169f67308f6f
+- !<SceneObject/cf364d83-fa54-4f9b-b353-5c667d5cb6a6>
+  PrefabRemaps:
+    []
+  Name: region_03_thorax
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> fafddded-583d-4d2a-aa57-c59c403c1728
+    - !<own> c0a8fd48-a1ca-4e09-abf4-37efb3fcc56c
+    - !<own> 3743b09e-4041-4c43-a4ae-edd5cc9f13e4
+    - !<own> c0a88346-5d1c-4539-b7a7-e930fd6d7fd8
+    - !<own> 0824b286-f792-4f01-8069-93f624658ea5
+  Components:
+    []
 - !<SceneObject/d08269e3-acd4-4156-b5b9-477ca259611d>
   PrefabRemaps:
     []
@@ -1986,6 +5263,41 @@
     - !<own> bb9036be-541f-49e7-9554-c297d354da21
   Components:
     []
+- !<SceneObject/d0af9208-6ec8-4f88-ad10-9095d9870995>
+  PrefabRemaps:
+    []
+  Name: grp_leg_patella_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> aea3eccc-44c4-4716-a77d-7f1b46834d9c
+- !<RenderMeshVisual/d14d3dc6-6b2a-4659-b72c-4fb83b2b25d3>
+  PrefabRemaps:
+    []
+  Name: grp_hand_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> f5169c44-a47b-4025-bf26-528eccd2e516
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<ScriptComponent/d3e2fbc5-8795-4913-9af6-c8626f8e6d9c>
   PrefabRemaps:
     []
@@ -2021,6 +5333,21 @@
     - !<own> 38562bff-09c5-4232-bff1-7ea62a1e7ec5
   Components:
     []
+- !<SceneObject/d584acb9-f23a-4892-91d0-76d314801a1a>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_scapula_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 057ae877-6d30-45fd-8b3a-10493718ee08
 - !<SceneObject/d5f63266-b1ce-419f-847b-3c9f347b3ee2>
   PrefabRemaps:
     []
@@ -2036,6 +5363,26 @@
     - !<own> bbcbfc17-8d65-4333-bce1-6f7239f690b8
   Components:
     []
+- !<RenderMeshVisual/d68f2944-ba99-48e7-b7e7-665f781a2936>
+  PrefabRemaps:
+    []
+  Name: grp_leg_femur_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 4e86ea7d-ea95-4f4c-bd1f-e1540b829dc4
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/d9071294-12e8-425f-98f1-bf308a02639e>
   PrefabRemaps:
     []
@@ -2066,6 +5413,46 @@
     - !<own> 74d13517-1dbf-42e6-b536-27afc4909c65
   Components:
     []
+- !<RenderMeshVisual/d9340ad2-f882-4fc4-9cbd-ae1a81d2f957>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_clavicle_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 5c4b1faa-f0cf-4858-bb9b-ae5336305ff3
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/d9753d9f-ecda-46d0-b5f1-5c6bb8e981e5>
+  PrefabRemaps:
+    []
+  Name: grp_joint_pelvic_symphyses_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5ed6726c-f007-4cce-a865-f2d3faa5f5b4
+  Mesh: !<reference> 80baffbf-aa6f-4613-8c35-2c8213c59fa7
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/da214b27-43a7-4db4-90fd-993798e859d9>
   PrefabRemaps:
     []
@@ -2096,6 +5483,61 @@
     - !<own> f74a6bbb-4fba-4d8b-9b4e-64dd1c3e9ac3
   Components:
     []
+- !<RenderMeshVisual/da8a3c19-1da9-429d-83b2-6ccf6150c8ca>
+  PrefabRemaps:
+    []
+  Name: ScaleRef_Ruler_170cm_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> e3e86e5c-8631-47aa-959f-d5610fcc5612
+  Mesh: !<reference> 9ac366fa-ac86-47c8-ae4b-e1a049a040dc
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/dbe76c6b-f08b-421d-9978-27862ffb0fc2>
+  PrefabRemaps:
+    []
+  Name: grp_hand_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 1731e843-42f9-45d4-9182-8de784f0ae2c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/dc73a60c-b8a4-4a16-9c3a-5559472942bd>
+  PrefabRemaps:
+    []
+  Name: grp_spine_thoracic
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b855c6a4-9a72-4c61-8fad-52054c46b31e
 - !<SceneObject/dcc36a33-e23d-48f3-8e96-f9c9fd3cd030>
   PrefabRemaps:
     []
@@ -2124,6 +5566,61 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> d4a9c5e3-fe96-4824-9b20-59f5ad39eabd
+  Components:
+    []
+- !<RenderMeshVisual/dce32c1e-5ff5-429c-b696-281d95e4e125>
+  PrefabRemaps:
+    []
+  Name: grp_arm_forearm_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> c5f5dd02-be35-4e71-a0b1-b4e897be555f
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/dee8f325-5b88-4024-b073-7fc8429a4196>
+  PrefabRemaps:
+    []
+  Name: grp_leg_femur_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 2b12193a-c2a3-4649-82e1-3bd788fcc60a
+- !<SceneObject/e0cd0487-d9f6-452f-866b-1be86bead0df>
+  PrefabRemaps:
+    []
+  Name: region_07_thighs_legs
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6c541728-bebd-408f-862b-72460a24f296
+    - !<own> dee8f325-5b88-4024-b073-7fc8429a4196
+    - !<own> 83001330-b835-4caa-b039-1f5b4a4b408d
+    - !<own> fe8c6693-e464-4547-90e1-b71117abb7c8
+    - !<own> c97af651-e588-415d-ab11-26a4846b2fa1
+    - !<own> 8713f945-e4d7-481f-afd4-b90ee12bd26b
   Components:
     []
 - !<RenderMeshVisual/e1031f7e-3474-489f-a529-282f7192f812>
@@ -2201,6 +5698,21 @@
     InvertRotation: false
   SurfaceOptions: !<SurfaceOptions>
     EnhanceWithNativeAR: false
+- !<SceneObject/e5d244e3-ac3e-47bf-a29b-9b972d898718>
+  PrefabRemaps:
+    []
+  Name: grp_spine_cervical
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4c11470e-92f9-4272-90d9-90378ebc6d0f
 - !<SceneObject/e76a5053-8f30-4cda-9cd1-def2036e3255>
   PrefabRemaps:
     []
@@ -2216,6 +5728,41 @@
     - !<own> 0f983d21-20bc-4d89-a991-fbb95bacbd64
   Components:
     []
+- !<SceneObject/e873aa47-704b-42e1-a4af-ed584bfeb489>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_hip_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> cba71de6-3080-4528-9c0d-4bb5e7a145af
+- !<RenderMeshVisual/e9053937-da18-4b01-8758-984cdee4d4d1>
+  PrefabRemaps:
+    []
+  Name: grp_joint_intervertebral_discs_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5ed6726c-f007-4cce-a865-f2d3faa5f5b4
+  Mesh: !<reference> ed73350e-9e72-4304-8a5f-b258b6529c87
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/e9454e66-5d09-4a8a-bcd7-dea762326a48>
   PrefabRemaps:
     []
@@ -2254,6 +5801,91 @@
     Fingers_length: 0.000000
     Thumb_inflate: 0.000000
     Thumb_length: 0.000000
+- !<SceneObject/e9f3733b-f836-41a2-89b0-67cf67ffb192>
+  PrefabRemaps:
+    []
+  Name: grp_shoulder_scapula_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 7a56f48a-3f00-4f93-8b72-5fba2aa2f7c9
+- !<SceneObject/eb6e407a-1b03-4972-a5c9-afba0db24ac2>
+  PrefabRemaps:
+    []
+  Name: grp_joint_tmj_discs
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 08981bc4-87de-46e4-b736-41bb1069e3e8
+- !<SceneObject/ebaaeca0-1785-49de-b95d-003134e0cb47>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_hip_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5da54b44-2f75-4054-a646-ed3c1088f5eb
+- !<RenderMeshVisual/ee39f7f1-46db-431d-aee2-0e642343dbb7>
+  PrefabRemaps:
+    []
+  Name: grp_leg_femur_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
+  Mesh: !<reference> 65489140-a450-4152-bad3-e871d1d3359e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/ef674265-721c-4083-a0d5-8d0e65efa079>
+  PrefabRemaps:
+    []
+  Name: grp_leg_femur_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> 359a844a-07dc-4c1b-a996-87a6ac315330
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/f0394c5d-4c44-4c65-a77c-e1c7e05ca905>
   PrefabRemaps:
     []
@@ -2269,6 +5901,82 @@
     []
   Components:
     []
+- !<RenderMeshVisual/f0a367a7-43ba-4b39-9ac3-47bedff4707d>
+  PrefabRemaps:
+    []
+  Name: grp_joint_costal_cartilages_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 82b8d15e-d233-4c58-b5e5-421e5772b306
+  Mesh: !<reference> c23a2af3-8e5a-4a6c-bb2c-b0dd91ab9347
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/f26b41a9-ca5e-48a7-aa81-2d94c4016760>
+  PrefabRemaps:
+    []
+  Name: grp_joint_tmj_discs
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 3157a4d0-5350-44fa-b4f0-950349ca344e
+- !<SceneObject/f2818ff8-b1ed-4f94-a9b7-bd9d896755b0>
+  PrefabRemaps:
+    []
+  Name: region_09_cartilage_joints
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 7832ad83-877a-4bf3-ad60-e0c20f0ca0fb
+    - !<own> bd67dc75-a5f3-4ced-bbde-8cba5325c405
+    - !<own> b7fba059-4590-42ba-adfa-c68ce980904d
+    - !<own> 01099d60-0288-41ca-b682-6d779d909be2
+    - !<own> 65f9a641-4c94-411e-b467-aa78de4ef5df
+    - !<own> 82261cd5-afa3-4688-b6da-633ed1bfa11f
+    - !<own> eb6e407a-1b03-4972-a5c9-afba0db24ac2
+  Components:
+    []
+- !<RenderMeshVisual/f3428591-1f29-48c5-b871-a6ae81e3c38e>
+  PrefabRemaps:
+    []
+  Name: grp_hand_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
+  Mesh: !<reference> f6e9d798-964a-4937-b584-43e11d676c1e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/f36287fd-ed56-442d-ba20-78f9ef6f3502>
   PrefabRemaps:
     []
@@ -2364,6 +6072,51 @@
     - !<own> a7526b33-fca3-4f28-8e32-b0e9aa13c4b4
   Components:
     []
+- !<SceneObject/f8d4e770-6265-4b21-91a9-0d75a32de759>
+  PrefabRemaps:
+    []
+  Name: grp_leg_patella_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 0d3a82a3-b7ac-4093-b5d5-5744e2b06e6d
+- !<SceneObject/fafddded-583d-4d2a-aa57-c59c403c1728>
+  PrefabRemaps:
+    []
+  Name: grp_thorax_sternum
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 86f50cc3-9136-481c-8b3f-84b5bc40bf7b
+- !<SceneObject/fbb6188e-2b5a-4611-8193-d93fc081426d>
+  PrefabRemaps:
+    []
+  Name: grp_pelvis_sacrum
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c6e6aa77-ec3e-4dd1-a3f4-3bf93138dd69
 - !<SceneObject/fcc185fc-4e88-4e9e-9c71-40bd83b1b0ed>
   PrefabRemaps:
     []
@@ -2379,6 +6132,21 @@
     - !<own> 2dae2a27-8ce6-466a-8bff-622195c1b3a8
   Components:
     []
+- !<SceneObject/fe8c6693-e464-4547-90e1-b71117abb7c8>
+  PrefabRemaps:
+    []
+  Name: grp_leg_patella_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 73916f37-8ad4-4e8f-a1aa-d5d248fa8a59
 - !<SceneObject/fe93d992-1114-4f1f-8bef-0a0bbd75747d>
   PrefabRemaps:
     []
@@ -2394,3 +6162,23 @@
     - !<own> bb75b5ea-8baf-4d8d-bcf8-49bd79873881
   Components:
     []
+- !<RenderMeshVisual/ff076c36-f229-44d2-a18c-f57a021e444a>
+  PrefabRemaps:
+    []
+  Name: grp_joint_shoulder_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 82b8d15e-d233-4c58-b5e5-421e5772b306
+  Mesh: !<reference> cc4df465-f71b-4f3a-a26a-a00cf94457a5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
