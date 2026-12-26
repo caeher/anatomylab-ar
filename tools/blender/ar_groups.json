@@ -1,0 +1,50 @@
+[
+ {"id":"grp_skull_cranium","region":"region_01_head_neck","side":"midline","meshes":8,"tris":4200,"src":"(Frontal|Parietal|Temporal|Occipital|Sphenoid|Ethmoid) bone(\\.[lr])?"},
+ {"id":"grp_skull_face","region":"region_01_head_neck","side":"midline","meshes":27,"tris":3600,"src":"(Maxilla|Vomer|(Palatine|Nasal|Lacrimal|Zygomatic|Inferior nasal concha) bone|Upper .+)(\\.[lr])?"},
+ {"id":"grp_skull_mandible","region":"region_01_head_neck","side":"midline","meshes":15,"tris":1900,"src":"Mandible|Lower .+\\.[lr]"},
+ {"id":"grp_neck_hyoid","region":"region_01_head_neck","side":"midline","meshes":1,"tris":100,"src":"Hyoid bone"},
+
+ {"id":"grp_spine_cervical","region":"region_02_spine","side":"midline","meshes":7,"tris":1400,"src":"Atlas \\(C1\\)|Axis \\(C2\\)|Vertebra C[3-7]"},
+ {"id":"grp_spine_thoracic","region":"region_02_spine","side":"midline","meshes":12,"tris":3000,"src":"Vertebra T[0-9]+"},
+ {"id":"grp_spine_lumbar","region":"region_02_spine","side":"midline","meshes":5,"tris":1600,"src":"Vertebra L[1-5]"},
+
+ {"id":"grp_thorax_sternum","region":"region_03_thorax","side":"midline","meshes":3,"tris":400,"src":"Manubrium of sternum|Body of sternum|Xiphoid process"},
+ {"id":"grp_thorax_ribs_true_L","region":"region_03_thorax","side":"left","meshes":7,"tris":1500,"src":"(First|Second|Third|Fourth|Fifth|Sixth|Seventh) rib\\.l"},
+ {"id":"grp_thorax_ribs_true_R","region":"region_03_thorax","side":"right","meshes":7,"tris":1500,"src":"(First|Second|Third|Fourth|Fifth|Sixth|Seventh) rib\\.r"},
+ {"id":"grp_thorax_ribs_false_floating_L","region":"region_03_thorax","side":"left","meshes":5,"tris":800,"src":"(Eighth|Ninth|Tenth|Eleventh|Twelfth) rib\\.l"},
+ {"id":"grp_thorax_ribs_false_floating_R","region":"region_03_thorax","side":"right","meshes":5,"tris":800,"src":"(Eighth|Ninth|Tenth|Eleventh|Twelfth) rib\\.r"},
+
+ {"id":"grp_shoulder_clavicle_L","region":"region_04_shoulder_arms","side":"left","meshes":1,"tris":200,"src":"Clavicle\\.l"},
+ {"id":"grp_shoulder_clavicle_R","region":"region_04_shoulder_arms","side":"right","meshes":1,"tris":200,"src":"Clavicle\\.r"},
+ {"id":"grp_shoulder_scapula_L","region":"region_04_shoulder_arms","side":"left","meshes":1,"tris":850,"src":"Scapula\\.l"},
+ {"id":"grp_shoulder_scapula_R","region":"region_04_shoulder_arms","side":"right","meshes":1,"tris":850,"src":"Scapula\\.r"},
+ {"id":"grp_arm_humerus_L","region":"region_04_shoulder_arms","side":"left","meshes":1,"tris":500,"src":"Humerus\\.l"},
+ {"id":"grp_arm_humerus_R","region":"region_04_shoulder_arms","side":"right","meshes":1,"tris":500,"src":"Humerus\\.r"},
+ {"id":"grp_arm_forearm_L","region":"region_04_shoulder_arms","side":"left","meshes":2,"tris":550,"src":"(Radius|Ulna)\\.l"},
+ {"id":"grp_arm_forearm_R","region":"region_04_shoulder_arms","side":"right","meshes":2,"tris":550,"src":"(Radius|Ulna)\\.r"},
+
+ {"id":"grp_hand_L","region":"region_05_hands","side":"left","meshes":27,"tris":1500,"src":"((Capitate|Hamate|Lunate|Pisiform|Scaphoid|Trapezium|Trapezoid|Triquetrum) bone|.+ metacarpal bone|.+ finger of hand)\\.l"},
+ {"id":"grp_hand_R","region":"region_05_hands","side":"right","meshes":27,"tris":1500,"src":"((Capitate|Hamate|Lunate|Pisiform|Scaphoid|Trapezium|Trapezoid|Triquetrum) bone|.+ metacarpal bone|.+ finger of hand)\\.r"},
+
+ {"id":"grp_pelvis_hip_L","region":"region_06_pelvis","side":"left","meshes":1,"tris":3400,"src":"Hip bone\\.l"},
+ {"id":"grp_pelvis_hip_R","region":"region_06_pelvis","side":"right","meshes":1,"tris":3400,"src":"Hip bone\\.r"},
+ {"id":"grp_pelvis_sacrum","region":"region_06_pelvis","side":"midline","meshes":2,"tris":2200,"src":"Sacrum|Coccyx","also":["region_02_spine"]},
+
+ {"id":"grp_leg_femur_L","region":"region_07_thighs_legs","side":"left","meshes":1,"tris":900,"src":"Femur\\.l"},
+ {"id":"grp_leg_femur_R","region":"region_07_thighs_legs","side":"right","meshes":1,"tris":900,"src":"Femur\\.r"},
+ {"id":"grp_leg_patella_L","region":"region_07_thighs_legs","side":"left","meshes":1,"tris":100,"src":"Patella\\.l"},
+ {"id":"grp_leg_patella_R","region":"region_07_thighs_legs","side":"right","meshes":1,"tris":100,"src":"Patella\\.r"},
+ {"id":"grp_leg_tibia_fibula_L","region":"region_07_thighs_legs","side":"left","meshes":2,"tris":650,"src":"(Tibia|Fibula)\\.l"},
+ {"id":"grp_leg_tibia_fibula_R","region":"region_07_thighs_legs","side":"right","meshes":2,"tris":650,"src":"(Tibia|Fibula)\\.r"},
+
+ {"id":"grp_foot_L","region":"region_08_feet","side":"left","meshes":27,"tris":1450,"src":"(Calcaneus|Talus|(Cuboid|Navicular|.+ cuneiform|.+ metatarsal) bone|Sesamoid bones of foot|.+ finger of foot)\\.l"},
+ {"id":"grp_foot_R","region":"region_08_feet","side":"right","meshes":27,"tris":1450,"src":"(Calcaneus|Talus|(Cuboid|Navicular|.+ cuneiform|.+ metatarsal) bone|Sesamoid bones of foot|.+ finger of foot)\\.r"},
+
+ {"id":"grp_joint_intervertebral_discs","region":"region_09_cartilage_joints","side":"midline","meshes":23,"tris":1100,"src":"Intervertebral disc .+","also":["region_02_spine"]},
+ {"id":"grp_joint_costal_cartilages","region":"region_09_cartilage_joints","side":"bilateral","meshes":20,"tris":1100,"src":"Costal cartilage of .+","also":["region_03_thorax"]},
+ {"id":"grp_joint_shoulder","region":"region_09_cartilage_joints","side":"bilateral","meshes":6,"tris":240,"src":"(Glenoid labrum|Articular disc of (acromioclavicular|sternoclavicular) joint)\\.[lr]","also":["region_04_shoulder_arms"]},
+ {"id":"grp_joint_hip_labrum","region":"region_09_cartilage_joints","side":"bilateral","meshes":2,"tris":160,"src":"Acetabular labrum\\.[lr]","also":["region_06_pelvis"]},
+ {"id":"grp_joint_knee_menisci","region":"region_09_cartilage_joints","side":"bilateral","meshes":4,"tris":160,"src":"(Medial|Lateral) meniscus\\.[lr]","also":["region_07_thighs_legs"]},
+ {"id":"grp_joint_pelvic_symphyses","region":"region_09_cartilage_joints","side":"midline","meshes":2,"tris":80,"src":"Interpubic disc|Sacrococcygeal symphysis","also":["region_06_pelvis"]},
+ {"id":"grp_joint_tmj_discs","region":"region_09_cartilage_joints","side":"bilateral","meshes":2,"tris":60,"src":"Articular disc of temporomandibular joint\\.[lr]","also":["region_01_head_neck"]}
+]
