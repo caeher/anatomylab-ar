@@ -1,0 +1,5392 @@
+{
+  "schemaVersion": "1.0",
+  "units": "cm",
+  "primaryLanguage": "en",
+  "skeletons": [
+    {
+      "sex": "male",
+      "rootNode": "Skeleton_Male_Root",
+      "glb": "skeleton_male_ar.glb",
+      "heightCm": 169.73073203698732,
+      "triangles": 46520,
+      "origin": "source_model",
+      "measurementsMm": {
+        "stature": 1696.1770246271044,
+        "bi_iliac": 269.3813517689705,
+        "cavity_width": 102.69350250364258,
+        "subpubic_angle": 83.78398450171271,
+        "arch_width_20": 36.75204558639462,
+        "sacrum_width": 122.7807104587555,
+        "sacrum_length": 109.11609823485698,
+        "sacrum_ratio": 1.1252300297109907,
+        "hip_center_half": 83.61215149205998,
+        "femoral_head_d": 46.80699195572894,
+        "femur_length": 456.09692501660356,
+        "shoulder_width": 347.0877557992935,
+        "thorax_width": 283.2559198141098,
+        "pelvis_shoulder": 0.7761188554422604,
+        "mandible_width": 103.12571376562119
+      }
+    },
+    {
+      "sex": "female",
+      "rootNode": "Skeleton_Female_Root",
+      "glb": "skeleton_female_ar.glb",
+      "heightCm": 162.10576172161382,
+      "triangles": 46520,
+      "origin": "morphological_adaptation",
+      "measurementsMm": {
+        "stature": 1619.9781126342714,
+        "bi_iliac": 274.28003400564194,
+        "cavity_width": 110.2148966257053,
+        "subpubic_angle": 98.49401631200602,
+        "arch_width_20": 44.732358360409286,
+        "sacrum_width": 121.01739645004272,
+        "sacrum_length": 97.48863727954574,
+        "sacrum_ratio": 1.2413487338327334,
+        "hip_center_half": 84.5358279289204,
+        "femoral_head_d": 43.050180446202695,
+        "femur_length": 435.1311851723422,
+        "shoulder_width": 317.9331198334694,
+        "thorax_width": 259.7097121179104,
+        "pelvis_shoulder": 0.862697268373007,
+        "mandible_width": 94.95911747217178
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "region_01_head_neck",
+      "order": 1,
+      "name": {
+        "en": "Head & Neck",
+        "es": "Cabeza y cuello"
+      },
+      "summary": {
+        "en": "Protects the brain and shapes the face.",
+        "es": "Protege el encéfalo y da forma a la cara."
+      },
+      "sourceRegion": "01   Cabeza y cuello",
+      "groupIds": [
+        "grp_skull_cranium",
+        "grp_skull_face",
+        "grp_skull_mandible",
+        "grp_neck_hyoid"
+      ]
+    },
+    {
+      "id": "region_02_spine",
+      "order": 2,
+      "name": {
+        "en": "Spine",
+        "es": "Columna vertebral"
+      },
+      "summary": {
+        "en": "A flexible column that protects the spinal cord.",
+        "es": "Una columna flexible que protege la médula espinal."
+      },
+      "sourceRegion": "02   Columna vertebral",
+      "groupIds": [
+        "grp_spine_cervical",
+        "grp_spine_thoracic",
+        "grp_spine_lumbar"
+      ]
+    },
+    {
+      "id": "region_03_thorax",
+      "order": 3,
+      "name": {
+        "en": "Rib Cage",
+        "es": "Caja torácica"
+      },
+      "summary": {
+        "en": "Shields the heart and lungs and moves as you breathe.",
+        "es": "Protege corazón y pulmones y se mueve al respirar."
+      },
+      "sourceRegion": "03   Caja torácica",
+      "groupIds": [
+        "grp_thorax_sternum",
+        "grp_thorax_ribs_true_L",
+        "grp_thorax_ribs_true_R",
+        "grp_thorax_ribs_false_floating_L",
+        "grp_thorax_ribs_false_floating_R"
+      ]
+    },
+    {
+      "id": "region_04_shoulder_arms",
+      "order": 4,
+      "name": {
+        "en": "Shoulders & Arms",
+        "es": "Hombros y brazos"
+      },
+      "summary": {
+        "en": "Links the arms to the trunk with a wide range of motion.",
+        "es": "Une los brazos al tronco con gran amplitud de movimiento."
+      },
+      "sourceRegion": "04   Cintura escapular y brazos",
+      "groupIds": [
+        "grp_shoulder_clavicle_L",
+        "grp_shoulder_clavicle_R",
+        "grp_shoulder_scapula_L",
+        "grp_shoulder_scapula_R",
+        "grp_arm_humerus_L",
+        "grp_arm_humerus_R",
+        "grp_arm_forearm_L",
+        "grp_arm_forearm_R"
+      ]
+    },
+    {
+      "id": "region_05_hands",
+      "order": 5,
+      "name": {
+        "en": "Hands",
+        "es": "Manos"
+      },
+      "summary": {
+        "en": "Each hand has 27 bones for grip and precision.",
+        "es": "Cada mano tiene 27 huesos para agarre y precisión."
+      },
+      "sourceRegion": "05   Manos",
+      "groupIds": [
+        "grp_hand_L",
+        "grp_hand_R"
+      ]
+    },
+    {
+      "id": "region_06_pelvis",
+      "order": 6,
+      "name": {
+        "en": "Pelvis",
+        "es": "Pelvis"
+      },
+      "summary": {
+        "en": "A ring of bone that transfers body weight to the legs.",
+        "es": "Un anillo óseo que transmite el peso del cuerpo a las piernas."
+      },
+      "sourceRegion": "06   Pelvis",
+      "groupIds": [
+        "grp_pelvis_hip_L",
+        "grp_pelvis_hip_R",
+        "grp_pelvis_sacrum"
+      ]
+    },
+    {
+      "id": "region_07_thighs_legs",
+      "order": 7,
+      "name": {
+        "en": "Thighs & Legs",
+        "es": "Muslos y piernas"
+      },
+      "summary": {
+        "en": "Long bones that support standing and walking.",
+        "es": "Huesos largos que sostienen la postura y la marcha."
+      },
+      "sourceRegion": "07   Muslos y piernas",
+      "groupIds": [
+        "grp_leg_femur_L",
+        "grp_leg_femur_R",
+        "grp_leg_patella_L",
+        "grp_leg_patella_R",
+        "grp_leg_tibia_fibula_L",
+        "grp_leg_tibia_fibula_R"
+      ]
+    },
+    {
+      "id": "region_08_feet",
+      "order": 8,
+      "name": {
+        "en": "Feet",
+        "es": "Pies"
+      },
+      "summary": {
+        "en": "Arched structures that absorb load at each step.",
+        "es": "Estructuras arqueadas que absorben la carga en cada paso."
+      },
+      "sourceRegion": "08   Pies",
+      "groupIds": [
+        "grp_foot_L",
+        "grp_foot_R"
+      ]
+    },
+    {
+      "id": "region_09_cartilage_joints",
+      "order": 9,
+      "name": {
+        "en": "Cartilage & Joints",
+        "es": "Cartílagos y articulaciones"
+      },
+      "summary": {
+        "en": "Cushions and links bones where they meet.",
+        "es": "Amortigua y une los huesos donde se encuentran."
+      },
+      "sourceRegion": "09   Cartílagos y articulaciones",
+      "groupIds": [
+        "grp_joint_intervertebral_discs",
+        "grp_joint_costal_cartilages",
+        "grp_joint_shoulder",
+        "grp_joint_hip_labrum",
+        "grp_joint_knee_menisci",
+        "grp_joint_pelvic_symphyses",
+        "grp_joint_tmj_discs"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "groupId": "grp_skull_cranium",
+      "nodeName": "grp_skull_cranium",
+      "regionId": "region_01_head_neck",
+      "alsoShownInRegionIds": [],
+      "laterality": "midline",
+      "name": {
+        "en": "Cranium",
+        "es": "Neurocráneo"
+      },
+      "description": {
+        "en": "Eight bones that enclose and protect the brain.",
+        "es": "Ocho huesos que rodean y protegen el encéfalo."
+      },
+      "sourceMeshes": [
+        "Ethmoid bone",
+        "Frontal bone",
+        "Occipital bone",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Sphenoid bone",
+        "Temporal bone.l",
+        "Temporal bone.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -0.1785990665666759,
+          160.4757308959961,
+          8.667662739753723
+        ],
+        "female": [
+          -0.1708545722067356,
+          153.26324701309204,
+          8.089499920606613
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -0.013798847794532776,
+              161.88225150108337,
+              -0.7871508598327637
+            ],
+            "size": [
+              14.987636357545853,
+              15.64873456954956,
+              19.179801642894745
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -0.013178586959838867,
+              154.61149215698242,
+              -0.7632140070199966
+            ],
+            "size": [
+              14.314332604408264,
+              14.942479133605957,
+              18.295320123434067
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Brow ridge and mastoids tend to be softer in females.",
+        "es": "El arco superciliar y las mastoides suelen ser más suaves en mujeres."
+      },
+      "triangles": 6418
+    },
+    {
+      "groupId": "grp_skull_face",
+      "nodeName": "grp_skull_face",
+      "regionId": "region_01_head_neck",
+      "alsoShownInRegionIds": [],
+      "laterality": "midline",
+      "name": {
+        "en": "Facial Bones",
+        "es": "Huesos de la cara"
+      },
+      "description": {
+        "en": "Form the eye sockets, nose, cheeks and upper jaw.",
+        "es": "Forman órbitas, nariz, pómulos y maxilar superior."
+      },
+      "sourceMeshes": [
+        "Inferior nasal concha bone.l",
+        "Inferior nasal concha bone.r",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Upper canine.l",
+        "Upper canine.r",
+        "Upper first molar tooth.l",
+        "Upper first molar tooth.r",
+        "Upper first premolar.l",
+        "Upper first premolar.r",
+        "Upper lateral incisor.l",
+        "Upper lateral incisor.r",
+        "Upper medial incisor.l",
+        "Upper medial incisor.r",
+        "Upper second molar tooth.l",
+        "Upper second molar tooth.r",
+        "Upper second premolar.l",
+        "Upper second premolar.r",
+        "Vomer",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -0.03080009773839265,
+          154.38615083694458,
+          8.926130086183548
+        ],
+        "female": [
+          -0.029416591860353947,
+          147.45051860809326,
+          8.52513387799263
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -0.0020312145352363586,
+              155.75878024101257,
+              6.083501782268286
+            ],
+            "size": [
+              12.342068180441856,
+              8.308947086334229,
+              7.955457456409931
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -0.0019399449229240417,
+              148.76148104667664,
+              5.810206942260265
+            ],
+            "size": [
+              11.610924825072289,
+              7.935678958892822,
+              7.5980667024850845
+            ]
+          }
+        ]
+      },
+      "triangles": 1725
+    },
+    {
+      "groupId": "grp_skull_mandible",
+      "nodeName": "grp_skull_mandible",
+      "regionId": "region_01_head_neck",
+      "alsoShownInRegionIds": [],
+      "laterality": "midline",
+      "name": {
+        "en": "Mandible",
+        "es": "Mandíbula"
+      },
+      "description": {
+        "en": "The lower jaw, the skull's main movable bone.",
+        "es": "El principal hueso móvil del cráneo."
+      },
+      "sourceMeshes": [
+        "Lower canine.l",
+        "Lower canine.r",
+        "Lower first molar tooth.l",
+        "Lower first molar tooth.r",
+        "Lower first premolar.l",
+        "Lower first premolar.r",
+        "Lower lateral incisor.l",
+        "Lower lateral incisor.r",
+        "Lower medial incisor.l",
+        "Lower medial incisor.r",
+        "Lower second molar tooth.l",
+        "Lower second molar tooth.r",
+        "Lower second premolar.l",
+        "Lower second premolar.r",
+        "Mandible"
+      ],
+      "anchorCm": {
+        "male": [
+          0.23647178895771503,
+          151.05020999908447,
+          8.53920504450798
+        ],
+        "female": [
+          0.22584854159504175,
+          144.26443576812744,
+          8.155589550733566
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              1.862645149230957e-06,
+              152.7965009212494,
+              4.517349769594148
+            ],
+            "size": [
+              10.333649069070816,
+              8.119404315948486,
+              8.706953783985227
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              1.6763806343078613e-06,
+              145.932275056839,
+              4.314417007844895
+            ],
+            "size": [
+              9.516042843461037,
+              7.754647731781006,
+              8.315794938243926
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Tends to be narrower and less angular in females.",
+        "es": "Tiende a ser más estrecha y menos angulosa en mujeres."
+      },
+      "triangles": 1907
+    },
+    {
+      "groupId": "grp_neck_hyoid",
+      "nodeName": "grp_neck_hyoid",
+      "regionId": "region_01_head_neck",
+      "alsoShownInRegionIds": [],
+      "laterality": "midline",
+      "name": {
+        "en": "Hyoid Bone",
+        "es": "Hioides"
+      },
+      "description": {
+        "en": "Anchors the tongue without touching another bone.",
+        "es": "Ancla la lengua sin articularse con otro hueso."
+      },
+      "sourceMeshes": [
+        "Hyoid bone"
+      ],
+      "anchorCm": {
+        "male": [
+          0.005988648263155483,
+          149.31433200836182,
+          3.7837252020835876
+        ],
+        "female": [
+          0.005719578985008411,
+          142.6065444946289,
+          3.6137454211711884
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              1.955777406692505e-06,
+              149.21480417251587,
+              2.098988927900791
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              1.7695128917694092e-06,
+              142.51148104667664,
+              2.0046939607709646
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ]
+      },
+      "triangles": 100
+    },
+    {
+      "groupId": "grp_spine_cervical",
+      "nodeName": "grp_spine_cervical",
+      "regionId": "region_02_spine",
+      "alsoShownInRegionIds": [],
+      "laterality": "midline",
+      "name": {
+        "en": "Cervical Vertebrae",
+        "es": "Vértebras cervicales"
+      },
+      "description": {
+        "en": "Seven vertebrae that support and turn the head.",
+        "es": "Siete vértebras que sostienen y giran la cabeza."
+      },
+      "sourceMeshes": [
+        "Atlas (C1)",
+        "Axis (C2)",
+        "Vertebra C3",
+        "Vertebra C4",
+        "Vertebra C5",
+        "Vertebra C6",
+        "Vertebra C7"
+      ],
+      "anchorCm": {
+        "male": [
+          -0.3271524328738451,
+          148.88293743133545,
+          -0.06058461731299758
+        ],
+        "female": [
+          -0.3124554408714175,
+          142.19452142715454,
+          -0.057862966787070036
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              0.0026483088731765747,
+              148.65292310714722,
+              -3.696465550456196
+            ],
+            "size": [
+              8.629654347896576,
+              11.417055130004883,
+              8.0434127477929
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              0.0025292858481407166,
+              141.97484254837036,
+              -3.5304057761095464
+            ],
+            "size": [
+              8.24197567999363,
+              10.904145240783691,
+              7.682070997543633
+            ]
+          }
+        ]
+      },
+      "triangles": 1400
+    },
+    {
+      "groupId": "grp_spine_thoracic",
+      "nodeName": "grp_spine_thoracic",
+      "regionId": "region_02_spine",
+      "alsoShownInRegionIds": [],
+      "laterality": "midline",
+      "name": {
+        "en": "Thoracic Vertebrae",
+        "es": "Vértebras torácicas"
+      },
+      "description": {
+        "en": "Twelve vertebrae that carry the ribs.",
+        "es": "Doce vértebras que sostienen las costillas."
+      },
+      "sourceMeshes": [
+        "Vertebra T1",
+        "Vertebra T10",
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra T2",
+        "Vertebra T3",
+        "Vertebra T4",
+        "Vertebra T5",
+        "Vertebra T6",
+        "Vertebra T7",
+        "Vertebra T8",
+        "Vertebra T9"
+      ],
+      "anchorCm": {
+        "male": [
+          -0.00840666689327918,
+          127.16562747955322,
+          -2.924906276166439
+        ],
+        "female": [
+          -0.008029341552173719,
+          121.45284414291382,
+          -2.79350858181715
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              1.4901161193847656e-06,
+              127.32149362564087,
+              -4.851515335030854
+            ],
+            "size": [
+              7.691068947315216,
+              34.04393196105957,
+              10.42671105824411
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              1.1175870895385742e-06,
+              121.60171270370483,
+              -4.633565933909267
+            ],
+            "size": [
+              7.3455557227134705,
+              32.51454830169678,
+              9.95830160100013
+            ]
+          }
+        ]
+      },
+      "triangles": 2999
+    },
+    {
+      "groupId": "grp_spine_lumbar",
+      "nodeName": "grp_spine_lumbar",
+      "regionId": "region_02_spine",
+      "alsoShownInRegionIds": [],
+      "laterality": "midline",
+      "name": {
+        "en": "Lumbar Vertebrae",
+        "es": "Vértebras lumbares"
+      },
+      "description": {
+        "en": "Five large vertebrae that bear most trunk weight.",
+        "es": "Cinco vértebras grandes que cargan gran parte del peso del tronco."
+      },
+      "sourceMeshes": [
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5"
+      ],
+      "anchorCm": {
+        "male": [
+          -0.0003867547093250323,
+          103.33901643753052,
+          1.8268907442688942
+        ],
+        "female": [
+          -0.0003693721282616025,
+          98.69662523269653,
+          1.7448194324970245
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              7.450580596923828e-07,
+              103.62433791160583,
+              -2.6103668846189976
+            ],
+            "size": [
+              10.641051828861237,
+              17.524731159210205,
+              8.973239175975323
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              5.587935447692871e-07,
+              98.96911978721619,
+              -2.4930990301072598
+            ],
+            "size": [
+              10.163014009594917,
+              16.737449169158936,
+              8.570125885307789
+            ]
+          }
+        ]
+      },
+      "triangles": 1600
+    },
+    {
+      "groupId": "grp_thorax_sternum",
+      "nodeName": "grp_thorax_sternum",
+      "regionId": "region_03_thorax",
+      "alsoShownInRegionIds": [],
+      "laterality": "midline",
+      "name": {
+        "en": "Sternum",
+        "es": "Esternón"
+      },
+      "description": {
+        "en": "The breastbone, at the front of the rib cage.",
+        "es": "Hueso anterior de la caja torácica."
+      },
+      "sourceMeshes": [
+        "Body of sternum",
+        "Manubrium of sternum",
+        "Xiphoid process"
+      ],
+      "anchorCm": {
+        "male": [
+          -0.35733734257519245,
+          129.97009754180908,
+          9.936165809631348
+        ],
+        "female": [
+          -0.34128434490412474,
+          124.13133382797241,
+          9.489794075489044
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -0.016813818365335464,
+              130.34323453903198,
+              7.141468022018671
+            ],
+            "size": [
+              6.0,
+              18.335294723510742,
+              8.062961511313915
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -0.01605832949280739,
+              124.48770403862,
+              6.820645090192556
+            ],
+            "size": [
+              6.0,
+              17.51159429550171,
+              7.7007414773106575
+            ]
+          }
+        ]
+      },
+      "triangles": 471
+    },
+    {
+      "groupId": "grp_thorax_ribs_true_L",
+      "nodeName": "grp_thorax_ribs_true_L",
+      "regionId": "region_03_thorax",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "True Ribs (1–7) · Left",
+        "es": "Costillas verdaderas (1–7) izquierdas"
+      },
+      "description": {
+        "en": "Reach the sternum through their own cartilage.",
+        "es": "Llegan al esternón por su propio cartílago."
+      },
+      "sourceMeshes": [
+        "Fifth rib.l",
+        "First rib.l",
+        "Fourth rib.l",
+        "Second rib.l",
+        "Seventh rib.l",
+        "Sixth rib.l",
+        "Third rib.l"
+      ],
+      "anchorCm": {
+        "male": [
+          6.791988015174866,
+          132.02499151229858,
+          6.546856462955475
+        ],
+        "female": [
+          4.8343367874622345,
+          125.19940137863159,
+          7.268723100423813
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              7.867694646120071,
+              130.00028133392334,
+              0.250215083360672
+            ],
+            "size": [
+              12.61468380689621,
+              27.51016616821289,
+              19.95864510536194
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              7.244000164791942,
+              124.16021227836609,
+              0.238935649394989
+            ],
+            "size": [
+              11.507489625364542,
+              26.274168491363525,
+              19.061939418315887
+            ]
+          }
+        ]
+      },
+      "triangles": 1500
+    },
+    {
+      "groupId": "grp_thorax_ribs_true_R",
+      "nodeName": "grp_thorax_ribs_true_R",
+      "regionId": "region_03_thorax",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "True Ribs (1–7) · Right",
+        "es": "Costillas verdaderas (1–7) derechas"
+      },
+      "description": {
+        "en": "Reach the sternum through their own cartilage.",
+        "es": "Llegan al esternón por su propio cartílago."
+      },
+      "sourceMeshes": [
+        "Fifth rib.r",
+        "First rib.r",
+        "Fourth rib.r",
+        "Second rib.r",
+        "Seventh rib.r",
+        "Sixth rib.r",
+        "Third rib.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -5.120924860239029,
+          131.08842372894287,
+          7.610782235860825
+        ],
+        "female": [
+          -4.834342002868652,
+          125.19941329956055,
+          7.268723845481873
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -7.88359260186553,
+              130.00085353851318,
+              0.2501070499420166
+            ],
+            "size": [
+              12.582899816334248,
+              27.508997917175293,
+              19.959735870361328
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -7.259183283895254,
+              124.16074872016907,
+              0.23891255259513855
+            ],
+            "size": [
+              11.477132327854633,
+              26.27309560775757,
+              19.06290352344513
+            ]
+          }
+        ]
+      },
+      "triangles": 1500
+    },
+    {
+      "groupId": "grp_thorax_ribs_false_floating_L",
+      "nodeName": "grp_thorax_ribs_false_floating_L",
+      "regionId": "region_03_thorax",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "False & Floating Ribs (8–12) · Left",
+        "es": "Costillas falsas y flotantes (8–12) izquierdas"
+      },
+      "description": {
+        "en": "Join the sternum indirectly, or end free.",
+        "es": "Se unen al esternón indirectamente o terminan libres."
+      },
+      "sourceMeshes": [
+        "Eighth rib.l",
+        "Eleventh rib.l",
+        "Ninth rib.l",
+        "Tenth rib.l",
+        "Twelfth rib.l"
+      ],
+      "anchorCm": {
+        "male": [
+          11.252059787511826,
+          114.2451524734497,
+          6.239074468612671
+        ],
+        "female": [
+          10.315874218940735,
+          109.11256074905396,
+          5.958956107497215
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              7.651691511273384,
+              116.24545454978943,
+              -1.4804523438215256
+            ],
+            "size": [
+              11.815931648015976,
+              23.042166233062744,
+              16.41998365521431
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              7.0497263222932816,
+              111.02349162101746,
+              -1.413959264755249
+            ],
+            "size": [
+              10.768670588731766,
+              22.006547451019287,
+              15.682145953178406
+            ]
+          }
+        ]
+      },
+      "triangles": 800
+    },
+    {
+      "groupId": "grp_thorax_ribs_false_floating_R",
+      "nodeName": "grp_thorax_ribs_false_floating_R",
+      "regionId": "region_03_thorax",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "False & Floating Ribs (8–12) · Right",
+        "es": "Costillas falsas y flotantes (8–12) derechas"
+      },
+      "description": {
+        "en": "Join the sternum indirectly, or end free.",
+        "es": "Se unen al esternón indirectamente o terminan libres."
+      },
+      "sourceMeshes": [
+        "Eighth rib.r",
+        "Eleventh rib.r",
+        "Ninth rib.r",
+        "Tenth rib.r",
+        "Twelfth rib.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -11.252046376466751,
+          114.2451524734497,
+          6.239089369773865
+        ],
+        "female": [
+          -10.31586155295372,
+          109.11256074905396,
+          5.958970263600349
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -7.6514082960784435,
+              116.24245047569275,
+              -1.452968269586563
+            ],
+            "size": [
+              11.816498078405857,
+              23.048222064971924,
+              16.36500358581543
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -7.049455959349871,
+              111.02067232131958,
+              -1.387641578912735
+            ],
+            "size": [
+              10.769212804734707,
+              22.01220989227295,
+              15.629498660564423
+            ]
+          }
+        ]
+      },
+      "triangles": 800
+    },
+    {
+      "groupId": "grp_shoulder_clavicle_L",
+      "nodeName": "grp_shoulder_clavicle_L",
+      "regionId": "region_04_shoulder_arms",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Clavicle · Left",
+        "es": "Clavícula izquierda"
+      },
+      "description": {
+        "en": "The collarbone, a strut between arm and trunk.",
+        "es": "Puntal entre el brazo y el tronco."
+      },
+      "sourceMeshes": [
+        "Clavicle.l"
+      ],
+      "anchorCm": {
+        "male": [
+          6.339578330516815,
+          139.8674726486206,
+          3.8013845682144165
+        ],
+        "female": [
+          5.885642021894455,
+          133.5837960243225,
+          3.6295510828495026
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              8.273807261139154,
+              139.76311087608337,
+              -0.10372772812843323
+            ],
+            "size": [
+              14.322900585830212,
+              6.0,
+              10.273377597332
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              7.563063269481063,
+              133.4843933582306,
+              -0.09906794875860214
+            ],
+            "size": [
+              13.00135599449277,
+              6.0,
+              9.811856970191002
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Tends to be shorter in females, giving narrower shoulders.",
+        "es": "Tiende a ser más corta en mujeres, con hombros más estrechos."
+      },
+      "triangles": 200
+    },
+    {
+      "groupId": "grp_shoulder_clavicle_R",
+      "nodeName": "grp_shoulder_clavicle_R",
+      "regionId": "region_04_shoulder_arms",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Clavicle · Right",
+        "es": "Clavícula derecha"
+      },
+      "description": {
+        "en": "The collarbone, a strut between arm and trunk.",
+        "es": "Puntal entre el brazo y el tronco."
+      },
+      "sourceMeshes": [
+        "Clavicle.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -6.339579075574875,
+          139.8674726486206,
+          3.8013841956853867
+        ],
+        "female": [
+          -5.885642394423485,
+          133.5837960243225,
+          3.6295510828495026
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -8.241311181336641,
+              139.76327776908875,
+              -0.10372772812843323
+            ],
+            "size": [
+              14.257906936109066,
+              6.0,
+              10.273377597332
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -7.532026758417487,
+              133.48455429077148,
+              -0.09906776249408722
+            ],
+            "size": [
+              12.939281482249498,
+              6.0,
+              9.811857342720032
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Tends to be shorter in females, giving narrower shoulders.",
+        "es": "Tiende a ser más corta en mujeres, con hombros más estrechos."
+      },
+      "triangles": 200
+    },
+    {
+      "groupId": "grp_shoulder_scapula_L",
+      "nodeName": "grp_shoulder_scapula_L",
+      "regionId": "region_04_shoulder_arms",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Scapula · Left",
+        "es": "Escápula izquierda"
+      },
+      "description": {
+        "en": "The shoulder blade, socket for the upper arm.",
+        "es": "Aloja la articulación del brazo."
+      },
+      "sourceMeshes": [
+        "Scapula.l"
+      ],
+      "anchorCm": {
+        "male": [
+          13.332979381084442,
+          137.96076774597168,
+          -0.10862459894269705
+        ],
+        "female": [
+          12.055905163288116,
+          131.76302909851074,
+          -0.10374494595453143
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              11.700795590877533,
+              132.69095420837402,
+              -5.5911151866894215
+            ],
+            "size": [
+              11.295941472053528,
+              16.385436058044434,
+              11.434214154724032
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              10.497045330703259,
+              126.72995924949646,
+              -5.339940445264801
+            ],
+            "size": [
+              10.788482800126076,
+              15.649330615997314,
+              10.920544352848083
+            ]
+          }
+        ]
+      },
+      "triangles": 850
+    },
+    {
+      "groupId": "grp_shoulder_scapula_R",
+      "nodeName": "grp_shoulder_scapula_R",
+      "regionId": "region_04_shoulder_arms",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Scapula · Right",
+        "es": "Escápula derecha"
+      },
+      "description": {
+        "en": "The shoulder blade, socket for the upper arm.",
+        "es": "Aloja la articulación del brazo."
+      },
+      "sourceMeshes": [
+        "Scapula.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -13.330060243606567,
+          137.94357776641846,
+          -0.1431515091098845
+        ],
+        "female": [
+          -12.053117901086807,
+          131.74660205841064,
+          -0.1367204706184566
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -11.696604453027248,
+              132.68895149230957,
+              -5.570196028565988
+            ],
+            "size": [
+              11.287568882107735,
+              16.38944149017334,
+              11.392376490402967
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -10.493043065071106,
+              126.72804594039917,
+              -5.319960648193955
+            ],
+            "size": [
+              10.780486464500427,
+              15.653157234191895,
+              10.880586039274931
+            ]
+          }
+        ]
+      },
+      "triangles": 850
+    },
+    {
+      "groupId": "grp_arm_humerus_L",
+      "nodeName": "grp_arm_humerus_L",
+      "regionId": "region_04_shoulder_arms",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Humerus · Left",
+        "es": "Húmero izquierdo"
+      },
+      "description": {
+        "en": "The upper arm bone, from shoulder to elbow.",
+        "es": "Hueso del brazo, del hombro al codo."
+      },
+      "sourceMeshes": [
+        "Humerus.l"
+      ],
+      "anchorCm": {
+        "male": [
+          20.488424599170685,
+          124.54957962036133,
+          -2.1934613585472107
+        ],
+        "female": [
+          18.858037889003754,
+          118.95432472229004,
+          -2.1223779767751694
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              19.633815437555313,
+              123.65255355834961,
+              -2.7645079768262804
+            ],
+            "size": [
+              10.447229444980621,
+              31.693673133850098,
+              6.0
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              18.074148148298264,
+              118.09768080711365,
+              -2.640191378304735
+            ],
+            "size": [
+              9.814231097698212,
+              30.26939630508423,
+              6.0
+            ]
+          }
+        ]
+      },
+      "triangles": 500
+    },
+    {
+      "groupId": "grp_arm_humerus_R",
+      "nodeName": "grp_arm_humerus_R",
+      "regionId": "region_04_shoulder_arms",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Humerus · Right",
+        "es": "Húmero derecho"
+      },
+      "description": {
+        "en": "The upper arm bone, from shoulder to elbow.",
+        "es": "Hueso del brazo, del hombro al codo."
+      },
+      "sourceMeshes": [
+        "Humerus.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -20.488426089286804,
+          124.54956769943237,
+          -2.1934648975729942
+        ],
+        "female": [
+          -18.858040869235992,
+          118.95431280136108,
+          -2.122381329536438
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -19.633816927671432,
+              123.65428805351257,
+              -2.7645077265333384
+            ],
+            "size": [
+              10.447229444980621,
+              31.69020414352417,
+              6.0
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -18.074149638414383,
+              118.09931993484497,
+              -2.6401910930871964
+            ],
+            "size": [
+              9.814231097698212,
+              30.266118049621582,
+              6.0
+            ]
+          }
+        ]
+      },
+      "triangles": 500
+    },
+    {
+      "groupId": "grp_arm_forearm_L",
+      "nodeName": "grp_arm_forearm_L",
+      "regionId": "region_04_shoulder_arms",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Radius & Ulna · Left",
+        "es": "Radio y cúbito izquierdos"
+      },
+      "description": {
+        "en": "Cross over each other to turn the palm.",
+        "es": "Se cruzan para girar la palma."
+      },
+      "sourceMeshes": [
+        "Radius.l",
+        "Ulna.l"
+      ],
+      "anchorCm": {
+        "male": [
+          23.94067347049713,
+          97.68763780593872,
+          -1.3719219714403152
+        ],
+        "female": [
+          22.15208113193512,
+          93.29921007156372,
+          -1.31818987429142
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              24.607011675834656,
+              97.40557670593262,
+              -1.6854221932590008
+            ],
+            "size": [
+              8.53487253189087,
+              25.504302978515625,
+              8.652275241911411
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              22.818930447101593,
+              93.02984178066254,
+              -1.6036273911595345
+            ],
+            "size": [
+              8.092537522315979,
+              24.35818314552307,
+              8.196907117962837
+            ]
+          }
+        ]
+      },
+      "triangles": 550
+    },
+    {
+      "groupId": "grp_arm_forearm_R",
+      "nodeName": "grp_arm_forearm_R",
+      "regionId": "region_04_shoulder_arms",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Radius & Ulna · Right",
+        "es": "Radio y cúbito derechos"
+      },
+      "description": {
+        "en": "Cross over each other to turn the palm.",
+        "es": "Se cruzan para girar la palma."
+      },
+      "sourceMeshes": [
+        "Radius.r",
+        "Ulna.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -23.940667510032654,
+          97.68763780593872,
+          -1.3719220645725727
+        ],
+        "female": [
+          -22.152075171470642,
+          93.29921007156372,
+          -1.318190060555935
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -24.607038497924805,
+              97.40557372570038,
+              -1.6854258254170418
+            ],
+            "size": [
+              8.534938097000122,
+              25.504308938980103,
+              8.652281388640404
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -22.8189617395401,
+              93.0298388004303,
+              -1.6036308370530605
+            ],
+            "size": [
+              8.092612028121948,
+              24.35818910598755,
+              8.1969128921628
+            ]
+          }
+        ]
+      },
+      "triangles": 550
+    },
+    {
+      "groupId": "grp_hand_L",
+      "nodeName": "grp_hand_L",
+      "regionId": "region_05_hands",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Hand · Left",
+        "es": "Mano izquierda"
+      },
+      "description": {
+        "en": "Wrist, palm and finger bones: 27 in total.",
+        "es": "Carpo, metacarpo y falanges: 27 huesos."
+      },
+      "sourceMeshes": [
+        "Capitate bone.l",
+        "Distal phalanx of fifth finger of hand.l",
+        "Distal phalanx of first finger of hand.l",
+        "Distal phalanx of fourth finger of hand.l",
+        "Distal phalanx of second finger of hand.l",
+        "Distal phalanx of third finger of hand.l",
+        "Fifth metacarpal bone.l",
+        "First metacarpal bone.l",
+        "Fourth metacarpal bone.l",
+        "Hamate bone.l",
+        "Lunate bone.l",
+        "Middle phalanx of fifth finger of hand.l",
+        "Middle phalanx of fourth finger of hand.l",
+        "Middle phalanx of second finger of hand.l",
+        "Middle phalanx of third finger of hand.l",
+        "Pisiform bone.l",
+        "Proximal phalanx of fifth finger of hand.l",
+        "Proximal phalanx of first finger of hand.l",
+        "Proximal phalanx of fourth finger of hand.l",
+        "Proximal phalanx of second finger of hand.l",
+        "Proximal phalanx of third finger of hand.l",
+        "Scaphoid bone.l",
+        "Second metacarpal bone.l",
+        "Third metacarpal bone.l",
+        "Trapezium bone.l",
+        "Trapezoid bone.l",
+        "Triquetrum bone.l"
+      ],
+      "anchorCm": {
+        "male": [
+          26.9180029630661,
+          76.197749376297,
+          4.539549723267555
+        ],
+        "female": [
+          25.030633807182312,
+          72.77464866638184,
+          4.335615038871765
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              28.036407381296158,
+              77.11331844329834,
+              5.318470438942313
+            ],
+            "size": [
+              10.85347980260849,
+              16.343772411346436,
+              8.781833667308092
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              26.098796725273132,
+              73.64908158779144,
+              5.079543823376298
+            ],
+            "size": [
+              10.365897417068481,
+              15.609544515609741,
+              8.387319277971983
+            ]
+          }
+        ]
+      },
+      "triangles": 1500
+    },
+    {
+      "groupId": "grp_hand_R",
+      "nodeName": "grp_hand_R",
+      "regionId": "region_05_hands",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Hand · Right",
+        "es": "Mano derecha"
+      },
+      "description": {
+        "en": "Wrist, palm and finger bones: 27 in total.",
+        "es": "Carpo, metacarpo y falanges: 27 huesos."
+      },
+      "sourceMeshes": [
+        "Capitate bone.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Fifth metacarpal bone.r",
+        "First metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Scaphoid bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -26.917997002601624,
+          76.197749376297,
+          4.539549723267555
+        ],
+        "female": [
+          -25.030630826950073,
+          72.77464866638184,
+          4.335615038871765
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -28.0363991856575,
+              77.11331844329834,
+              5.311195272952318
+            ],
+            "size": [
+              10.853490233421326,
+              16.343772411346436,
+              8.796383999288082
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -26.098790019750595,
+              73.64908158779144,
+              5.0725954584777355
+            ],
+            "size": [
+              10.365910828113556,
+              15.609544515609741,
+              8.401216007769108
+            ]
+          }
+        ]
+      },
+      "triangles": 1500
+    },
+    {
+      "groupId": "grp_pelvis_hip_L",
+      "nodeName": "grp_pelvis_hip_L",
+      "regionId": "region_06_pelvis",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Hip Bone · Left",
+        "es": "Coxal izquierdo"
+      },
+      "description": {
+        "en": "Joins the trunk to the leg and holds the hip socket.",
+        "es": "Une el tronco con la pierna y aloja la cavidad de la cadera."
+      },
+      "sourceMeshes": [
+        "Hip bone.l"
+      ],
+      "anchorCm": {
+        "male": [
+          6.713509559631348,
+          87.02455759048462,
+          2.399471588432789
+        ],
+        "female": [
+          6.9039978086948395,
+          83.11506509780884,
+          2.2916704416275024
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              6.8852853262797,
+              89.5508885383606,
+              -1.5308581292629242
+            ],
+            "size": [
+              13.162857992574573,
+              21.41749858856201,
+              14.238078892230988
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              7.00097989756614,
+              85.65373420715332,
+              -1.462092064321041
+            ],
+            "size": [
+              13.42154718004167,
+              20.203673839569092,
+              13.598436489701271
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Typically wider and more flared in females, with a broader pubic arch.",
+        "es": "Suele ser más ancho y abierto en mujeres, con un arco púbico más amplio."
+      },
+      "triangles": 3400
+    },
+    {
+      "groupId": "grp_pelvis_hip_R",
+      "nodeName": "grp_pelvis_hip_R",
+      "regionId": "region_06_pelvis",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Hip Bone · Right",
+        "es": "Coxal derecho"
+      },
+      "description": {
+        "en": "Joins the trunk to the leg and holds the hip socket.",
+        "es": "Une el tronco con la pierna y aloja la cavidad de la cadera."
+      },
+      "sourceMeshes": [
+        "Hip bone.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -6.713514029979706,
+          87.0245635509491,
+          2.3994674906134605
+        ],
+        "female": [
+          -6.904000788927078,
+          83.11507105827332,
+          2.291666530072689
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -6.885285524185747,
+              89.5508885383606,
+              -1.530780829489231
+            ],
+            "size": [
+              13.162857596762478,
+              21.41749858856201,
+              14.238233491778374
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -7.000979711301625,
+              85.6537789106369,
+              -1.4620179310441017
+            ],
+            "size": [
+              13.4215475525707,
+              20.20358443260193,
+              13.59858475625515
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Typically wider and more flared in females, with a broader pubic arch.",
+        "es": "Suele ser más ancho y abierto en mujeres, con un arco púbico más amplio."
+      },
+      "triangles": 3400
+    },
+    {
+      "groupId": "grp_pelvis_sacrum",
+      "nodeName": "grp_pelvis_sacrum",
+      "regionId": "region_06_pelvis",
+      "alsoShownInRegionIds": [
+        "region_02_spine"
+      ],
+      "laterality": "midline",
+      "name": {
+        "en": "Sacrum & Coccyx",
+        "es": "Sacro y cóccix"
+      },
+      "description": {
+        "en": "Fused vertebrae that lock the spine to the pelvis.",
+        "es": "Vértebras fusionadas que unen la columna a la pelvis."
+      },
+      "sourceMeshes": [
+        "Coccyx",
+        "Sacrum"
+      ],
+      "anchorCm": {
+        "male": [
+          -0.0029335855288081802,
+          93.06004643440247,
+          -1.6980547457933426
+        ],
+        "female": [
+          -0.0028048169042449445,
+          88.8796329498291,
+          -1.6215642914175987
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -0.003908202052116394,
+              89.64075744152069,
+              -4.916040180251002
+            ],
+            "size": [
+              12.320549041032791,
+              15.021342039108276,
+              9.118437115103006
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -0.0038523226976394653,
+              85.85250973701477,
+              -4.536808200646192
+            ],
+            "size": [
+              12.141352891921997,
+              13.868987560272217,
+              8.392033143900335
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Tends to be shorter and wider in females.",
+        "es": "Tiende a ser más corto y ancho en mujeres."
+      },
+      "triangles": 2198
+    },
+    {
+      "groupId": "grp_leg_femur_L",
+      "nodeName": "grp_leg_femur_L",
+      "regionId": "region_07_thighs_legs",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Femur · Left",
+        "es": "Fémur izquierdo"
+      },
+      "description": {
+        "en": "The thigh bone, the longest in the body.",
+        "es": "Hueso del muslo, el más largo del cuerpo."
+      },
+      "sourceMeshes": [
+        "Femur.l"
+      ],
+      "anchorCm": {
+        "male": [
+          9.40711721777916,
+          63.875365257263184,
+          1.1750169098377228
+        ],
+        "female": [
+          9.182996302843094,
+          61.00583076477051,
+          0.994566734880209
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              9.02918130159378,
+              64.78817462921143,
+              -2.003973349928856
+            ],
+            "size": [
+              11.665648221969604,
+              45.37675380706787,
+              7.823898643255234
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              8.840882778167725,
+              61.83703988790512,
+              -1.9266978837549686
+            ],
+            "size": [
+              11.356750130653381,
+              43.25700104236603,
+              7.331856898963451
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Tends to be shorter and slimmer in females, with a smaller head.",
+        "es": "Tiende a ser más corto y fino en mujeres, con la cabeza más pequeña."
+      },
+      "triangles": 900
+    },
+    {
+      "groupId": "grp_leg_femur_R",
+      "nodeName": "grp_leg_femur_R",
+      "regionId": "region_07_thighs_legs",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Femur · Right",
+        "es": "Fémur derecho"
+      },
+      "description": {
+        "en": "The thigh bone, the longest in the body.",
+        "es": "Hueso del muslo, el más largo del cuerpo."
+      },
+      "sourceMeshes": [
+        "Femur.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -9.407111257314682,
+          63.875359296798706,
+          1.1750167235732079
+        ],
+        "female": [
+          -9.182991087436676,
+          61.00582480430603,
+          0.994566548615694
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -9.029176831245422,
+              64.7881731390953,
+              -2.0039739087224007
+            ],
+            "size": [
+              11.665648221969604,
+              45.37675678730011,
+              7.823900505900383
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -8.840879425406456,
+              61.837038397789,
+              -1.926698163151741
+            ],
+            "size": [
+              11.356750875711441,
+              43.25700402259827,
+              7.331858575344086
+            ]
+          }
+        ]
+      },
+      "dimorphismNote": {
+        "en": "Tends to be shorter and slimmer in females, with a smaller head.",
+        "es": "Tiende a ser más corto y fino en mujeres, con la cabeza más pequeña."
+      },
+      "triangles": 900
+    },
+    {
+      "groupId": "grp_leg_patella_L",
+      "nodeName": "grp_leg_patella_L",
+      "regionId": "region_07_thighs_legs",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Patella · Left",
+        "es": "Rótula izquierda"
+      },
+      "description": {
+        "en": "The kneecap, which improves thigh muscle leverage.",
+        "es": "Mejora la palanca de los músculos del muslo."
+      },
+      "sourceMeshes": [
+        "Patella.l"
+      ],
+      "anchorCm": {
+        "male": [
+          8.025970309972763,
+          44.1481739282608,
+          1.8381983041763306
+        ],
+        "female": [
+          7.665412873029709,
+          42.164865136146545,
+          1.7556192353367805
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              8.441831916570663,
+              43.51290911436081,
+              0.7261026767082512
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              8.062591589987278,
+              41.55813753604889,
+              0.6934832781553268
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ]
+      },
+      "triangles": 100
+    },
+    {
+      "groupId": "grp_leg_patella_R",
+      "nodeName": "grp_leg_patella_R",
+      "regionId": "region_07_thighs_legs",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Patella · Right",
+        "es": "Rótula derecha"
+      },
+      "description": {
+        "en": "The kneecap, which improves thigh muscle leverage.",
+        "es": "Mejora la palanca de los músculos del muslo."
+      },
+      "sourceMeshes": [
+        "Patella.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -8.025967329740524,
+          44.14817690849304,
+          1.8381983041763306
+        ],
+        "female": [
+          -7.66540989279747,
+          42.164868116378784,
+          1.7556190490722656
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -8.441828936338425,
+              43.51145327091217,
+              0.726102665066719
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -8.06258860975504,
+              41.55674874782562,
+              0.6934832665137947
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ]
+      },
+      "triangles": 100
+    },
+    {
+      "groupId": "grp_leg_tibia_fibula_L",
+      "nodeName": "grp_leg_tibia_fibula_L",
+      "regionId": "region_07_thighs_legs",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Tibia & Fibula · Left",
+        "es": "Tibia y peroné izquierdos"
+      },
+      "description": {
+        "en": "The tibia bears weight; the fibula steadies the ankle.",
+        "es": "La tibia carga el peso; el peroné estabiliza el tobillo."
+      },
+      "sourceMeshes": [
+        "Fibula.l",
+        "Tibia.l"
+      ],
+      "anchorCm": {
+        "male": [
+          8.173536509275436,
+          25.102761387825012,
+          -0.6581183522939682
+        ],
+        "female": [
+          7.775428146123886,
+          23.97509664297104,
+          -0.7498984225094318
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              8.114397898316383,
+              23.51174708455801,
+              -2.913320087827742
+            ],
+            "size": [
+              8.790358155965805,
+              37.824516370892525,
+              6.727753533050418
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              7.775767333805561,
+              22.45554029941559,
+              -2.810022432822734
+            ],
+            "size": [
+              8.290300890803337,
+              36.125195026397705,
+              6.265738955698907
+            ]
+          }
+        ]
+      },
+      "triangles": 650
+    },
+    {
+      "groupId": "grp_leg_tibia_fibula_R",
+      "nodeName": "grp_leg_tibia_fibula_R",
+      "regionId": "region_07_thighs_legs",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Tibia & Fibula · Right",
+        "es": "Tibia y peroné derechos"
+      },
+      "description": {
+        "en": "The tibia bears weight; the fibula steadies the ankle.",
+        "es": "La tibia carga el peso; el peroné estabiliza el tobillo."
+      },
+      "sourceMeshes": [
+        "Fibula.r",
+        "Tibia.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -8.173533529043198,
+          25.102761387825012,
+          -0.6581177469342947
+        ],
+        "female": [
+          -7.775425165891647,
+          23.97509515285492,
+          -0.7498978171497583
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -8.114658109843731,
+              23.511744663119316,
+              -2.913319878280163
+            ],
+            "size": [
+              8.790883794426918,
+              37.824515253305435,
+              6.7277539521455765
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -7.776010036468506,
+              22.455537877976894,
+              -2.810023119673133
+            ],
+            "size": [
+              8.290791511535645,
+              36.125193908810616,
+              6.265741307288408
+            ]
+          }
+        ]
+      },
+      "triangles": 650
+    },
+    {
+      "groupId": "grp_foot_L",
+      "nodeName": "grp_foot_L",
+      "regionId": "region_08_feet",
+      "alsoShownInRegionIds": [],
+      "laterality": "left",
+      "name": {
+        "en": "Foot · Left",
+        "es": "Pie izquierdo"
+      },
+      "description": {
+        "en": "Arched bones that absorb shock and push off.",
+        "es": "Huesos en arco que amortiguan e impulsan el paso."
+      },
+      "sourceMeshes": [
+        "Calcaneus.l",
+        "Cuboid bone.l",
+        "Distal phalanx of fifth finger of foot.l",
+        "Distal phalanx of first finger of foot.l",
+        "Distal phalanx of fourth finger of foot.l",
+        "Distal phalanx of second finger of foot.l",
+        "Distal phalanx of third finger of foot.l",
+        "Fifth metatarsal bone.l",
+        "First metatarsal bone.l",
+        "Fourth metatarsal bone.l",
+        "Intermediate cuneiform bone.l",
+        "Lateral cuneiform bone.l",
+        "Medial cuneiform bone.l",
+        "Middle phalanx of fifth finger of foot.l",
+        "Middle phalanx of fourth finger of foot.l",
+        "Middle phalanx of second finger of foot.l",
+        "Middle phalanx of third finger of foot.l",
+        "Navicular bone.l",
+        "Proximal phalanx of fifth finger of foot.l",
+        "Proximal phalanx of first finger of foot.l",
+        "Proximal phalanx of fourth finger of foot.l",
+        "Proximal phalanx of second finger of foot.l",
+        "Proximal phalanx of third finger of foot.l",
+        "Second metatarsal bone.l",
+        "Sesamoid bones of foot.l",
+        "Talus.l",
+        "Third metatarsal bone.l"
+      ],
+      "anchorCm": {
+        "male": [
+          8.706622570753098,
+          0.6331851705908775,
+          13.317812979221344
+        ],
+        "female": [
+          8.315486460924149,
+          0.6047400180250406,
+          12.719523906707764
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              9.989062137901783,
+              3.796106853405945,
+              2.2759106010198593
+            ],
+            "size": [
+              9.312650188803673,
+              7.640440209070221,
+              22.826985269784927
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              9.540314227342606,
+              3.6255704835639335,
+              2.1736670285463333
+            ],
+            "size": [
+              8.894290030002594,
+              7.2972009627847,
+              21.801506727933884
+            ]
+          }
+        ]
+      },
+      "triangles": 1449
+    },
+    {
+      "groupId": "grp_foot_R",
+      "nodeName": "grp_foot_R",
+      "regionId": "region_08_feet",
+      "alsoShownInRegionIds": [],
+      "laterality": "right",
+      "name": {
+        "en": "Foot · Right",
+        "es": "Pie derecho"
+      },
+      "description": {
+        "en": "Arched bones that absorb shock and push off.",
+        "es": "Huesos en arco que amortiguan e impulsan el paso."
+      },
+      "sourceMeshes": [
+        "Calcaneus.r",
+        "Cuboid bone.r",
+        "Distal phalanx of fifth finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Fifth metatarsal bone.r",
+        "First metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "Medial cuneiform bone.r",
+        "Middle phalanx of fifth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Navicular bone.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Second metatarsal bone.r",
+        "Sesamoid bones of foot.r",
+        "Talus.r",
+        "Third metatarsal bone.r"
+      ],
+      "anchorCm": {
+        "male": [
+          -8.70661735534668,
+          0.6331851705908775,
+          13.317812979221344
+        ],
+        "female": [
+          -8.31548124551773,
+          0.6047399714589119,
+          12.719525396823883
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              -9.98905673623085,
+              3.807660138409119,
+              2.2775132209062576
+            ],
+            "size": [
+              9.312652051448822,
+              7.663546610274352,
+              22.830190509557724
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              -9.540309198200703,
+              3.6366052052471787,
+              2.175198122859001
+            ],
+            "size": [
+              8.894291147589684,
+              7.319270248990506,
+              21.80456891655922
+            ]
+          }
+        ]
+      },
+      "triangles": 1449
+    },
+    {
+      "groupId": "grp_joint_intervertebral_discs",
+      "nodeName": "grp_joint_intervertebral_discs",
+      "regionId": "region_09_cartilage_joints",
+      "alsoShownInRegionIds": [
+        "region_02_spine"
+      ],
+      "laterality": "midline",
+      "name": {
+        "en": "Intervertebral Discs",
+        "es": "Discos intervertebrales"
+      },
+      "description": {
+        "en": "Cushions between the vertebrae.",
+        "es": "Almohadillas entre las vértebras."
+      },
+      "sourceMeshes": [
+        "Intervertebral disc C2-C3",
+        "Intervertebral disc C3-C4",
+        "Intervertebral disc C4-C5",
+        "Intervertebral disc C5-C6",
+        "Intervertebral disc C6-C7",
+        "Intervertebral disc C7-T1",
+        "Intervertebral disc L1-L2",
+        "Intervertebral disc L2-L3",
+        "Intervertebral disc L3-L4",
+        "Intervertebral disc L4-L5",
+        "Intervertebral disc L5-S1",
+        "Intervertebral disc T1-T2",
+        "Intervertebral disc T10-T11",
+        "Intervertebral disc T11-T12",
+        "Intervertebral disc T12-L1",
+        "Intervertebral disc T2-T3",
+        "Intervertebral disc T3-T4",
+        "Intervertebral disc T4-T5",
+        "Intervertebral disc T5-T6",
+        "Intervertebral disc T6-T7",
+        "Intervertebral disc T7-T8",
+        "Intervertebral disc T8-T9",
+        "Intervertebral disc T9-T10"
+      ],
+      "anchorCm": {
+        "male": [
+          0.5285198334604502,
+          122.25277423858643,
+          -2.1463673561811447
+        ],
+        "female": [
+          0.5047766491770744,
+          116.76069498062134,
+          -2.0499441772699356
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              2.514570951461792e-06,
+              122.55736291408539,
+              -2.481157798320055
+            ],
+            "size": [
+              6.0,
+              57.513052225112915,
+              8.667202852666378
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              2.421438694000244e-06,
+              117.05160439014435,
+              -2.369694411754608
+            ],
+            "size": [
+              6.0,
+              54.92934584617615,
+              8.277837932109833
+            ]
+          }
+        ]
+      },
+      "triangles": 1104
+    },
+    {
+      "groupId": "grp_joint_costal_cartilages",
+      "nodeName": "grp_joint_costal_cartilages",
+      "regionId": "region_09_cartilage_joints",
+      "alsoShownInRegionIds": [
+        "region_03_thorax"
+      ],
+      "laterality": "bilateral",
+      "name": {
+        "en": "Costal Cartilages",
+        "es": "Cartílagos costales"
+      },
+      "description": {
+        "en": "Flexible links that let the rib cage expand.",
+        "es": "Uniones flexibles que permiten expandir el tórax."
+      },
+      "sourceMeshes": [
+        "Costal cartilage of eighth rib.l",
+        "Costal cartilage of eighth rib.r",
+        "Costal cartilage of fifth rib.l",
+        "Costal cartilage of fifth rib.r",
+        "Costal cartilage of first rib.l",
+        "Costal cartilage of first rib.r",
+        "Costal cartilage of fourth rib.l",
+        "Costal cartilage of fourth rib.r",
+        "Costal cartilage of ninth rib.l",
+        "Costal cartilage of ninth rib.r",
+        "Costal cartilage of second rib.l",
+        "Costal cartilage of second rib.r",
+        "Costal cartilage of seventh rib.l",
+        "Costal cartilage of seventh rib.r",
+        "Costal cartilage of sixth rib.l",
+        "Costal cartilage of sixth rib.r",
+        "Costal cartilage of tenth rib.l",
+        "Costal cartilage of tenth rib.r",
+        "Costal cartilage of third rib.l",
+        "Costal cartilage of third rib.r"
+      ],
+      "anchorCm": {
+        "male": [
+          5.764347687363625,
+          121.89526557922363,
+          11.23034656047821
+        ],
+        "female": [
+          5.409758165478706,
+          116.41920804977417,
+          10.725614428520203
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              6.701344670727849,
+              122.1128523349762,
+              6.440980173647404
+            ],
+            "size": [
+              12.254159804433584,
+              33.44303369522095,
+              9.603148326277733
+            ]
+          },
+          {
+            "center": [
+              -6.6960628144443035,
+              122.1128523349762,
+              6.4649988897144794
+            ],
+            "size": [
+              12.264723517000675,
+              33.44303369522095,
+              9.651186130940914
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              6.156994798220694,
+              116.62704944610596,
+              6.151624210178852
+            ],
+            "size": [
+              11.217056913301349,
+              31.940603256225586,
+              9.171723946928978
+            ]
+          },
+          {
+            "center": [
+              -6.151949428021908,
+              116.62704944610596,
+              6.1745439656078815
+            ],
+            "size": [
+              11.227144673466682,
+              31.940603256225586,
+              9.217563830316067
+            ]
+          }
+        ]
+      },
+      "triangles": 1100
+    },
+    {
+      "groupId": "grp_joint_shoulder",
+      "nodeName": "grp_joint_shoulder",
+      "regionId": "region_09_cartilage_joints",
+      "alsoShownInRegionIds": [
+        "region_04_shoulder_arms"
+      ],
+      "laterality": "bilateral",
+      "name": {
+        "en": "Shoulder Labrum & Discs",
+        "es": "Rodete y discos del hombro"
+      },
+      "description": {
+        "en": "Deepen and cushion the shoulder joints.",
+        "es": "Amplían y amortiguan las articulaciones del hombro."
+      },
+      "sourceMeshes": [
+        "Articular disc of acromioclavicular joint.l",
+        "Articular disc of acromioclavicular joint.r",
+        "Articular disc of sternoclavicular joint.l",
+        "Articular disc of sternoclavicular joint.r",
+        "Glenoid labrum.l",
+        "Glenoid labrum.r"
+      ],
+      "anchorCm": {
+        "male": [
+          2.4664590135216713,
+          138.21488618850708,
+          4.511714726686478
+        ],
+        "female": [
+          2.3027878254652023,
+          132.20787048339844,
+          4.748784378170967
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              8.389723999425769,
+              138.1769835948944,
+              0.11744927614927292
+            ],
+            "size": [
+              14.892496261745691,
+              6.131160259246826,
+              10.52820272743702
+            ]
+          },
+          {
+            "center": [
+              -8.389727072790265,
+              138.1832242012024,
+              0.11745598167181015
+            ],
+            "size": [
+              14.892490115016699,
+              6.143641471862793,
+              10.528213903307915
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              7.673772471025586,
+              131.9695234298706,
+              0.11217296123504639
+            ],
+            "size": [
+              13.545362558215857,
+              6.0,
+              10.055234283208847
+            ]
+          },
+          {
+            "center": [
+              -7.673775358125567,
+              131.97548389434814,
+              0.11217929422855377
+            ],
+            "size": [
+              13.545356784015894,
+              6.0,
+              10.055244714021683
+            ]
+          }
+        ]
+      },
+      "triangles": 240
+    },
+    {
+      "groupId": "grp_joint_hip_labrum",
+      "nodeName": "grp_joint_hip_labrum",
+      "regionId": "region_09_cartilage_joints",
+      "alsoShownInRegionIds": [
+        "region_06_pelvis"
+      ],
+      "laterality": "bilateral",
+      "name": {
+        "en": "Hip Labrum",
+        "es": "Rodete acetabular"
+      },
+      "description": {
+        "en": "A rim that deepens and seals the hip socket.",
+        "es": "Un borde que amplía y sella la cavidad de la cadera."
+      },
+      "sourceMeshes": [
+        "Acetabular labrum.l",
+        "Acetabular labrum.r"
+      ],
+      "anchorCm": {
+        "male": [
+          8.120432496070862,
+          85.0866973400116,
+          1.8466617912054062
+        ],
+        "female": [
+          8.223617821931839,
+          81.26426935195923,
+          1.7637023702263832
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              8.409066498279572,
+              85.59287488460541,
+              -0.5945754237473011
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "center": [
+              -8.4054134786129,
+              85.55552065372467,
+              -0.5820572376251221
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              8.499284833669662,
+              81.74770474433899,
+              -0.5678649060428143
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "center": [
+              -8.495796471834183,
+              81.71202838420868,
+              -0.5559088662266731
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ]
+      },
+      "triangles": 160
+    },
+    {
+      "groupId": "grp_joint_knee_menisci",
+      "nodeName": "grp_joint_knee_menisci",
+      "regionId": "region_09_cartilage_joints",
+      "alsoShownInRegionIds": [
+        "region_07_thighs_legs"
+      ],
+      "laterality": "bilateral",
+      "name": {
+        "en": "Knee Menisci",
+        "es": "Meniscos"
+      },
+      "description": {
+        "en": "Spread load between femur and tibia.",
+        "es": "Reparten la carga entre fémur y tibia."
+      },
+      "sourceMeshes": [
+        "Lateral meniscus.l",
+        "Lateral meniscus.r",
+        "Medial meniscus.l",
+        "Medial meniscus.r"
+      ],
+      "anchorCm": {
+        "male": [
+          8.154980838298798,
+          41.852980852127075,
+          -1.2719281949102879
+        ],
+        "female": [
+          7.788626849651337,
+          39.97277617454529,
+          -1.2147881090641022
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              7.586098648607731,
+              42.02163517475128,
+              -3.5228263586759567
+            ],
+            "size": [
+              6.863125786185265,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "center": [
+              -7.613346725702286,
+              42.026279866695404,
+              -3.5034832544624805
+            ],
+            "size": [
+              6.808653473854065,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              7.245301455259323,
+              40.13385772705078,
+              -3.364566992968321
+            ],
+            "size": [
+              6.554807722568512,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "center": [
+              -7.271325029432774,
+              40.13829380273819,
+              -3.346092998981476
+            ],
+            "size": [
+              6.502781435847282,
+              6.0,
+              6.0
+            ]
+          }
+        ]
+      },
+      "triangles": 160
+    },
+    {
+      "groupId": "grp_joint_pelvic_symphyses",
+      "nodeName": "grp_joint_pelvic_symphyses",
+      "regionId": "region_09_cartilage_joints",
+      "alsoShownInRegionIds": [
+        "region_06_pelvis"
+      ],
+      "laterality": "midline",
+      "name": {
+        "en": "Pelvic Symphyses",
+        "es": "Sínfisis pélvicas"
+      },
+      "description": {
+        "en": "Cartilage joints with very little movement.",
+        "es": "Uniones de cartílago con muy poco movimiento."
+      },
+      "sourceMeshes": [
+        "Interpubic disc",
+        "Sacrococcygeal symphysis"
+      ],
+      "anchorCm": {
+        "male": [
+          0.3446626476943493,
+          84.06512141227722,
+          5.040047690272331
+        ],
+        "female": [
+          -0.31086099334061146,
+          80.41422367095947,
+          4.552093520760536
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              0.0009183306246995926,
+              84.24535095691681,
+              -1.6729207709431648
+            ],
+            "size": [
+              6.0,
+              6.0,
+              13.716555759310722
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              0.0008770730346441269,
+              80.69948554039001,
+              -1.3589974492788315
+            ],
+            "size": [
+              6.0,
+              6.0,
+              12.622816115617752
+            ]
+          }
+        ]
+      },
+      "triangles": 80
+    },
+    {
+      "groupId": "grp_joint_tmj_discs",
+      "nodeName": "grp_joint_tmj_discs",
+      "regionId": "region_09_cartilage_joints",
+      "alsoShownInRegionIds": [
+        "region_01_head_neck"
+      ],
+      "laterality": "bilateral",
+      "name": {
+        "en": "Jaw Joint Discs",
+        "es": "Discos temporomandibulares"
+      },
+      "description": {
+        "en": "Smooth the movement of the jaw.",
+        "es": "Suavizan el movimiento de la mandíbula."
+      },
+      "sourceMeshes": [
+        "Articular disc of temporomandibular joint.l",
+        "Articular disc of temporomandibular joint.r"
+      ],
+      "anchorCm": {
+        "male": [
+          4.665493592619896,
+          156.62896633148193,
+          1.5127278864383698
+        ],
+        "female": [
+          4.279211908578873,
+          149.59256649017334,
+          1.444770209491253
+        ]
+      },
+      "collidersCm": {
+        "male": [
+          {
+            "center": [
+              4.48753796517849,
+              156.5908968448639,
+              0.8216861460823566
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "center": [
+              -4.487545415759087,
+              156.5908968448639,
+              0.821686303243041
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "female": [
+          {
+            "center": [
+              4.160277545452118,
+              149.5563805103302,
+              0.7847727800253779
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "center": [
+              -4.16028369218111,
+              149.5563805103302,
+              0.7847729255445302
+            ],
+            "size": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ]
+      },
+      "triangles": 60
+    }
+  ],
+  "sourceInventory": [
+    {
+      "source": "Acetabular labrum.l",
+      "nameEs": "Rodete acetabular.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Rodetes",
+      "groupId": "grp_joint_hip_labrum"
+    },
+    {
+      "source": "Acetabular labrum.r",
+      "nameEs": "Rodete acetabular.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Rodetes",
+      "groupId": "grp_joint_hip_labrum"
+    },
+    {
+      "source": "Articular disc of acromioclavicular joint.l",
+      "nameEs": "Disco acromioclavicular.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos articulares",
+      "groupId": "grp_joint_shoulder"
+    },
+    {
+      "source": "Articular disc of acromioclavicular joint.r",
+      "nameEs": "Disco acromioclavicular.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos articulares",
+      "groupId": "grp_joint_shoulder"
+    },
+    {
+      "source": "Articular disc of sternoclavicular joint.l",
+      "nameEs": "Disco esternoclavicular.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos articulares",
+      "groupId": "grp_joint_shoulder"
+    },
+    {
+      "source": "Articular disc of sternoclavicular joint.r",
+      "nameEs": "Disco esternoclavicular.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos articulares",
+      "groupId": "grp_joint_shoulder"
+    },
+    {
+      "source": "Articular disc of temporomandibular joint.l",
+      "nameEs": "Disco temporomandibular.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos articulares",
+      "groupId": "grp_joint_tmj_discs"
+    },
+    {
+      "source": "Articular disc of temporomandibular joint.r",
+      "nameEs": "Disco temporomandibular.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos articulares",
+      "groupId": "grp_joint_tmj_discs"
+    },
+    {
+      "source": "Atlas (C1)",
+      "nameEs": "C1 · Atlas",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Cervicales",
+      "groupId": "grp_spine_cervical"
+    },
+    {
+      "source": "Axis (C2)",
+      "nameEs": "C2 · Axis",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Cervicales",
+      "groupId": "grp_spine_cervical"
+    },
+    {
+      "source": "Body of sternum",
+      "nameEs": "Cuerpo del esternón",
+      "side": null,
+      "sourceRegionPath": "03   Caja torácica/Esternón",
+      "groupId": "grp_thorax_sternum"
+    },
+    {
+      "source": "Calcaneus.l",
+      "nameEs": "Calcáneo.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Tarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Calcaneus.r",
+      "nameEs": "Calcáneo.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Tarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Capitate bone.l",
+      "nameEs": "Grande.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Carpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Capitate bone.r",
+      "nameEs": "Grande.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Carpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Clavicle.l",
+      "nameEs": "Clavícula.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Izq./Cintura escapular · Izq.",
+      "groupId": "grp_shoulder_clavicle_L"
+    },
+    {
+      "source": "Clavicle.r",
+      "nameEs": "Clavícula.R",
+      "side": "Derecho",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Der./Cintura escapular · Der.",
+      "groupId": "grp_shoulder_clavicle_R"
+    },
+    {
+      "source": "Coccyx",
+      "nameEs": "Cóccix",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Sacro y cóccix",
+      "groupId": "grp_pelvis_sacrum"
+    },
+    {
+      "source": "Costal cartilage of eighth rib.l",
+      "nameEs": "Cartílago costal 08.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of eighth rib.r",
+      "nameEs": "Cartílago costal 08.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of fifth rib.l",
+      "nameEs": "Cartílago costal 05.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of fifth rib.r",
+      "nameEs": "Cartílago costal 05.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of first rib.l",
+      "nameEs": "Cartílago costal 01.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of first rib.r",
+      "nameEs": "Cartílago costal 01.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of fourth rib.l",
+      "nameEs": "Cartílago costal 04.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of fourth rib.r",
+      "nameEs": "Cartílago costal 04.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of ninth rib.l",
+      "nameEs": "Cartílago costal 09.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of ninth rib.r",
+      "nameEs": "Cartílago costal 09.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of second rib.l",
+      "nameEs": "Cartílago costal 02.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of second rib.r",
+      "nameEs": "Cartílago costal 02.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of seventh rib.l",
+      "nameEs": "Cartílago costal 07.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of seventh rib.r",
+      "nameEs": "Cartílago costal 07.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of sixth rib.l",
+      "nameEs": "Cartílago costal 06.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of sixth rib.r",
+      "nameEs": "Cartílago costal 06.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of tenth rib.l",
+      "nameEs": "Cartílago costal 10.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of tenth rib.r",
+      "nameEs": "Cartílago costal 10.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of third rib.l",
+      "nameEs": "Cartílago costal 03.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Costal cartilage of third rib.r",
+      "nameEs": "Cartílago costal 03.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Cartílagos costales",
+      "groupId": "grp_joint_costal_cartilages"
+    },
+    {
+      "source": "Cuboid bone.l",
+      "nameEs": "Cuboides.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Tarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Cuboid bone.r",
+      "nameEs": "Cuboides.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Tarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Distal phalanx of fifth finger of foot.l",
+      "nameEs": "Falange distal · pie V.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Distal phalanx of fifth finger of foot.r",
+      "nameEs": "Falange distal · pie V.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Distal phalanx of fifth finger of hand.l",
+      "nameEs": "Falange distal · mano V.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Distal phalanx of fifth finger of hand.r",
+      "nameEs": "Falange distal · mano V.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Distal phalanx of first finger of foot.l",
+      "nameEs": "Falange distal · pie I.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Distal phalanx of first finger of foot.r",
+      "nameEs": "Falange distal · pie I.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Distal phalanx of first finger of hand.l",
+      "nameEs": "Falange distal · mano I.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Distal phalanx of first finger of hand.r",
+      "nameEs": "Falange distal · mano I.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Distal phalanx of fourth finger of foot.l",
+      "nameEs": "Falange distal · pie IV.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Distal phalanx of fourth finger of foot.r",
+      "nameEs": "Falange distal · pie IV.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Distal phalanx of fourth finger of hand.l",
+      "nameEs": "Falange distal · mano IV.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Distal phalanx of fourth finger of hand.r",
+      "nameEs": "Falange distal · mano IV.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Distal phalanx of second finger of foot.l",
+      "nameEs": "Falange distal · pie II.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Distal phalanx of second finger of foot.r",
+      "nameEs": "Falange distal · pie II.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Distal phalanx of second finger of hand.l",
+      "nameEs": "Falange distal · mano II.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Distal phalanx of second finger of hand.r",
+      "nameEs": "Falange distal · mano II.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Distal phalanx of third finger of foot.l",
+      "nameEs": "Falange distal · pie III.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Distal phalanx of third finger of foot.r",
+      "nameEs": "Falange distal · pie III.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Distal phalanx of third finger of hand.l",
+      "nameEs": "Falange distal · mano III.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Distal phalanx of third finger of hand.r",
+      "nameEs": "Falange distal · mano III.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Eighth rib.l",
+      "nameEs": "Costilla 08.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas falsas",
+      "groupId": "grp_thorax_ribs_false_floating_L"
+    },
+    {
+      "source": "Eighth rib.r",
+      "nameEs": "Costilla 08.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas falsas",
+      "groupId": "grp_thorax_ribs_false_floating_R"
+    },
+    {
+      "source": "Eleventh rib.l",
+      "nameEs": "Costilla 11.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas flotantes",
+      "groupId": "grp_thorax_ribs_false_floating_L"
+    },
+    {
+      "source": "Eleventh rib.r",
+      "nameEs": "Costilla 11.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas flotantes",
+      "groupId": "grp_thorax_ribs_false_floating_R"
+    },
+    {
+      "source": "Ethmoid bone",
+      "nameEs": "Etmoides",
+      "side": null,
+      "sourceRegionPath": "01   Cabeza y cuello/Neurocráneo",
+      "groupId": "grp_skull_cranium"
+    },
+    {
+      "source": "Femur.l",
+      "nameEs": "Fémur.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "07   Muslos y piernas/Muslos y piernas · Izq./Fémur y rótula · Izq.",
+      "groupId": "grp_leg_femur_L"
+    },
+    {
+      "source": "Femur.r",
+      "nameEs": "Fémur.R",
+      "side": "Derecho",
+      "sourceRegionPath": "07   Muslos y piernas/Muslos y piernas · Der./Fémur y rótula · Der.",
+      "groupId": "grp_leg_femur_R"
+    },
+    {
+      "source": "Fibula.l",
+      "nameEs": "Peroné.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "07   Muslos y piernas/Muslos y piernas · Izq./Pierna · Izq.",
+      "groupId": "grp_leg_tibia_fibula_L"
+    },
+    {
+      "source": "Fibula.r",
+      "nameEs": "Peroné.R",
+      "side": "Derecho",
+      "sourceRegionPath": "07   Muslos y piernas/Muslos y piernas · Der./Pierna · Der.",
+      "groupId": "grp_leg_tibia_fibula_R"
+    },
+    {
+      "source": "Fifth metacarpal bone.l",
+      "nameEs": "Metacarpiano V.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Metacarpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Fifth metacarpal bone.r",
+      "nameEs": "Metacarpiano V.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Metacarpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Fifth metatarsal bone.l",
+      "nameEs": "Metatarsiano V.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Metatarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Fifth metatarsal bone.r",
+      "nameEs": "Metatarsiano V.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Metatarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Fifth rib.l",
+      "nameEs": "Costilla 05.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_L"
+    },
+    {
+      "source": "Fifth rib.r",
+      "nameEs": "Costilla 05.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_R"
+    },
+    {
+      "source": "First metacarpal bone.l",
+      "nameEs": "Metacarpiano I.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Metacarpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "First metacarpal bone.r",
+      "nameEs": "Metacarpiano I.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Metacarpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "First metatarsal bone.l",
+      "nameEs": "Metatarsiano I.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Metatarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "First metatarsal bone.r",
+      "nameEs": "Metatarsiano I.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Metatarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "First rib.l",
+      "nameEs": "Costilla 01.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_L"
+    },
+    {
+      "source": "First rib.r",
+      "nameEs": "Costilla 01.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_R"
+    },
+    {
+      "source": "Fourth metacarpal bone.l",
+      "nameEs": "Metacarpiano IV.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Metacarpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Fourth metacarpal bone.r",
+      "nameEs": "Metacarpiano IV.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Metacarpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Fourth metatarsal bone.l",
+      "nameEs": "Metatarsiano IV.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Metatarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Fourth metatarsal bone.r",
+      "nameEs": "Metatarsiano IV.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Metatarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Fourth rib.l",
+      "nameEs": "Costilla 04.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_L"
+    },
+    {
+      "source": "Fourth rib.r",
+      "nameEs": "Costilla 04.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_R"
+    },
+    {
+      "source": "Frontal bone",
+      "nameEs": "Frontal",
+      "side": null,
+      "sourceRegionPath": "01   Cabeza y cuello/Neurocráneo",
+      "groupId": "grp_skull_cranium"
+    },
+    {
+      "source": "Glenoid labrum.l",
+      "nameEs": "Rodete glenoideo.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Rodetes",
+      "groupId": "grp_joint_shoulder"
+    },
+    {
+      "source": "Glenoid labrum.r",
+      "nameEs": "Rodete glenoideo.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Rodetes",
+      "groupId": "grp_joint_shoulder"
+    },
+    {
+      "source": "Hamate bone.l",
+      "nameEs": "Ganchoso.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Carpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Hamate bone.r",
+      "nameEs": "Ganchoso.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Carpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Hip bone.l",
+      "nameEs": "Coxal.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "06   Pelvis/Cintura pélvica",
+      "groupId": "grp_pelvis_hip_L"
+    },
+    {
+      "source": "Hip bone.r",
+      "nameEs": "Coxal.R",
+      "side": "Derecho",
+      "sourceRegionPath": "06   Pelvis/Cintura pélvica",
+      "groupId": "grp_pelvis_hip_R"
+    },
+    {
+      "source": "Humerus.l",
+      "nameEs": "Húmero.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Izq./Brazo y antebrazo · Izq.",
+      "groupId": "grp_arm_humerus_L"
+    },
+    {
+      "source": "Humerus.r",
+      "nameEs": "Húmero.R",
+      "side": "Derecho",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Der./Brazo y antebrazo · Der.",
+      "groupId": "grp_arm_humerus_R"
+    },
+    {
+      "source": "Hyoid bone",
+      "nameEs": "Hioides",
+      "side": null,
+      "sourceRegionPath": "01   Cabeza y cuello/Hioides",
+      "groupId": "grp_neck_hyoid"
+    },
+    {
+      "source": "Incus.l",
+      "nameEs": "Yunque.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
+    },
+    {
+      "source": "Incus.r",
+      "nameEs": "Yunque.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
+    },
+    {
+      "source": "Inferior nasal concha bone.l",
+      "nameEs": "Cornete nasal inferior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Inferior nasal concha bone.r",
+      "nameEs": "Cornete nasal inferior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Intermediate cuneiform bone.l",
+      "nameEs": "Cuneiforme intermedio.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Tarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Intermediate cuneiform bone.r",
+      "nameEs": "Cuneiforme intermedio.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Tarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Interpubic disc",
+      "nameEs": "Disco interpúbico",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Sínfisis",
+      "groupId": "grp_joint_pelvic_symphyses"
+    },
+    {
+      "source": "Intervertebral disc C2-C3",
+      "nameEs": "Disco C2-C3",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc C3-C4",
+      "nameEs": "Disco C3-C4",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc C4-C5",
+      "nameEs": "Disco C4-C5",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc C5-C6",
+      "nameEs": "Disco C5-C6",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc C6-C7",
+      "nameEs": "Disco C6-C7",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc C7-T1",
+      "nameEs": "Disco C7-T1",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc L1-L2",
+      "nameEs": "Disco L1-L2",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc L2-L3",
+      "nameEs": "Disco L2-L3",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc L3-L4",
+      "nameEs": "Disco L3-L4",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc L4-L5",
+      "nameEs": "Disco L4-L5",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc L5-S1",
+      "nameEs": "Disco L5-S1",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T1-T2",
+      "nameEs": "Disco T1-T2",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T10-T11",
+      "nameEs": "Disco T10-T11",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T11-T12",
+      "nameEs": "Disco T11-T12",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T12-L1",
+      "nameEs": "Disco T12-L1",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T2-T3",
+      "nameEs": "Disco T2-T3",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T3-T4",
+      "nameEs": "Disco T3-T4",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T4-T5",
+      "nameEs": "Disco T4-T5",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T5-T6",
+      "nameEs": "Disco T5-T6",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T6-T7",
+      "nameEs": "Disco T6-T7",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T7-T8",
+      "nameEs": "Disco T7-T8",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T8-T9",
+      "nameEs": "Disco T8-T9",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Intervertebral disc T9-T10",
+      "nameEs": "Disco T9-T10",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Discos intervertebrales",
+      "groupId": "grp_joint_intervertebral_discs"
+    },
+    {
+      "source": "Lacrimal bone.l",
+      "nameEs": "Lagrimal.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Lacrimal bone.r",
+      "nameEs": "Lagrimal.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Lateral cuneiform bone.l",
+      "nameEs": "Cuneiforme lateral.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Tarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Lateral cuneiform bone.r",
+      "nameEs": "Cuneiforme lateral.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Tarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Lateral meniscus.l",
+      "nameEs": "Menisco lateral.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Meniscos",
+      "groupId": "grp_joint_knee_menisci"
+    },
+    {
+      "source": "Lateral meniscus.r",
+      "nameEs": "Menisco lateral.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Meniscos",
+      "groupId": "grp_joint_knee_menisci"
+    },
+    {
+      "source": "Lower canine.l",
+      "nameEs": "Canino inferior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower canine.r",
+      "nameEs": "Canino inferior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower first molar tooth.l",
+      "nameEs": "Primer molar inferior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower first molar tooth.r",
+      "nameEs": "Primer molar inferior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower first premolar.l",
+      "nameEs": "Primer premolar inferior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower first premolar.r",
+      "nameEs": "Primer premolar inferior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower lateral incisor.l",
+      "nameEs": "Incisivo lateral inferior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower lateral incisor.r",
+      "nameEs": "Incisivo lateral inferior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower medial incisor.l",
+      "nameEs": "Incisivo central inferior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower medial incisor.r",
+      "nameEs": "Incisivo central inferior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower second molar tooth.l",
+      "nameEs": "Segundo molar inferior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower second molar tooth.r",
+      "nameEs": "Segundo molar inferior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower second premolar.l",
+      "nameEs": "Segundo premolar inferior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lower second premolar.r",
+      "nameEs": "Segundo premolar inferior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada inferior",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Lunate bone.l",
+      "nameEs": "Semilunar.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Carpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Lunate bone.r",
+      "nameEs": "Semilunar.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Carpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Malleus.l",
+      "nameEs": "Martillo.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
+    },
+    {
+      "source": "Malleus.r",
+      "nameEs": "Martillo.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
+    },
+    {
+      "source": "Mandible",
+      "nameEs": "Mandíbula",
+      "side": null,
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_mandible"
+    },
+    {
+      "source": "Manubrium of sternum",
+      "nameEs": "Manubrio del esternón",
+      "side": null,
+      "sourceRegionPath": "03   Caja torácica/Esternón",
+      "groupId": "grp_thorax_sternum"
+    },
+    {
+      "source": "Maxilla.l",
+      "nameEs": "Maxilar.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Maxilla.r",
+      "nameEs": "Maxilar.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Medial cuneiform bone.l",
+      "nameEs": "Cuneiforme medial.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Tarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Medial cuneiform bone.r",
+      "nameEs": "Cuneiforme medial.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Tarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Medial meniscus.l",
+      "nameEs": "Menisco medial.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Meniscos",
+      "groupId": "grp_joint_knee_menisci"
+    },
+    {
+      "source": "Medial meniscus.r",
+      "nameEs": "Menisco medial.R",
+      "side": "Derecho",
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Meniscos",
+      "groupId": "grp_joint_knee_menisci"
+    },
+    {
+      "source": "Middle phalanx of fifth finger of foot.l",
+      "nameEs": "Falange media · pie V.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Middle phalanx of fifth finger of foot.r",
+      "nameEs": "Falange media · pie V.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Middle phalanx of fifth finger of hand.l",
+      "nameEs": "Falange media · mano V.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Middle phalanx of fifth finger of hand.r",
+      "nameEs": "Falange media · mano V.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Middle phalanx of fourth finger of foot.l",
+      "nameEs": "Falange media · pie IV.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Middle phalanx of fourth finger of foot.r",
+      "nameEs": "Falange media · pie IV.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Middle phalanx of fourth finger of hand.l",
+      "nameEs": "Falange media · mano IV.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Middle phalanx of fourth finger of hand.r",
+      "nameEs": "Falange media · mano IV.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Middle phalanx of second finger of foot.l",
+      "nameEs": "Falange media · pie II.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Middle phalanx of second finger of foot.r",
+      "nameEs": "Falange media · pie II.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Middle phalanx of second finger of hand.l",
+      "nameEs": "Falange media · mano II.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Middle phalanx of second finger of hand.r",
+      "nameEs": "Falange media · mano II.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Middle phalanx of third finger of foot.l",
+      "nameEs": "Falange media · pie III.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Middle phalanx of third finger of foot.r",
+      "nameEs": "Falange media · pie III.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Middle phalanx of third finger of hand.l",
+      "nameEs": "Falange media · mano III.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Middle phalanx of third finger of hand.r",
+      "nameEs": "Falange media · mano III.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Nasal bone.l",
+      "nameEs": "Nasal.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Nasal bone.r",
+      "nameEs": "Nasal.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Navicular bone.l",
+      "nameEs": "Navicular.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Tarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Navicular bone.r",
+      "nameEs": "Navicular.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Tarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Ninth rib.l",
+      "nameEs": "Costilla 09.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas falsas",
+      "groupId": "grp_thorax_ribs_false_floating_L"
+    },
+    {
+      "source": "Ninth rib.r",
+      "nameEs": "Costilla 09.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas falsas",
+      "groupId": "grp_thorax_ribs_false_floating_R"
+    },
+    {
+      "source": "Nucleus pulposus C2-C3",
+      "nameEs": "Núcleo pulposo C2-C3",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus C3-C4",
+      "nameEs": "Núcleo pulposo C3-C4",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus C4-C5",
+      "nameEs": "Núcleo pulposo C4-C5",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus C5-C6",
+      "nameEs": "Núcleo pulposo C5-C6",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus C6-C7",
+      "nameEs": "Núcleo pulposo C6-C7",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus C7-T1",
+      "nameEs": "Núcleo pulposo C7-T1",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus L1-L2",
+      "nameEs": "Núcleo pulposo L1-L2",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus L2-L3",
+      "nameEs": "Núcleo pulposo L2-L3",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus L3-L4",
+      "nameEs": "Núcleo pulposo L3-L4",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus L4-L5",
+      "nameEs": "Núcleo pulposo L4-L5",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus L5-S1",
+      "nameEs": "Núcleo pulposo L5-S1",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T1-T2",
+      "nameEs": "Núcleo pulposo T1-T2",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T10-T11",
+      "nameEs": "Núcleo pulposo T10-T11",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T11-T12",
+      "nameEs": "Núcleo pulposo T11-T12",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T12-L1",
+      "nameEs": "Núcleo pulposo T12-L1",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T2-T3",
+      "nameEs": "Núcleo pulposo T2-T3",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T3-T4",
+      "nameEs": "Núcleo pulposo T3-T4",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T4-T5",
+      "nameEs": "Núcleo pulposo T4-T5",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T5-T6",
+      "nameEs": "Núcleo pulposo T5-T6",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T6-T7",
+      "nameEs": "Núcleo pulposo T6-T7",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T7-T8",
+      "nameEs": "Núcleo pulposo T7-T8",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T8-T9",
+      "nameEs": "Núcleo pulposo T8-T9",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Nucleus pulposus T9-T10",
+      "nameEs": "Núcleo pulposo T9-T10",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Núcleos pulposos",
+      "groupId": null,
+      "exclusionReason": "internal_nucleus_pulposus"
+    },
+    {
+      "source": "Occipital bone",
+      "nameEs": "Occipital",
+      "side": null,
+      "sourceRegionPath": "01   Cabeza y cuello/Neurocráneo",
+      "groupId": "grp_skull_cranium"
+    },
+    {
+      "source": "Palatine bone.l",
+      "nameEs": "Palatino.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Palatine bone.r",
+      "nameEs": "Palatino.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Parietal bone.l",
+      "nameEs": "Parietal.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Neurocráneo",
+      "groupId": "grp_skull_cranium"
+    },
+    {
+      "source": "Parietal bone.r",
+      "nameEs": "Parietal.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Neurocráneo",
+      "groupId": "grp_skull_cranium"
+    },
+    {
+      "source": "Patella.l",
+      "nameEs": "Rótula.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "07   Muslos y piernas/Muslos y piernas · Izq./Fémur y rótula · Izq.",
+      "groupId": "grp_leg_patella_L"
+    },
+    {
+      "source": "Patella.r",
+      "nameEs": "Rótula.R",
+      "side": "Derecho",
+      "sourceRegionPath": "07   Muslos y piernas/Muslos y piernas · Der./Fémur y rótula · Der.",
+      "groupId": "grp_leg_patella_R"
+    },
+    {
+      "source": "Pisiform bone.l",
+      "nameEs": "Pisiforme.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Carpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Pisiform bone.r",
+      "nameEs": "Pisiforme.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Carpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Proximal phalanx of fifth finger of foot.l",
+      "nameEs": "Falange proximal · pie V.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Proximal phalanx of fifth finger of foot.r",
+      "nameEs": "Falange proximal · pie V.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Proximal phalanx of fifth finger of hand.l",
+      "nameEs": "Falange proximal · mano V.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Proximal phalanx of fifth finger of hand.r",
+      "nameEs": "Falange proximal · mano V.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Proximal phalanx of first finger of foot.l",
+      "nameEs": "Falange proximal · pie I.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Proximal phalanx of first finger of foot.r",
+      "nameEs": "Falange proximal · pie I.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Proximal phalanx of first finger of hand.l",
+      "nameEs": "Falange proximal · mano I.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Proximal phalanx of first finger of hand.r",
+      "nameEs": "Falange proximal · mano I.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Proximal phalanx of fourth finger of foot.l",
+      "nameEs": "Falange proximal · pie IV.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Proximal phalanx of fourth finger of foot.r",
+      "nameEs": "Falange proximal · pie IV.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Proximal phalanx of fourth finger of hand.l",
+      "nameEs": "Falange proximal · mano IV.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Proximal phalanx of fourth finger of hand.r",
+      "nameEs": "Falange proximal · mano IV.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Proximal phalanx of second finger of foot.l",
+      "nameEs": "Falange proximal · pie II.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Proximal phalanx of second finger of foot.r",
+      "nameEs": "Falange proximal · pie II.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Proximal phalanx of second finger of hand.l",
+      "nameEs": "Falange proximal · mano II.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Proximal phalanx of second finger of hand.r",
+      "nameEs": "Falange proximal · mano II.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Proximal phalanx of third finger of foot.l",
+      "nameEs": "Falange proximal · pie III.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Falanges del pie · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Proximal phalanx of third finger of foot.r",
+      "nameEs": "Falange proximal · pie III.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Falanges del pie · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Proximal phalanx of third finger of hand.l",
+      "nameEs": "Falange proximal · mano III.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Falanges de la mano · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Proximal phalanx of third finger of hand.r",
+      "nameEs": "Falange proximal · mano III.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Falanges de la mano · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Radius.l",
+      "nameEs": "Radio.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Izq./Brazo y antebrazo · Izq.",
+      "groupId": "grp_arm_forearm_L"
+    },
+    {
+      "source": "Radius.r",
+      "nameEs": "Radio.R",
+      "side": "Derecho",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Der./Brazo y antebrazo · Der.",
+      "groupId": "grp_arm_forearm_R"
+    },
+    {
+      "source": "Sacrococcygeal symphysis",
+      "nameEs": "Sínfisis sacrococcígea",
+      "side": null,
+      "sourceRegionPath": "09   Cartílagos y articulaciones/Sínfisis",
+      "groupId": "grp_joint_pelvic_symphyses"
+    },
+    {
+      "source": "Sacrum",
+      "nameEs": "Sacro",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Sacro y cóccix",
+      "groupId": "grp_pelvis_sacrum"
+    },
+    {
+      "source": "Scaphoid bone.l",
+      "nameEs": "Escafoides.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Carpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Scaphoid bone.r",
+      "nameEs": "Escafoides.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Carpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Scapula.l",
+      "nameEs": "Escápula.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Izq./Cintura escapular · Izq.",
+      "groupId": "grp_shoulder_scapula_L"
+    },
+    {
+      "source": "Scapula.r",
+      "nameEs": "Escápula.R",
+      "side": "Derecho",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Der./Cintura escapular · Der.",
+      "groupId": "grp_shoulder_scapula_R"
+    },
+    {
+      "source": "Second metacarpal bone.l",
+      "nameEs": "Metacarpiano II.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Metacarpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Second metacarpal bone.r",
+      "nameEs": "Metacarpiano II.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Metacarpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Second metatarsal bone.l",
+      "nameEs": "Metatarsiano II.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Metatarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Second metatarsal bone.r",
+      "nameEs": "Metatarsiano II.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Metatarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Second rib.l",
+      "nameEs": "Costilla 02.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_L"
+    },
+    {
+      "source": "Second rib.r",
+      "nameEs": "Costilla 02.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_R"
+    },
+    {
+      "source": "Sesamoid bones of foot.l",
+      "nameEs": "Sesamoideos del pie.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Sesamoideos · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Sesamoid bones of foot.r",
+      "nameEs": "Sesamoideos del pie.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Sesamoideos · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Seventh rib.l",
+      "nameEs": "Costilla 07.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_L"
+    },
+    {
+      "source": "Seventh rib.r",
+      "nameEs": "Costilla 07.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_R"
+    },
+    {
+      "source": "Sixth rib.l",
+      "nameEs": "Costilla 06.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_L"
+    },
+    {
+      "source": "Sixth rib.r",
+      "nameEs": "Costilla 06.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_R"
+    },
+    {
+      "source": "Sphenoid bone",
+      "nameEs": "Esfenoides",
+      "side": null,
+      "sourceRegionPath": "01   Cabeza y cuello/Neurocráneo",
+      "groupId": "grp_skull_cranium"
+    },
+    {
+      "source": "Stapes.l",
+      "nameEs": "Estribo.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
+    },
+    {
+      "source": "Stapes.r",
+      "nameEs": "Estribo.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
+    },
+    {
+      "source": "Talus.l",
+      "nameEs": "Astrágalo.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Tarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Talus.r",
+      "nameEs": "Astrágalo.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Tarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Temporal bone.l",
+      "nameEs": "Temporal.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Neurocráneo",
+      "groupId": "grp_skull_cranium"
+    },
+    {
+      "source": "Temporal bone.r",
+      "nameEs": "Temporal.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Neurocráneo",
+      "groupId": "grp_skull_cranium"
+    },
+    {
+      "source": "Tenth rib.l",
+      "nameEs": "Costilla 10.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas falsas",
+      "groupId": "grp_thorax_ribs_false_floating_L"
+    },
+    {
+      "source": "Tenth rib.r",
+      "nameEs": "Costilla 10.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas falsas",
+      "groupId": "grp_thorax_ribs_false_floating_R"
+    },
+    {
+      "source": "Third metacarpal bone.l",
+      "nameEs": "Metacarpiano III.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Metacarpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Third metacarpal bone.r",
+      "nameEs": "Metacarpiano III.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Metacarpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Third metatarsal bone.l",
+      "nameEs": "Metatarsiano III.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "08   Pies/Pies · Izq./Metatarso · Izq.",
+      "groupId": "grp_foot_L"
+    },
+    {
+      "source": "Third metatarsal bone.r",
+      "nameEs": "Metatarsiano III.R",
+      "side": "Derecho",
+      "sourceRegionPath": "08   Pies/Pies · Der./Metatarso · Der.",
+      "groupId": "grp_foot_R"
+    },
+    {
+      "source": "Third rib.l",
+      "nameEs": "Costilla 03.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_L"
+    },
+    {
+      "source": "Third rib.r",
+      "nameEs": "Costilla 03.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas verdaderas",
+      "groupId": "grp_thorax_ribs_true_R"
+    },
+    {
+      "source": "Tibia.l",
+      "nameEs": "Tibia.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "07   Muslos y piernas/Muslos y piernas · Izq./Pierna · Izq.",
+      "groupId": "grp_leg_tibia_fibula_L"
+    },
+    {
+      "source": "Tibia.r",
+      "nameEs": "Tibia.R",
+      "side": "Derecho",
+      "sourceRegionPath": "07   Muslos y piernas/Muslos y piernas · Der./Pierna · Der.",
+      "groupId": "grp_leg_tibia_fibula_R"
+    },
+    {
+      "source": "Trapezium bone.l",
+      "nameEs": "Trapecio.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Carpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Trapezium bone.r",
+      "nameEs": "Trapecio.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Carpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Trapezoid bone.l",
+      "nameEs": "Trapezoide.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Carpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Trapezoid bone.r",
+      "nameEs": "Trapezoide.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Carpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Triquetrum bone.l",
+      "nameEs": "Piramidal.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "05   Manos/Manos · Izq./Carpo · Izq.",
+      "groupId": "grp_hand_L"
+    },
+    {
+      "source": "Triquetrum bone.r",
+      "nameEs": "Piramidal.R",
+      "side": "Derecho",
+      "sourceRegionPath": "05   Manos/Manos · Der./Carpo · Der.",
+      "groupId": "grp_hand_R"
+    },
+    {
+      "source": "Twelfth rib.l",
+      "nameEs": "Costilla 12.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "03   Caja torácica/Costillas flotantes",
+      "groupId": "grp_thorax_ribs_false_floating_L"
+    },
+    {
+      "source": "Twelfth rib.r",
+      "nameEs": "Costilla 12.R",
+      "side": "Derecho",
+      "sourceRegionPath": "03   Caja torácica/Costillas flotantes",
+      "groupId": "grp_thorax_ribs_false_floating_R"
+    },
+    {
+      "source": "Ulna.l",
+      "nameEs": "Cúbito.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Izq./Brazo y antebrazo · Izq.",
+      "groupId": "grp_arm_forearm_L"
+    },
+    {
+      "source": "Ulna.r",
+      "nameEs": "Cúbito.R",
+      "side": "Derecho",
+      "sourceRegionPath": "04   Cintura escapular y brazos/Cintura escapular y brazos · Der./Brazo y antebrazo · Der.",
+      "groupId": "grp_arm_forearm_R"
+    },
+    {
+      "source": "Upper canine.l",
+      "nameEs": "Canino superior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper canine.r",
+      "nameEs": "Canino superior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper first molar tooth.l",
+      "nameEs": "Primer molar superior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper first molar tooth.r",
+      "nameEs": "Primer molar superior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper first premolar.l",
+      "nameEs": "Primer premolar superior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper first premolar.r",
+      "nameEs": "Primer premolar superior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper lateral incisor.l",
+      "nameEs": "Incisivo lateral superior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper lateral incisor.r",
+      "nameEs": "Incisivo lateral superior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper medial incisor.l",
+      "nameEs": "Incisivo central superior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper medial incisor.r",
+      "nameEs": "Incisivo central superior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper second molar tooth.l",
+      "nameEs": "Segundo molar superior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper second molar tooth.r",
+      "nameEs": "Segundo molar superior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper second premolar.l",
+      "nameEs": "Segundo premolar superior.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Upper second premolar.r",
+      "nameEs": "Segundo premolar superior.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Dentición/Arcada superior",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Vertebra C3",
+      "nameEs": "C3 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Cervicales",
+      "groupId": "grp_spine_cervical"
+    },
+    {
+      "source": "Vertebra C4",
+      "nameEs": "C4 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Cervicales",
+      "groupId": "grp_spine_cervical"
+    },
+    {
+      "source": "Vertebra C5",
+      "nameEs": "C5 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Cervicales",
+      "groupId": "grp_spine_cervical"
+    },
+    {
+      "source": "Vertebra C6",
+      "nameEs": "C6 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Cervicales",
+      "groupId": "grp_spine_cervical"
+    },
+    {
+      "source": "Vertebra C7",
+      "nameEs": "C7 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Cervicales",
+      "groupId": "grp_spine_cervical"
+    },
+    {
+      "source": "Vertebra L1",
+      "nameEs": "L1 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Lumbares",
+      "groupId": "grp_spine_lumbar"
+    },
+    {
+      "source": "Vertebra L2",
+      "nameEs": "L2 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Lumbares",
+      "groupId": "grp_spine_lumbar"
+    },
+    {
+      "source": "Vertebra L3",
+      "nameEs": "L3 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Lumbares",
+      "groupId": "grp_spine_lumbar"
+    },
+    {
+      "source": "Vertebra L4",
+      "nameEs": "L4 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Lumbares",
+      "groupId": "grp_spine_lumbar"
+    },
+    {
+      "source": "Vertebra L5",
+      "nameEs": "L5 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Lumbares",
+      "groupId": "grp_spine_lumbar"
+    },
+    {
+      "source": "Vertebra T1",
+      "nameEs": "T1 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T10",
+      "nameEs": "T10 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T11",
+      "nameEs": "T11 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T12",
+      "nameEs": "T12 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T2",
+      "nameEs": "T2 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T3",
+      "nameEs": "T3 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T4",
+      "nameEs": "T4 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T5",
+      "nameEs": "T5 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T6",
+      "nameEs": "T6 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T7",
+      "nameEs": "T7 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T8",
+      "nameEs": "T8 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vertebra T9",
+      "nameEs": "T9 · Vértebra",
+      "side": null,
+      "sourceRegionPath": "02   Columna vertebral/Torácicas",
+      "groupId": "grp_spine_thoracic"
+    },
+    {
+      "source": "Vomer",
+      "nameEs": "Vómer",
+      "side": null,
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Xiphoid process",
+      "nameEs": "Apófisis xifoides",
+      "side": null,
+      "sourceRegionPath": "03   Caja torácica/Esternón",
+      "groupId": "grp_thorax_sternum"
+    },
+    {
+      "source": "Zygomatic bone.l",
+      "nameEs": "Cigomático.L",
+      "side": "Izquierdo",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    },
+    {
+      "source": "Zygomatic bone.r",
+      "nameEs": "Cigomático.R",
+      "side": "Derecho",
+      "sourceRegionPath": "01   Cabeza y cuello/Viscerocráneo",
+      "groupId": "grp_skull_face"
+    }
+  ],
+  "attributions": [
+    {
+      "title": "Z-Anatomy",
+      "authors": "Gauthier Kervyn y colaboradores; distribución FBX de Lluís Vinent Juanico",
+      "url": "https://github.com/LluisV/Z-Anatomy/tree/PC-Version/Resources/Models/FBX",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Selección, traducción, limpieza, subdivisión, adaptación femenina, reducción y color"
+    },
+    {
+      "title": "BodyParts3D",
+      "authors": "Kousaku Okubo y colaboradores; The Database Center for Life Science",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+      "license": "CC BY-SA 2.1 Japan (atribución histórica)",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+      "changes": "Fuente original de Z-Anatomy"
+    }
+  ],
+  "adaptationNotes": {
+    "en": "The female skeleton is an anthropometric morphological adaptation of the same Z-Anatomy / BodyParts3D base model, made in Blender. It is not a scan of a real woman. Stature, pelvis, sacrum, rib cage, shoulders, long bones and skull were reshaped to show typical tendencies. It is an educational reference, not a clinical or forensic model.",
+    "es": "El esqueleto femenino es una adaptación morfológica antropométrica del mismo modelo base de Z-Anatomy / BodyParts3D, realizada en Blender. No es el escaneo de una mujer real. Se modificaron la estatura, la pelvis, el sacro, el tórax, los hombros, los huesos largos y el cráneo para mostrar tendencias habituales. Es una referencia educativa, no un modelo clínico ni forense."
+  }
+}
