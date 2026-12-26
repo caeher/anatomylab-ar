@@ -1,0 +1,30 @@
+# BEGIN Lens Studio managed Agents-Docs block
+.mcp.json
+.cursor/mcp.json
+.vscode/mcp.json
+.codex/config.toml
+.claude/settings.local.json
+ls-live-instance.json
+ls-live-instance.json.tmp
+# END Lens Studio managed Agents-Docs block
+
+# Project & Lens Studio transient/cache files
+Cache/
+Workspaces/
+PluginsUserPreferences/
+Support/
+.run/
+*.lock
+.env
+.env.*
+*.log
+.agents/
+skills-lock.json
+*.blend
+*.blend1
+*.fbx
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
