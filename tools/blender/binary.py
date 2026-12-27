@@ -1,7 +1,7 @@
 from common import *
 
 
-def encode(path,root,parts):
+def encode(path,root,parts,sex=None):
     # Packed GLB, all positions in root space.
     buf=bytearray()
     nodes=[dict(name=root,children=[])]
@@ -23,10 +23,16 @@ def encode(path,root,parts):
         nodes.append(dict(name=name,**kw))
         return i
     mats={}
+    indices={None:0}
+    centers={None:np.zeros(3)}
+    if sex:
+        for key,pivot in P.items():
+            parent=pivot['parent']
+            centers[key]=np.array(pivot['centerCm'][sex])/100
+            indices[key]=add(key,indices[parent],translation=(centers[key]-centers[parent]).tolist())
     for name,parent,prims in parts:
-        if parent and parent not in [n['name'] for n in nodes]:
-            add(parent,0)
-        add(name,[n['name'] for n in nodes].index(parent) if parent else 0,mesh=len(doc['meshes']))
+        transform=dict(translation=(-centers[parent]).tolist()) if sex else {}
+        add(name,indices[parent],mesh=len(doc['meshes']),**transform)
         ps=[]
         for m,p,f,n,c in prims:
             if m not in mats:
@@ -36,7 +42,9 @@ def encode(path,root,parts):
                 return a[:,[0,2,1]]*[1,1,-1]
             attrs=dict(POSITION=acc(yup(p)),NORMAL=acc(yup(n)))
             if c is not None:
-                attrs['COLOR_0']=acc(c)
+                # The newly included interior surfaces darken the median.
+                # Apply one linear exposure correction to both sexes.
+                attrs['COLOR_0']=acc(np.minimum(c*np.float32(1.04),1))
             ps.append(dict(material=mats[m],attributes=attrs,indices=acc(f.flatten(),True)))
         doc['meshes'].append(dict(name=name+'_mesh',primitives=ps))
     doc['buffers']=[dict(byteLength=len(buf))]

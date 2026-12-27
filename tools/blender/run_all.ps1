@@ -26,6 +26,7 @@ try {
     Invoke-BonesStage '04_build_catalog'
     Invoke-BonesStage '05_verify'
     Invoke-BonesStage '06_render_verification'
+    Invoke-BonesStage '07_roundtrip'
 } finally {
     Assert-BonesSource
 }

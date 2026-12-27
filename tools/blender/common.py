@@ -27,10 +27,33 @@ def dump(p,x):
 
 def read(p):
     return json.loads(p.read_text(encoding='utf-8-sig'))
-G=read(D/'ar_groups.json')
-regions=sorted(set(g['region'] for g in G))
+regions=['region_01_head_neck', 'region_02_spine', 'region_03_thorax', 'region_04_shoulder_arms', 'region_05_hands', 'region_06_pelvis', 'region_07_thighs_legs', 'region_08_feet', 'region_09_cartilage_joints']
 
+def expand_groups():
+    for family in read(D/'ar_groups.json')['families']:
+        for row in family.get('each',[{}]):
+            for side in ('LR' if 'gen' in family else ['']):
+                fields=dict(row,S=side,s=side.lower(),lado=('izquierd' if side=='L' else 'derech')+family.get('gen',''))
+                def fill(x):
+                    if isinstance(x,list): return [fill(v) for v in x]
+                    return x.format(**fields) if isinstance(x,str) else x
+                g={k:fill(v) for k,v in family.items() if k!='each'}
+                g['region']=regions[g['r']-1]
+                g['also']=[regions[i-1] for i in g.get('also',[])]
+                g['side']={'L':'left','R':'right','':'midline'}[side]
+                if side: g['en']+=' ? '+g['side'].title()
+                yield g
 
+G=list(expand_groups())
+J=read(D/'joints.json')
+P={}
+for name,parent,fit,m,f in J['pivots']:
+    for side in ('LR' if '{S}' in name else ['']):
+        mirror=np.array([-1 if side=='R' else 1,1,1])
+        key=name.format(S=side)
+        P[key]=dict(node=key,parent=parent and parent.format(S=side),
+                    centerCm=dict(male=(mirror*m).tolist(),female=(mirror*f).tolist()))
+assert len(G)==273 and len(P)==137
 def load(p=B):
     assert sha(B)==H and bpy.app.version[:3]==(5,3,1)
     bpy.ops.wm.open_mainfile(filepath=str(p))
@@ -41,11 +64,8 @@ def inventory(O):
     out=[]
     for n,o in sorted(O.items()):
         ids=[g['id'] for g in G if re.fullmatch(g['src'],n)]
-        assert len(ids)<=1
+        assert len(ids)==1,n
         row=dict(source=n,nameEs=o.name,side=o.get('Lado'),sourceRegionPath=o['Región'],groupId=next(iter(ids),None))
-        if not ids:
-            assert re.fullmatch(r'(Incus|Stapes|Malleus)\.[lr]|Nucleus pulposus .+',n)
-            row['exclusionReason']='ear_ossicle' if '.' in n and not n.startswith('Nucleus') else 'internal_nucleus_pulposus'
         out.append(row)
     assert len(out)==320 and all(sum(r['groupId']==g['id'] for r in out)==g['meshes'] for g in G)
     return out
@@ -141,3 +161,75 @@ def get(sex):
 def glb(s):
     return A/f'skeleton_{s}_ar.glb'
 sexes=['male','female']
+
+def ancestry(node):
+    while node:
+        yield node
+        node=P[node]['parent']
+
+# The toe definitions precede the hips in the contract.
+P=dict(sorted(P.items(),key=lambda x:len(list(ancestry(x[0])))))
+
+
+def loc(en,es):
+    return dict(en=en,es=es)
+
+
+def drives(m,side):
+    for raw in m['drives']:
+        if 'chain' in raw:
+            chain=J['spineWeights'][raw['chain']]
+            weights=chain[raw['weights']]
+            for level,w in zip(chain['levels'],weights):
+                for prefix,factor in [('spine',1),('disc',raw['discFactor'])]:
+                    key='pivot_'+prefix+'_'+level
+                    if key in P:
+                        k=factor*w/sum(weights)
+                        yield dict(pivotNode=key,axis=raw['axis'],atMin=m['min']*k,atMax=m['max']*k)
+            continue
+        for s in ('LR' if '{LR}' in raw['pivot'] else [side]):
+            d=raw.copy()
+            d['pivotNode']=d.pop('pivot').format(S=s,LR=s)
+            if s=='R':
+                for key in ('axis','translateAtMin','translateAtMax'):
+                    if key in d:
+                        d[key]=(np.array(d[key])*([1,-1,-1] if key=='axis' else [-1,1,1])).tolist()
+                if 'curve' in d:
+                    d['curve']=[[a,b,[-x,y,z]] for a,b,(x,y,z) in d['curve']]
+            yield d
+
+
+def expand_joints():
+    motions=[]
+    joints=[]
+    for m in J['movements']+J['macros']:
+        for s in ('LR' if '{S}' in m['id'] else ['']):
+            ds=list(drives(m,s))
+            companions=[]
+            for raw in m['companions']:
+                c=raw.copy()
+                c['movementId']=c.pop('movement').format(S=s)
+                companions.append(c)
+            # At 20 degrees of knee flexion the toes otherwise penetrate
+            # the floor by 2.8 cm. Companions are intentionally non-recursive.
+            if m['id']=='mov_knee_flexion_{S}':
+                companions.append(dict(movementId='mov_ankle_dorsiflexion_'+s,hold=10))
+            name=loc(m['en'],m['es'])
+            kind='composite' if len(ds)!=1 else 'rotation' if 'axis' in ds[0] else 'translation'
+            row=dict(movementId=m['id'].format(S=s),jointId=m.get('joint','').format(S=s) or None,
+                     name=name,type=kind,unit=m['unit'],positiveName=loc(*m['pos']) if 'pos' in m else name,
+                     negativeName=loc(*m['neg']) if m.get('neg') else None,
+                     min=m['min'],max=m['max'],default=m['default'],anatomicalAtRest=m.get('anatomicalAtRest',0),
+                     defaultSpeed=m['speed'],step=m['step'],drives=ds,companions=companions,
+                     reference=dict(text=m.get('ref','Grip macro'),status=m.get('refStatus','to_verify')))
+            if 'limitNote' in m: row['limitNote']=loc(*m['limitNote'])
+            motions.append(row)
+    for j in J['joints']:
+        for s in ('LR' if '{S}' in j['id'] else ['']):
+            key=j['id'].format(S=s)
+            ms=[m for m in motions if m['jointId']==key]
+            pivots=list(dict.fromkeys(d['pivotNode'] for m in ms for d in m['drives']))
+            moved=[g['id'] for g in G if set(pivots).intersection(ancestry(g['pivot']))]
+            joints.append(dict(jointId=key,name=loc(j['en'],j['es']),laterality={'L':'left','R':'right','':'midline'}[s],
+                               pivotNodes=pivots,movementIds=[m['movementId'] for m in ms],movedGroupIds=moved))
+    return joints,motions

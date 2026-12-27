@@ -47,29 +47,28 @@ def sources(X,g):
     return sorted(n for n in X if re.fullmatch(g['src'],n))
 
 
+outer=[g for g in G if re.match('grp_skull_(frontal|parietal|temporal|occipital|sphenoid|maxilla|zygomatic|nasal)',g['id'])]
+
+
 def build(X):
     groups={}
-    skull=[[n for n in sources(X,g) if not n.startswith('Upper')] for g in G[:2]]
-    high=[join([X[n] for n in names]) for names in skull]
-    p,f=reduce(*join(high),7660,True)
+    provenance={}
+    high=[X[sources(X,g)[0]] for g in outer]
+    p,f=reduce(*join(high),sum(g['tris'] for g in outer),True)
     ts=[tree(*h) for h in high]
     labels=np.array([np.argmin([t.find_nearest(x)[3] for t in ts]) for x in p[f].mean(1)])
-    # Project shared boundary only once.
-    boundary=np.intersect1d(f[labels==0],f[labels==1])
-    for i in boundary:
-        p[i]=np.mean([t.find_nearest(p[i])[0][:] for t in ts],0)
-    for k,g in enumerate(G):
+    for g in G:
         gid=g['id']
         parts=[]
-        if k<2:
-            parts.append(('Mat_Bone',*compact(p,f[labels==k])))
-        names=[n for n in sources(X,g) if k>=2 or n.startswith('Upper')]
-        if names:
-            budget=490 if k==1 else g['tris']
+        names=sources(X,g)
+        if g in outer:
+            parts.append(('Mat_Bone',*compact(p,f[labels==outer.index(g)])))
+        else:
+            budget=g['tris']
             weights=[]
             for n in names:
                 a,b=X[n]
-                weights.append(norm(normals(a,b)).sum()**.85)
+                weights.append(0 if n.startswith('Nucleus') else norm(normals(a,b)).sum()**.85)
             counts=np.array(weights)/sum(weights)*(budget-24*len(names))/2
             counts=np.diff(np.rint(np.r_[0,counts.cumsum()])).astype(int)*2+24
             for n,count in zip(names,counts):
@@ -80,8 +79,13 @@ def build(X):
                     w=(z-z.min())/np.ptp(z)
                     a,b=compact(a,b[((w if n.startswith('Upper') else 1-w)[b].min(1)<.59)])
                 u,v=reduce(a,b,count)
+                while len(v)<24:
+                    count+=2
+                    u,v=reduce(a,b,count)
                 parts.append(('Mat_Teeth' if tooth else 'Mat_Cartilage' if '09' in g['region'] else 'Mat_Bone',u,v))
                 assert len(v)>=24,n
+        provenance[gid]=[name for name,(_,a,b) in zip(names,parts) for _ in a]
         groups[gid]=[(m,*join([(a,b) for mat,a,b in parts if mat==m])) for m in sorted(set(t[0] for t in parts))]
         print(gid,sum(len(v) for _,u,v in parts),flush=True)
+    cache('provenance',provenance)
     return groups

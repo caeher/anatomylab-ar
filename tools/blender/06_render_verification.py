@@ -88,7 +88,7 @@ def view(file,kind,axis,ar=False):
             pieces=[(p[:,[0,2,1]]*[1,-1,1],f,c) for gid,prims in parts.items() if full or 'pelvis' in gid for p,f,n,c in prims]
         else:
             X=get(sex)
-            keep=[n for n in X if full or (skull and any(re.fullmatch(g['src'],n) for g in G[:3])) or (kind=='pelvis' and n in ('Hip bone.l','Hip bone.r','Sacrum','Coccyx'))]
+            keep=[n for n in X if full or (skull and any(re.fullmatch(g['src'],n) for g in G if g["r"]==1)) or (kind=='pelvis' and n in ('Hip bone.l','Hip bone.r','Sacrum','Coccyx'))]
             pieces=[(*join([X[n] for n in keep]),[.78,.69,.51])]
         for p,f,c in pieces:
             for side in ([0,1] if skull else [axis]):
@@ -114,6 +114,70 @@ if '--ar' not in sys.argv:
     view('compare_side','body',1)
 view('ar_compare_front','body',0,True)
 view('ar_compare_pelvis','pelvis',0,True)
+
+
+from kinematics import pose,transform
+import colorsys,shutil
+cat=read(C)
+models={sex:decode(glb(sex))[1] for sex in sexes}
+
+
+def plate(file,values,angle=0,subjects=sexes,mode='pose'):
+    for o in list(sc.objects):
+        if o!=cam: bpy.data.objects.remove(o,do_unlink=True)
+    bpy.data.orphans_purge(do_recursive=True)
+    rows=[]
+    for sex in subjects:
+        frames=pose(cat,sex,values)
+        pieces=[]
+        for i,g in enumerate(G):
+            if mode=='jaw' and g['r']!=1 and not g['id'].startswith(('grp_spine_C','grp_joint_tmj')): continue
+            p,f,n,c=models[sex][g['id']][0]
+            q=transform(p.astype(float)*100,frames[g['pivot']])
+            if mode=='explode':
+                q+=(q.mean(0)-[0,85,0])*[.8,.32,.45]
+                c=colorsys.hsv_to_rgb((i*.618034)%1,.76,.95)
+            if mode=='pivots': c=c*.24
+            q=q[:,[0,2,1]]*[1,-1,1]
+            q=q@np.array(Matrix.Rotation(math.radians(angle),3,'Z')).T
+            pieces.append((q,f,c))
+        pts=np.vstack([q for q,f,c in pieces])
+        if mode=='pivots':
+            for p in P.values():
+                x,y,z=p['centerCm'][sex]
+                bpy.ops.mesh.primitive_uv_sphere_add(radius=.59,segments=12,ring_count=8)
+                o=bpy.context.object
+                a,b=mesh(o)
+                bpy.data.objects.remove(o,do_unlink=True)
+                pieces.append((a+[x,-25,y],b,[1,.31,.04]))
+        rows.append((pieces,pts.min(0),pts.max(0)))
+    width=sum(hi[0]-lo[0] for _,lo,hi in rows)*1.13
+    bottom=min(lo[2] for _,lo,hi in rows)
+    height=(max(hi[2] for _,lo,hi in rows)-bottom)*1.09
+    scale=max(width,height)
+    left=-width/2
+    for pieces,lo,hi in rows:
+        w=(hi[0]-lo[0])*1.13
+        shift=[left+w/2-(lo[0]+hi[0])/2,0,-bottom-height/2.18]
+        for q,f,c in pieces: geometry((q+shift)/100,f,c)
+        left+=w
+    cam.data.ortho_scale=scale/100
+    sc.render.resolution_x=int(2200*width/scale)
+    sc.render.resolution_y=int(2200*height/scale)
+    sc.render.filepath=str(V/('v2_'+file+'.png'))
+    bpy.ops.render.render(write_still=True)
+    if file.startswith('ar_'): shutil.copyfile(sc.render.filepath,V/(file+'.png'))
+
+
+plate('rest',{})
+plate('elbow_knee',{'mov_elbow_flexion_L':92,'mov_knee_flexion_L':85},-68)
+plate('shoulder',{'mov_shoulder_abduction_L':90})
+plate('jaw',{'mov_tmj_open':30},-64,mode='jaw')
+plate('ar_units_exploded',{},mode='explode')
+plate('ar_pivots',{},mode='pivots')
+for sex in sexes:
+    plate('ar_pose_extremes_'+sex,{'mov_shoulder_abduction_R':168,'mov_elbow_flexion_L':135,
+                                  'mov_knee_flexion_L':135,'mov_tmj_open':30},-32,[sex])
 
 
 report=V/'verification_report.json'

@@ -12,11 +12,47 @@ if sex=='male' and '--reuse-reduction' not in sys.argv:
 
 def correspondence(X,groups):
     out={}
-    shared=set(map(tuple,groups[G[0]['id']][0][1]))&set(map(tuple,groups[G[1]['id']][0][1]))
-    # Alternating projection keeps the duplicated suture within both surfaces.
+    provenance=get('provenance')
+    boundaries={}
+    for g in outer:
+        t=tree(*X[sources(X,g)[0]])
+        for x in groups[g['id']][0][1]:
+            boundaries.setdefault(tuple(x),[]).append(t)
+    # A coarse orbital triangle can span the gap between maxilla and
+    # sphenoid. Split its diagonal and let the intervening zygomatic
+    # surface own the two corner triangles, avoiding a false triple suture.
+    for side in 'LR':
+        sph='grp_skull_sphenoid'
+        zyg='grp_skull_zygomatic_'+side
+        m,p,f=groups[sph][0]
+        _,q,h=groups[zyg][0]
+        t=tree(*X['Sphenoid bone'])
+        for i,x in enumerate(p):
+            if len(boundaries[tuple(x)])<3 or t.find_nearest(x)[3]<.006: continue
+            fan=f[(f==i).any(1)]
+            if len(fan)!=2 or not (q==x).all(1).any(): continue
+            shared=set(fan[0]).intersection(fan[1])-{i}
+            if len(shared)!=1: continue
+            j=shared.pop()
+            corners=set(fan.ravel())-{i,j}
+            if not all((q==p[u]).all(1).any() for u in corners): continue
+            mid=(x+p[j])/2
+            extra=np.where(fan==j,len(q),fan)
+            for u in corners|{i}:
+                extra[fan==u]=np.where((q==p[u]).all(1))[0][0]
+            q=np.vstack([q,mid])
+            h=np.vstack([h,extra])
+            p[i]=mid
+        groups[zyg]=[(m,q,h)]
+        provenance[zyg]=[sources(X,next(g for g in G if g['id']==zyg))[0]]*len(q)
+    boundaries={}
+    for g in outer:
+        t=tree(*X[sources(X,g)[0]])
+        for x in groups[g['id']][0][1]:
+            boundaries.setdefault(tuple(x),[]).append(t)
     seam_points={}
-    surfaces=[tree(*join([X[n] for n in sources(X,g)])) for g in G[:2]]
-    for key in shared:
+    for key,surfaces in boundaries.items():
+        if len(surfaces)<2: continue
         point=np.array(key)
         for _ in range(14):
             point=np.mean([t.find_nearest(point)[0][:] for t in surfaces],0)
@@ -28,17 +64,17 @@ def correspondence(X,groups):
         items=[]
         for mat,p,f in groups[gid]:
             links=[]
-            for x in p:
-                seam=tuple(x) if tuple(x) in shared else None
+            for x,name in zip(p,provenance[gid],strict=True):
+                seam=tuple(x) if tuple(x) in seam_points else None
                 if seam:
                     x=seam_points[seam]
-                name,(v,no,i,d)=min(((n,t.find_nearest(x)) for n,t in trees.items()),key=lambda r:r[1][-1])
+                v,no,i,d=trees[name].find_nearest(x)
                 a,b=X[name]
                 tri=b[i]
                 q=a[tri]
                 w=np.linalg.lstsq((q[1:]-q[0]).T,np.array(v)-q[0],rcond=None)[0]
                 offset=np.dot(x-v,no)
-                cap=.0011 if 'skull' in gid else .0009
+                cap=.0011 if g in outer else .0009
                 links.append((name,tri,np.r_[1-w.sum(),w],offset if seam else np.clip(offset,-cap,cap),seam))
             items.append((mat,links,f))
         out[gid]=items
@@ -48,6 +84,7 @@ def correspondence(X,groups):
 def evaluate(X,links,k):
     out={}
     seams={}
+    surfaces={}
     for gid,items in links.items():
         out[gid]=[]
         for mat,refs,f in items:
@@ -57,11 +94,21 @@ def evaluate(X,links,k):
                 normal=np.cross(q[1]-q[0],q[2]-q[0])
                 p[i]=w@q+d*k*normal/max(norm(normal),1e-20)
                 if key:
-                    seams.setdefault(key,[]).append((p,i))
+                    if n not in surfaces: surfaces[n]=tree(*X[n])
+                    seams.setdefault(key,[]).append((p,i,surfaces[n]))
             out[gid].append((mat,p,f))
     for refs in seams.values():
-        mid=np.mean([p[i] for p,i in refs],0)
-        for p,i in refs:
+        mid=np.mean([p[i] for p,i,t in refs],0)
+        # Project shared corners into the intersection of the surface envelopes.
+        for _ in range(80):
+            changed=False
+            for p,i,t in refs:
+                v,_,_,d=t.find_nearest(mid)
+                if d>.00396:
+                    mid+=(np.array(v)-mid)*(1-.00395/d)
+                    changed=True
+            if not changed: break
+        for p,i,t in refs:
             p[i]=mid
     return out
 palette=dict(Mat_Bone=('E6DBC2','8A7A62'),Mat_Teeth=('F2ECDD','A59C88'),Mat_Cartilage=('B4D0D4','6E898E'))
@@ -92,7 +139,7 @@ def bake(parts):
             col.data.foreach_set('color',np.ascontiguousarray(np.c_[c,np.ones(len(p))],'f').ravel())
             prims.append((mat,p,f,n,arr(col.data,'color',4,'f')[:,:3]))
             bpy.data.meshes.remove(mesh_data)
-        result.append((gid,g['region'],prims))
+        result.append((gid,g['pivot'],prims))
     return result
 if sex=='male':
     links=correspondence(X,get('reduced'))
@@ -102,6 +149,7 @@ else:
 parts=evaluate(X,links,1 if sex=='male' else S)
 # Filter both exports with an identical mask computed on both transfers.
 other=evaluate(get('female' if sex=='male' else 'male'),links,S if sex=='male' else 1)
+contributions={}
 for gid,items in parts.items():
     for j,(mat,p,f) in enumerate(items):
         q=other[gid][j][1]
@@ -109,8 +157,24 @@ for gid,items in parts.items():
         # Blender removes duplicate polygons on import, including reversed copies.
         clean=f[keep]
         _,first=np.unique(np.sort(clean,axis=1),axis=0,return_index=True)
-        items[j]=(mat,*compact(p,clean[np.sort(first)]))
-encode(glb(sex),'Skeleton_'+sex.title()+'_Root',bake(parts))
+        clean=clean[np.sort(first)]
+        refs=links[gid][j][1]
+        names=[refs[i][0] for i in clean[:,0]]
+        contributions[gid]={n:names.count(n) for n in sorted(set(names))}
+        # Refine small exterior patches without changing their boundary.
+        if gid.startswith('grp_skull_') and len(clean)<24:
+            while len(clean)<24:
+                # Use the same split on both transfers.
+                k=0
+                a,b,c=clean[k]
+                u=len(p)
+                p=np.vstack([p,p[clean[k]].mean(0)])
+                clean[k]=[a,b,u]
+                clean=np.vstack([clean,[b,c,u],[c,a,u]])
+            contributions[gid]={names[0]:len(clean)}
+        items[j]=(mat,*compact(p,clean))
+dump(T/(sex+'_contributions.json'),contributions)
+encode(glb(sex),'Skeleton_'+sex.title()+'_Root',bake(parts),sex)
 doc,prims=decode(glb(sex))
 p,f=join([a for v in prims.values() for a in v])
 print(sex,len(f),p.min(0),p.max(0),glb(sex).stat().st_size)

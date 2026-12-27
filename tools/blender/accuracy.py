@@ -12,7 +12,7 @@ def accuracy(sex,parts,check):
         t=tree(a,b)
         d=np.array([t.find_nearest(x)[3] for x in p])*1000
         lim=1.5 if 'skull' in gid or g['region'][7:9] in ('05','08','09') else 1
-        peak=4 if 'skull' in gid else 2.5
+        peak=1 if any(x in gid for x in ('ossicles','lacrimal','concha')) else 4 if 'skull' in gid else 2.5
         check('deviation_p95',np.percentile(d,95)<=lim,np.percentile(d,95),lim,unit='mm',note=gid)
         check('deviation_max',d.max()<=peak,d.max(),peak,unit='mm',note=gid)
         lo=tree(p,f)
