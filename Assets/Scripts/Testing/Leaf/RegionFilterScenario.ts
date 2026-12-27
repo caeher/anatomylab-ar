@@ -2,7 +2,10 @@ import {Scenario} from "Leaf.lspkg/Scenarios/scenario/Scenario"
 import {expect} from "Leaf.lspkg/Utils/common/Expect"
 import {AnatomyLabTestDriver, PELVIS_REGION_ID, sorted} from "./AnatomyLabTestDriver"
 
-/** §6.4 #4: Regions -> Pelvis -> Isolate -> only pelvis + alsoShownIn units; Show All restores all 273. */
+/**
+ * §6.4 #4: Regions -> Pelvis -> Isolate -> only pelvis + alsoShownIn units; Show All restores all 273.
+ * v2: the same Isolate / Show All round trip for every one of the 9 regions.
+ */
 @component
 export class RegionFilterScenario extends Scenario {
   async run(): Promise<void> {
@@ -32,5 +35,25 @@ export class RegionFilterScenario extends Scenario {
     s = await t.waitFor("Show All", (x) => x.activeRegionId === null && !x.regionsPanelOpen)
     t.expectFullComparing(s, "after Show All")
     t.log("SHOW_ALL", t.summary(s))
+
+    // v2: all 9 regions, each isolated then restored with Show All.
+    const regionIds = t.api.getRegionIds()
+    expect(regionIds.length, "9 regions").toBe(9)
+    const counts: Record<string, number> = {}
+    for (const regionId of regionIds) {
+      const members = sorted(t.api.getRegionGroupIds(regionId))
+      expect(members.length > 0, `${regionId} has units`).toBe(true)
+      s = await t.isolateRegion(regionId)
+      expect(s.activeRegionId).toBe(regionId)
+      expect(sorted(s.activeGroupIds), `${regionId}: active = members`).toEqual(members)
+      expect(sorted(s.pickableGroupIds), `${regionId}: pickable = members`).toEqual(members)
+      counts[regionId] = s.activeGroupCount
+      await t.press("Btn_Regions")
+      await t.waitFor("Regions panel open", (x) => x.regionsPanelOpen)
+      await t.press("Btn_FullBody")
+      s = await t.waitFor(`Show All after ${regionId}`, (x) => x.activeRegionId === null && !x.regionsPanelOpen)
+      t.expectFullComparing(s, `Show All after ${regionId}`)
+    }
+    t.log("ALL_REGIONS", {counts, restored: s.activeGroupCount})
   }
 }

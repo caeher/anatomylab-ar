@@ -5,6 +5,7 @@ import {expect} from "Leaf.lspkg/Utils/common/Expect"
 import {findSceneObjectByName, sleep, waitUntil} from "Leaf.lspkg/Utils/common/Utils"
 import {AnatomyCatalogService} from "../../Data/AnatomyCatalogService"
 import {SexKey} from "../../Data/AnatomyCatalogTypes"
+import {Vec3Tuple} from "../../App/ExperienceTypes"
 import {AnatomyLabTestApi, getAnatomyLabTestApi, GroupTarget, TestSnapshot} from "../TestHooks"
 
 /** UIPressGuard accepts one UI press per 0.8 s; space presses a little wider. */
@@ -24,6 +25,11 @@ export const FEMALE_ROOT = "Skeleton_Female_Root"
 /** SkeletonManager places the wrappers at x = ∓37.5 cm in Side-by-Side. */
 export const SIDE_OFFSET_CM = 37.5
 export const HIP_L = "grp_pelvis_hip_L"
+/** v2: 137 `pivot_*` nodes per skeleton (architecture §8.8). */
+export const TOTAL_PIVOTS = AnatomyCatalogService.getPivotCount()
+/** §8.13 #13: rest-pose tolerance (deg) and male/female sync tolerance (deg). */
+export const REST_TOL_DEG = 0.01
+export const SYNC_TOL_DEG = 0.01
 
 /**
  * Shared steps for the LEAF scenarios of docs/architecture.md §6.4 (one Scenario component per file
@@ -75,7 +81,61 @@ export class AnatomyLabTestDriver {
       cardSkeleton: s.cardSkeleton,
       activeGroupCount: s.activeGroupCount,
       pickableGroupCount: s.pickableGroupCount,
-      placementSource: s.placementSource
+      placementSource: s.placementSource,
+      partsPanel: s.partsPanel.open
+        ? {level: s.partsPanel.level, title: s.partsPanel.title, page: s.partsPanel.page, pages: s.partsPanel.pages}
+        : false,
+      motion: {id: s.motion.movementId, playback: s.motion.playback, value: s.motion.value, min: s.motion.min, max: s.motion.max},
+      activity: s.articulation.activity,
+      posed: s.posed,
+      poseResetSeq: s.poseResetSeq,
+      maxJointErrorDeg: round(s.maxJointErrorDeg, 4),
+      maxSexAngleDiffDeg: round(s.maxSexAngleDiffDeg, 4),
+      activeDrawBatches: s.activeDrawBatches
+    }
+  }
+
+  /** Live pivot angle away from rest (deg) on both skeletons; 0 when the pivot is at rest. */
+  pivotDeg(s: TestSnapshot, pivotNode: string): {male: number; female: number} {
+    const a = s.pivotAnglesDeg[pivotNode]
+    return a ? {male: a.male, female: a.female} : {male: 0, female: 0}
+  }
+
+  /** Live world anchor of a unit (cm); moves with every pivot above it. */
+  anchor(groupId: string, skeleton: SexKey): Vec3Tuple {
+    const p = this.api.getUnitWorldAnchor(groupId, skeleton)
+    if (!p) throw new Error(`no world anchor for ${groupId} on ${skeleton}`)
+    return p
+  }
+
+  /** Waits until the articulation layer is idle (step / reset / blend finished). */
+  async waitForIdleMotion(what: string, predicate: (s: TestSnapshot) => boolean = () => true, timeoutMs = STATE_TIMEOUT_MS): Promise<TestSnapshot> {
+    return this.waitFor(what, (s) => s.articulation.activity === "idle" && predicate(s), timeoutMs)
+  }
+
+  /**
+   * Bones panel: presses the Btn_Part_* that shows `id` (region, set or unit), turning pages with
+   * Btn_PartsNext until it is on screen. Real presses only.
+   */
+  async openPartsItem(id: string): Promise<TestSnapshot> {
+    let s = this.snap()
+    expect(s.partsPanel.open, `Bones panel open before picking ${id}`).toBe(true)
+    // Start from the first page so the search is deterministic.
+    while (s.partsPanel.page > 0) {
+      const page = s.partsPanel.page
+      await this.press("Btn_PartsPrev")
+      s = await this.waitFor(`Bones page ${page - 1}`, (x) => x.partsPanel.page === page - 1)
+    }
+    for (;;) {
+      const item = s.partsPanel.items.find((i) => i.id === id)
+      if (item) {
+        await this.press(item.hostName)
+        return this.snap()
+      }
+      const page = s.partsPanel.page
+      if (page + 1 >= s.partsPanel.pages) throw new Error(`${id} not found on any of ${s.partsPanel.pages} Bones pages`)
+      await this.press("Btn_PartsNext")
+      s = await this.waitFor(`Bones page ${page + 1}`, (x) => x.partsPanel.page === page + 1)
     }
   }
 
@@ -167,6 +227,12 @@ export class AnatomyLabTestDriver {
     expect(s.highlightedNodes.length, `${from}: no highlight`).toBe(0)
     expect(s.activeRoots, `${from}: skeletons hidden while placing`).toEqual([])
     expect(s.mode, `${from}: default mode`).toBe("side_by_side")
+    // v2: a Reset also returns both skeletons to the exact rest pose and closes the Bones list.
+    expect(s.posed, `${from}: not posed`).toBe(false)
+    expect(s.motion.movementId, `${from}: no movement`).toBe(null)
+    expect(s.motion.playback, `${from}: playback idle`).toBe("idle")
+    expect(s.maxJointErrorDeg, `${from}: rest pose (deg)`).toBeWithinRange(0, REST_TOL_DEG)
+    expect(s.partsPanel.open, `${from}: Bones panel closed`).toBe(false)
   }
 
   expectFullComparing(s: TestSnapshot, from: string): void {
@@ -178,6 +244,15 @@ export class AnatomyLabTestDriver {
     expect(s.visibleCardCount, `${from}: no card`).toBe(0)
     expect(s.highlightedNodes.length, `${from}: no highlight`).toBe(0)
   }
+}
+
+export function round(v: number, digits = 2): number {
+  const k = Math.pow(10, digits)
+  return Math.round(v * k) / k
+}
+
+export function distCm(a: Vec3Tuple, b: Vec3Tuple): number {
+  return Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2)
 }
 
 export function sorted(list: string[]): string[] {

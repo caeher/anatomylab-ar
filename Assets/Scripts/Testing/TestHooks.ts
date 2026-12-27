@@ -132,6 +132,8 @@ export interface TestHookSource {
   readSceneNodeNames(): SceneNodeNames
   readRegionIds(): string[]
   readRegionGroupIds(regionId: string): string[]
+  /** Live world position (cm) of a unit's card anchor; follows the bone through its pivots. */
+  readUnitWorldAnchor(groupId: string, skeleton: SexKey): Vec3Tuple | null
 }
 
 /** The global handle (`globalThis.__anatomyLabApp`). Strictly read-only. */
@@ -144,6 +146,12 @@ export interface AnatomyLabTestApi {
   getRegionIds(): string[]
   /** Group IDs shown by a region filter (primary members + alsoShownInRegionIds). */
   getRegionGroupIds(regionId: string): string[]
+  /**
+   * v2-3: live world position (cm) of a unit's anchor on one skeleton, read from the scene each call.
+   * It moves with every pivot above the unit, so a scenario can prove hierarchical movement
+   * (descendant displaced, unrelated bone static). Null when the unit is unknown.
+   */
+  getUnitWorldAnchor(groupId: string, skeleton: SexKey): Vec3Tuple | null
 }
 
 /** Name of the global property that carries the read-only API. */
@@ -158,7 +166,7 @@ export function getAnatomyLabTestApi(): AnatomyLabTestApi | undefined {
   return hooksGlobal[TEST_HOOKS_GLOBAL]
 }
 
-const API_VERSION = "v2-2"
+const API_VERSION = "v2-3"
 
 const copy3 = (v: Vec3Tuple): Vec3Tuple => [v[0], v[1], v[2]]
 
@@ -182,7 +190,11 @@ export class TestHooks {
         return Object.freeze({...n, skeletonRoots: {...n.skeletonRoots}, buttons: n.buttons.slice()})
       },
       getRegionIds: () => source.readRegionIds().slice(),
-      getRegionGroupIds: (regionId: string) => source.readRegionGroupIds(regionId).slice()
+      getRegionGroupIds: (regionId: string) => source.readRegionGroupIds(regionId).slice(),
+      getUnitWorldAnchor: (groupId: string, skeleton: SexKey) => {
+        const p = source.readUnitWorldAnchor(groupId, skeleton)
+        return p ? copy3(p) : null
+      }
     })
     this.api = api
     hooksGlobal[TEST_HOOKS_GLOBAL] = api

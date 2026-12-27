@@ -41,7 +41,11 @@ export class AppBootstrap extends BaseScriptComponent {
     readGroupTarget: (groupId, skeleton) => this.groupTarget(groupId, skeleton),
     readSceneNodeNames: () => this.sceneNodeNames(),
     readRegionIds: () => AnatomyCatalogService.getRegions().map((r) => r.id),
-    readRegionGroupIds: (regionId) => AnatomyCatalogService.getGroupsForRegion(regionId).map((g) => g.groupId)
+    readRegionGroupIds: (regionId) => AnatomyCatalogService.getGroupsForRegion(regionId).map((g) => g.groupId),
+    readUnitWorldAnchor: (groupId, skeleton) => {
+      const a = this.selection ? this.selection.getAnchorWorld(groupId, skeleton) : null
+      return a ? [a.x, a.y, a.z] : null
+    }
   })
 
   onAwake(): void {
