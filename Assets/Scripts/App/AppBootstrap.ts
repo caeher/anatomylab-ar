@@ -6,57 +6,14 @@ import {SkeletonManager} from "../Skeleton/SkeletonManager"
 import {ControlDock} from "../UI/ControlDock"
 import {SpatialUIPresenter} from "../UI/SpatialUIPresenter"
 import {UIPressGuard} from "../UI/UIPressGuard"
+import {GroupTarget, SceneNodeNames, TestHooks} from "../Testing/TestHooks"
 import {ExperienceStateMachine} from "./ExperienceStateMachine"
-import {ExperienceSnapshot, FilterStyle, SkeletonMode} from "./ExperienceTypes"
-
-/** Where to aim a real pinch/click at one group on one skeleton (deterministic LEAF targeting). */
-export interface GroupTarget {
-  groupId: string
-  skeleton: SexKey
-  nodeName: string
-  /** uniqueIdentifier of the "<groupId>_hit" child that carries the Interactable (aim pinches here). */
-  uniqueId: string
-  hitName: string
-  enabled: boolean
-  /** World position of the group's catalog anchor (cm). */
-  anchorWorld: [number, number, number]
-}
-
-/**
- * Global handle for LEAF TestHooks. Reading is free; scenarios should drive the real dock
- * buttons and pinches. The `actions` exist for scripted setup only; the query helpers never
- * mutate state.
- */
-export interface AnatomyLabAppApi {
-  readonly version: string
-  stateMachine: ExperienceStateMachine
-  getSnapshot(): ExperienceSnapshot
-  /** Group IDs shown by a region filter (primary members + alsoShownInRegionIds). */
-  getRegionGroupIds(regionId: string): string[]
-  /** All 9 region IDs in catalog order. */
-  getRegionIds(): string[]
-  getGroupTarget(groupId: string, skeleton: SexKey): GroupTarget | null
-  /** Stable scene names of the UI controls LEAF should press. */
-  getButtonNames(): string[]
-  actions: {
-    confirmPlacement(): boolean
-    placeAtFallback(): boolean
-    setMode(mode: SkeletonMode): void
-    selectGroup(groupId: string): void
-    clearSelection(): void
-    setRegionFilter(regionId: string | null, style?: FilterStyle): void
-    reset(): void
-  }
-}
-
-declare global {
-  // eslint-disable-next-line no-var
-  var __anatomyLabApp: AnatomyLabAppApi | undefined
-}
+import {ExperienceSnapshot} from "./ExperienceTypes"
 
 /**
  * Composition root on AnatomyLabRoot: creates the ExperienceStateMachine and hands it to each
  * controller. Controllers never reference each other; they react to state changes.
+ * Installs the read-only LEAF TestHooks (no commands, no state machine) on the global.
  */
 @component
 export class AppBootstrap extends BaseScriptComponent {
@@ -72,20 +29,21 @@ export class AppBootstrap extends BaseScriptComponent {
 
   private stateMachine: ExperienceStateMachine = new ExperienceStateMachine()
 
+  /** Read-only LEAF hooks on `globalThis.__anatomyLabApp` (architecture §3.5). */
+  private testHooks: TestHooks = new TestHooks({
+    readSnapshot: () => this.snapshot(),
+    readGroupTarget: (groupId, skeleton) => this.groupTarget(groupId, skeleton),
+    readSceneNodeNames: () => this.sceneNodeNames(),
+    readRegionIds: () => AnatomyCatalogService.getRegions().map((r) => r.id),
+    readRegionGroupIds: (regionId) => AnatomyCatalogService.getGroupsForRegion(regionId).map((g) => g.groupId)
+  })
+
   onAwake(): void {
     UIPressGuard.reset()
-    this.exposeGlobal()
+    this.testHooks.install()
     // Peers finish their own onAwake before OnStart; wire them there (IK listeners bind at OnStart).
     this.createEvent("OnStartEvent").bind(() => this.wire())
-    this.createEvent("OnDestroyEvent").bind(() => {
-      if (globalThis.__anatomyLabApp && globalThis.__anatomyLabApp.stateMachine === this.stateMachine) {
-        globalThis.__anatomyLabApp = undefined
-      }
-    })
-  }
-
-  getStateMachine(): ExperienceStateMachine {
-    return this.stateMachine
+    this.createEvent("OnDestroyEvent").bind(() => this.testHooks.uninstall())
   }
 
   private wire(): void {
@@ -144,38 +102,29 @@ export class AppBootstrap extends BaseScriptComponent {
     e.reset(0.05)
   }
 
-  private exposeGlobal(): void {
-    const sm = this.stateMachine
-    const api: AnatomyLabAppApi = {
-      version: "m3",
-      stateMachine: sm,
-      getSnapshot: () => this.snapshot(),
-      getRegionGroupIds: (regionId) => AnatomyCatalogService.getGroupsForRegion(regionId).map((g) => g.groupId),
-      getRegionIds: () => AnatomyCatalogService.getRegions().map((r) => r.id),
-      getGroupTarget: (groupId, skeleton) => this.groupTarget(groupId, skeleton),
-      getButtonNames: () => [
-        "Btn_SideBySide",
-        "Btn_Male",
-        "Btn_Female",
-        "Btn_Regions",
-        "Btn_Reset",
-        "Btn_Isolate",
-        "Btn_FullBody",
-        "Btn_RegionsDone",
-        "Btn_CardClose",
-        ...AnatomyCatalogService.getRegions().map((r) => `Btn_${r.id}`)
-      ],
-      actions: {
-        confirmPlacement: () => (this.placement ? this.placement.placeAtFallback() : false),
-        placeAtFallback: () => (this.placement ? this.placement.placeAtFallback() : false),
-        setMode: (mode) => sm.setMode(mode),
-        selectGroup: (groupId) => sm.selectGroup(groupId),
-        clearSelection: () => sm.clearSelection(),
-        setRegionFilter: (regionId, style) => sm.setRegionFilter(regionId, style),
-        reset: () => sm.reset()
-      }
+  private sceneNodeNames(): SceneNodeNames {
+    const name = (o: SceneObject | null | undefined) => (o ? o.name : "")
+    const buttons = [
+      this.dock?.btnSideBySide,
+      this.dock?.btnMale,
+      this.dock?.btnFemale,
+      this.dock?.btnRegions,
+      this.dock?.btnReset,
+      this.presenter?.btnIsolate,
+      this.presenter?.btnFullBody,
+      this.presenter?.btnRegionsDone,
+      this.presenter?.infoCard?.btnClose
+    ].map(name)
+    for (const r of AnatomyCatalogService.getRegions()) buttons.push(`Btn_${r.id}`)
+    return {
+      floorAnchor: name(this.placement?.floorAnchor),
+      placementGuide: name(this.placement?.reticleRoot),
+      dock: name(this.dock?.dockRoot),
+      regionsPanel: name(this.presenter?.regionsPanel),
+      infoCard: name(this.presenter?.infoCard?.cardRoot),
+      skeletonRoots: {male: name(this.skeletons?.maleRoot), female: name(this.skeletons?.femaleRoot)},
+      buttons: buttons.filter((b) => b.length > 0)
     }
-    globalThis.__anatomyLabApp = api
   }
 
   private groupTarget(groupId: string, skeleton: SexKey): GroupTarget | null {
@@ -187,6 +136,7 @@ export class AppBootstrap extends BaseScriptComponent {
     return {
       groupId,
       skeleton,
+      rootName: this.selection.getSkeletonRoot(skeleton).name,
       nodeName: node.name,
       uniqueId: hit.uniqueIdentifier,
       hitName: hit.name,
