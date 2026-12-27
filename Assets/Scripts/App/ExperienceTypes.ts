@@ -37,10 +37,14 @@ export type GroupVisibilityPredicate = (groupId: string, regionId: string, style
 
 export type Vec3Tuple = [number, number, number]
 
-/** Read-only snapshot consumed by LEAF TestHooks (architecture §3.5). */
+/** Read-only snapshot consumed by LEAF TestHooks (architecture §3.5, LEAF criteria §6.4). */
 export interface ExperienceSnapshot {
   state: ExperienceState
   context: ExperienceContext
+  mode: SkeletonMode
+  activeRegionId: string | null
+  filterStyle: FilterStyle
+  selectedGroupId: string | null
   anchorScale: Vec3Tuple
   anchorWorldPosition: Vec3Tuple
   anchorYawDeg: number
@@ -51,8 +55,20 @@ export interface ExperienceSnapshot {
   activeRoots: string[]
   /** Local X of each skeleton wrapper relative to the anchor. */
   rootLocalX: {male: number; female: number}
+  /** Group node names showing the Selected material on active skeletons (2 in Side-by-Side). */
   highlightedNodes: string[]
+  /** Same, qualified by root, e.g. "Skeleton_Female_Root/grp_pelvis_hip_L". */
+  highlightedNodePaths: string[]
+  /** Group IDs enabled in the hierarchy on any active skeleton. */
+  activeGroupIds: string[]
+  /** Group IDs both shown and pickable (region members). */
+  interactiveGroupIds: string[]
+  /** 0 or 1. */
   visibleCardCount: number
+  cardTitle: string | null
+  cardSubtitle: string | null
+  cardSkeleton: "male" | "female" | null
+  regionsPanelOpen: boolean
   dockVisible: boolean
   placementSource: PlacementSource | null
   /** World Query floor height (world Y, cm); null until measured. */

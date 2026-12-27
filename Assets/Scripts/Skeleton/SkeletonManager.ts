@@ -33,6 +33,8 @@ export class SkeletonManager extends BaseScriptComponent {
   private placed = false
   private metrics: {male: SkeletonMetrics | null; female: SkeletonMetrics | null} = {male: null, female: null}
   private unsubscribe: (() => void) | null = null
+  /** Total RenderMeshVisual count per skeleton, cached at the first (fully enabled) measurement. */
+  private visualTotals: {male: number; female: number} = {male: 0, female: 0}
 
   onAwake(): void {
     if (!this.maleRoot || !this.femaleRoot || !this.floorAnchor) {
@@ -157,6 +159,11 @@ export class SkeletonManager extends BaseScriptComponent {
     if (!root || !this.floorAnchor) return
     const visuals = root.getComponentsInDescendants("Component.RenderMeshVisual", true, true)
     if (visuals.length === 0) return
+    // Region isolate disables groups: only measure the full skeleton, otherwise keep the last value.
+    if (this.visualTotals[which] === 0) {
+      this.visualTotals[which] = root.getComponentsInDescendants("Component.RenderMeshVisual", false, true).length
+    }
+    if (visuals.length < this.visualTotals[which]) return
     let minY = Number.POSITIVE_INFINITY
     let maxY = Number.NEGATIVE_INFINITY
     for (const v of visuals) {

@@ -7,7 +7,9 @@ import {FlexAlign, FlexDirection, FlexJustify} from "UIKit.lspkg/Scripts/Compone
 import {CanvasController} from "UIKit.lspkg/Scripts/Utility/CanvasController"
 import {RoundedRectangle} from "UIKit.lspkg/Scripts/Visuals/RoundedRectangle/RoundedRectangle"
 import {ExperienceStateMachine, StateChange} from "../App/ExperienceStateMachine"
-import {ExperienceContext, MODE_LABELS, SkeletonMode} from "../App/ExperienceTypes"
+import {ExperienceContext, MODE_LABELS} from "../App/ExperienceTypes"
+import {AnatomyCatalogService} from "../Data/AnatomyCatalogService"
+import {UIPressGuard} from "./UIPressGuard"
 
 // Additive-display palette (design brief "Visual style").
 const TEXT_COLOR = new vec4(0xf2 / 255, 0xf5 / 255, 0xf7 / 255, 1) // #F2F5F7
@@ -33,8 +35,9 @@ const REPOSITION_OUT_OF_VIEW_SEC = 2
 const OUT_OF_VIEW_COS = Math.cos((50 * Math.PI) / 180)
 
 /**
- * Compact floating spatial dock: Side-by-Side / Male / Female / Reset
- * (Btn_Regions host is authored and reserved for Milestone 3).
+ * Compact floating spatial dock: Side-by-Side / Male / Female / Regions / Reset.
+ * `Regions` asks the presenter to open the Regions panel, which temporarily replaces the dock
+ * in the same spot (never two panels at once).
  *
  * Host SceneObjects are authored in Scene.scene (Dock, Dock_Backing, Dock_Content, rows, Btn_*);
  * this script attaches the UIKit components at runtime and only emits state-machine commands.
@@ -62,8 +65,7 @@ export class ControlDock extends BaseScriptComponent {
   @input btnReset: SceneObject
 
   @input
-  @allowUndefined
-  @hint("Reserved for Milestone 3 (Regions); left disabled")
+  @hint("Opens the Regions panel (temporarily replaces the dock)")
   btnRegions: SceneObject
 
   private stateMachine: ExperienceStateMachine | null = null
@@ -74,6 +76,9 @@ export class ControlDock extends BaseScriptComponent {
   private visible = false
   private outOfViewSince = -1
   private needsPlacement = true
+  private placed = false
+  private replacedByPanel = false
+  private regionsHandlers: Array<() => void> = []
 
   onAwake(): void {
     this.createEvent("UpdateEvent").bind(() => this.onUpdate())
@@ -97,6 +102,24 @@ export class ControlDock extends BaseScriptComponent {
     return this.visible
   }
 
+  /** Subscribe to `Regions` presses (the presenter swaps in the Regions panel). */
+  onRegionsPressed(handler: () => void): void {
+    this.regionsHandlers.push(handler)
+  }
+
+  /** Hide the dock while another panel temporarily replaces it (same spot, one panel at a time). */
+  setReplacedByPanel(replaced: boolean): void {
+    if (this.replacedByPanel === replaced) return
+    this.replacedByPanel = replaced
+    this.setVisible(this.placed)
+  }
+
+  /** Current dock world pose, so a replacing panel can take exactly its place. */
+  getWorldPose(): {position: vec3; rotation: quat} {
+    const t = this.dockRoot.getTransform()
+    return {position: t.getWorldPosition(), rotation: t.getWorldRotation()}
+  }
+
   // ---- Build -----------------------------------------------------------------
 
   private validateInputs(): boolean {
@@ -111,6 +134,7 @@ export class ControlDock extends BaseScriptComponent {
       ["btnSideBySide", this.btnSideBySide],
       ["btnMale", this.btnMale],
       ["btnFemale", this.btnFemale],
+      ["btnRegions", this.btnRegions],
       ["btnReset", this.btnReset]
     ]
     const missing = required.filter(([, v]) => !v).map(([k]) => k)
@@ -164,12 +188,11 @@ export class ControlDock extends BaseScriptComponent {
     this.addButton(this.btnSideBySide, MODE_LABELS.side_by_side, () => this.stateMachine?.setMode("side_by_side"))
     this.addButton(this.btnMale, MODE_LABELS.male, () => this.stateMachine?.setMode("male"))
     this.addButton(this.btnFemale, MODE_LABELS.female, () => this.stateMachine?.setMode("female"))
+    if (!this.btnRegions.enabled) this.btnRegions.enabled = true
+    this.addButton(this.btnRegions, "Regions", () => {
+      for (const h of this.regionsHandlers.slice()) h()
+    })
     this.addButton(this.btnReset, "Reset", () => this.stateMachine?.reset())
-
-    if (this.btnRegions && this.btnRegions.enabled) {
-      // Milestone 3 wires this; keep it out of the layout until then.
-      this.btnRegions.enabled = false
-    }
 
     const rowLayouts = [this.rowModes, this.rowActions].map(
       (o) => o.getComponent(FlexLayout.getTypeName()) as FlexLayout
@@ -203,6 +226,10 @@ export class ControlDock extends BaseScriptComponent {
     content.textColorOverride = TEXT_COLOR
     // Wire synchronously right after initialize() (UIKit lifecycle rule).
     button.onTriggerUp.add(() => {
+      if (!UIPressGuard.accept()) {
+        print(`[ControlDock] ${host.name} ignored (press cooldown)`)
+        return
+      }
       print(`[ControlDock] ${host.name} pressed`)
       onPress()
     })
@@ -217,16 +244,24 @@ export class ControlDock extends BaseScriptComponent {
   }
 
   private applyContext(ctx: Readonly<ExperienceContext>, initial: boolean): void {
-    this.setStatus(ctx.mode)
+    this.placed = ctx.placed
+    this.setStatus(ctx)
     this.setVisible(ctx.placed)
     if (initial) print(`[ControlDock] initial visibility: ${this.visible}`)
   }
 
-  private setStatus(mode: SkeletonMode): void {
-    if (this.status) this.status.text = `View: ${MODE_LABELS[mode]}`
+  private setStatus(ctx: Readonly<ExperienceContext>): void {
+    if (!this.status) return
+    let text = `View: ${MODE_LABELS[ctx.mode]}`
+    if (ctx.regionId) {
+      const label = AnatomyCatalogService.getRegionShortLabel(ctx.regionId)
+      text += ` · ${label}${ctx.filterStyle === "isolate" ? " (isolated)" : ""}`
+    }
+    this.status.text = text
   }
 
-  private setVisible(visible: boolean): void {
+  private setVisible(placed: boolean): void {
+    const visible = placed && !this.replacedByPanel
     this.visible = visible
     if (visible && this.needsPlacement) {
       this.placeNearUser()

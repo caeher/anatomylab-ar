@@ -1,0 +1,95 @@
+- !<AssetImportMetadata/a45b7a78-afdc-4cfe-9f25-1f3e8962bb16>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c81b2d07-3b35-4605-906c-76975f7d1ee0
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c81b2d07-3b35-4605-906c-76975f7d1ee0
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 07a52a5b-f418-4908-ba1f-f9904b3940f1
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/07a52a5b-f418-4908-ba1f-f9904b3940f1>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 41679f40-137c-4567-85de-2e2545e7bc07
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    btnFullBody: false
+    btnIsolate: false
+    btnRegionsDone: false
+    camera: false
+    dock: false
+    infoCard: false
+    leaderLine: false
+    leaderMaterial: false
+    regionsBacking: false
+    regionsContent: false
+    regionsPanel: false
+    regionsRow1: false
+    regionsRow2: false
+    regionsRow3: false
+    regionsRowActions: false
+    regionsTitle: false
+    selection: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dock: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      selection: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      infoCard: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      leaderLine: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      leaderMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      regionsPanel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      regionsBacking: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      regionsContent: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      regionsTitle: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      regionsRow1: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      regionsRow2: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      regionsRow3: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      regionsRowActions: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnIsolate: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnFullBody: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnRegionsDone: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject camera {"hint":"Main camera SceneObject"}'
+    - // @input AssignableType_1 dock
+    - // @input AssignableType_2 selection
+    - // @input AssignableType_3 infoCard
+    - '// @input SceneObject leaderLine {"hint":"Thin line from the card to the bone anchor"}'
+    - '// @input Asset.Material leaderMaterial {"hint":"Unlit light material for the leader line"}'
+    - // @input SceneObject regionsPanel
+    - // @input SceneObject regionsBacking
+    - // @input SceneObject regionsContent
+    - // @input SceneObject regionsTitle
+    - // @input SceneObject regionsRow1
+    - // @input SceneObject regionsRow2
+    - // @input SceneObject regionsRow3
+    - // @input SceneObject regionsRowActions
+    - // @input SceneObject btnIsolate
+    - // @input SceneObject btnFullBody
+    - // @input SceneObject btnRegionsDone

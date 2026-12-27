@@ -77,4 +77,4 @@
     - // @input SceneObject btnMale
     - // @input SceneObject btnFemale
     - // @input SceneObject btnReset
-    - '// @input SceneObject btnRegions {"hint":"Reserved for Milestone 3 (Regions); left disabled"}'
+    - '// @input SceneObject btnRegions {"hint":"Opens the Regions panel (temporarily replaces the dock)"}'

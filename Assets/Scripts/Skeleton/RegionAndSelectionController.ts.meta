@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/e550bcfe-c274-402d-8288-4a958aa3381a>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 825a25e0-3f82-4f96-8f76-e3821a9dda5f
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 825a25e0-3f82-4f96-8f76-e3821a9dda5f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 1f33aa41-f3a2-4cb5-9a87-4962a90da24e
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/1f33aa41-f3a2-4cb5-9a87-4962a90da24e>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: afc4dedb-133a-47ef-96fa-978b38013508
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    debugColliders: false
+    dimMaterial: false
+    femaleRoot: false
+    maleRoot: false
+    normalMaterial: false
+    selectedMaterial: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - maleRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      femaleRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      normalMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      dimMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      selectedMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      debugColliders: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject maleRoot {"hint":"Wrapper node Skeleton_Male_Root"}'
+    - '// @input SceneObject femaleRoot {"hint":"Wrapper node Skeleton_Female_Root"}'
+    - '// @input Asset.Material normalMaterial {"hint":"Mat_Lens_Normal: unlit vertex color x 0.85"}'
+    - '// @input Asset.Material dimMaterial {"hint":"Mat_Lens_Dim: unlit vertex color x 0.22 (opaque)"}'
+    - '// @input Asset.Material selectedMaterial {"hint":"Mat_Lens_Selected: unlit vertex color x cyan (0.55, 0.95, 1.0)"}'
+    - '// @input bool debugColliders {"hint":"Draw collider boxes (debug)"}'

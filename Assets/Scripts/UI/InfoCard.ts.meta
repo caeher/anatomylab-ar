@@ -1,0 +1,71 @@
+- !<AssetImportMetadata/efa1792f-dc95-49ce-a026-c99380cee5bf>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 011b6cd1-1c34-4d3a-9e3d-4f5f66c0b6dd
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 011b6cd1-1c34-4d3a-9e3d-4f5f66c0b6dd
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 3c279d49-886b-495f-a9f7-30eeb89563dc
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/3c279d49-886b-495f-a9f7-30eeb89563dc>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 068de2d2-2ee4-4812-8a51-e2a91a8978b8
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    backing: false
+    badgeRow: false
+    btnClose: false
+    cardRoot: false
+    content: false
+    descriptionRow: false
+    noteRow: false
+    subtitleRow: false
+    titleRow: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - cardRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      backing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      content: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      titleRow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      subtitleRow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      badgeRow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      descriptionRow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      noteRow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnClose: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject cardRoot
+    - // @input SceneObject backing
+    - // @input SceneObject content
+    - // @input SceneObject titleRow
+    - // @input SceneObject subtitleRow
+    - // @input SceneObject badgeRow
+    - // @input SceneObject descriptionRow
+    - // @input SceneObject noteRow
+    - // @input SceneObject btnClose
