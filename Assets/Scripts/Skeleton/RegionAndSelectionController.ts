@@ -109,6 +109,8 @@ export class RegionAndSelectionController extends BaseScriptComponent {
   private nodesByGroup = new Map<string, GroupNode[]>()
   private skeletons: {male: SkeletonIndex | null; female: SkeletonIndex | null} = {male: null, female: null}
   private lastPickedSex: SexKey | null = null
+  /** Units hidden right now so an occluded selected unit can be seen (§8.3 `revealHides`). */
+  private revealHidden: string[] = []
   private initialized = false
   /** Seconds spent creating collider hosts/colliders vs Interactables at init (B2 diagnostics). */
   private buildCost = {colliders: 0, interactables: 0}
@@ -227,6 +229,32 @@ export class RegionAndSelectionController extends BaseScriptComponent {
   /** A `pivot_*` node on one skeleton (for the articulation layer and diagnostics). */
   getPivotNode(pivotNode: string, sex: SexKey): SceneObject | null {
     return this.skeletons[sex]?.pivots.get(pivotNode) ?? null
+  }
+
+  /** B4: per segment, the pivots inside it (a move of one of them requires per-unit drawing). */
+  getSegmentInnerPivots(sex: SexKey): Map<string, string[]> {
+    return this.skeletons[sex]?.batcher?.getSegmentInnerPivots() ?? new Map()
+  }
+
+  /**
+   * B4: draws exactly `segmentIds` per unit on one skeleton (every other segment batched again) and
+   * applies the change at once. No-op without a batcher.
+   */
+  setUnbatchedSegments(sex: SexKey, segmentIds: ReadonlyArray<string>): void {
+    const batcher = this.skeletons[sex]?.batcher
+    if (!batcher) return
+    const want = new Set(segmentIds)
+    for (const seg of AnatomyCatalogService.getSegmentIds()) batcher.setSegmentUnbatched(seg, want.has(seg))
+    batcher.flush()
+  }
+
+  getUnbatchedSegments(sex: SexKey): string[] {
+    return this.skeletons[sex]?.batcher?.getUnbatchedSegments() ?? []
+  }
+
+  /** Units temporarily hidden to reveal the selected one (§8.3). */
+  getRevealHiddenIds(): string[] {
+    return this.revealHidden.slice()
   }
 
   getSkeletonRoot(sex: SexKey): SceneObject {
@@ -541,9 +569,14 @@ export class RegionAndSelectionController extends BaseScriptComponent {
     const isolated = region !== null && style === "isolate"
     if (!selected) this.lastPickedSex = null
     if (ctx.placed) this.flushInteractables()
+    // §8.3 hidden bones: selecting an occluded `list` unit hides the units covering it until the
+    // selection changes. Only for a unit selection (a set may contain the covering units itself).
+    const reveal = new Set<string>(selected && AnatomyCatalogService.isUnitId(selected) ? AnatomyCatalogService.getRevealHides(selected) : [])
+    if (selected) reveal.delete(selected)
+    this.revealHidden = Array.from(reveal)
     for (const n of this.nodes) {
       const member = region ? AnatomyCatalogService.isGroupInRegion(n.groupId, region) : true
-      const shown = member || style !== "isolate"
+      const shown = (member || style !== "isolate") && !reveal.has(n.groupId)
       // Active filter (§8.3 / B2): only shown members are pickable; `list` units only while isolated.
       const interactive = shown && member && (n.access !== "list" || isolated)
       let look: GroupLook = "normal"

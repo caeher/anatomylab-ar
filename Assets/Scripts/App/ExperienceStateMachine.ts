@@ -7,6 +7,7 @@ import {
   ExperienceState,
   FilterStyle,
   GroupVisibilityPredicate,
+  MovementLookup,
   reduceContext,
   SkeletonMode
 } from "./ExperienceTypes"
@@ -33,6 +34,7 @@ export class ExperienceStateMachine {
   private dispatching = false
   private queue: AppCommand[] = []
   private groupVisibility: GroupVisibilityPredicate | undefined
+  private movementLookup: MovementLookup | undefined
 
   constructor(private readonly log: (msg: string) => void = (m) => print(m)) {}
 
@@ -44,7 +46,7 @@ export class ExperienceStateMachine {
 
   /** Returns a copy; callers cannot mutate internal state. */
   getContext(): ExperienceContext {
-    return {...this.context}
+    return copyContext(this.context)
   }
 
   isPlaced(): boolean {
@@ -65,6 +67,11 @@ export class ExperienceStateMachine {
   /** Milestone 3 hook: catalog-backed region membership. */
   setGroupVisibilityPredicate(predicate: GroupVisibilityPredicate | undefined): void {
     this.groupVisibility = predicate
+  }
+
+  /** v2 (§8.11): catalog-backed movements per unit / set, used by SELECT_GROUP and SELECT_MOTION. */
+  setMovementLookup(lookup: MovementLookup | undefined): void {
+    this.movementLookup = lookup
   }
 
   // ---- Commands ----------------------------------------------------------
@@ -93,6 +100,33 @@ export class ExperienceStateMachine {
     this.dispatch({type: "RESET"})
   }
 
+  /** Back to PLACING keeping the mode (§2.4); immediate rest pose. */
+  move(): void {
+    this.dispatch({type: "MOVE"})
+  }
+
+  // ---- Articulation (§8.11) ----------------------------------------------
+
+  selectMotion(movementId: string): void {
+    this.dispatch({type: "SELECT_MOTION", movementId})
+  }
+
+  playMotion(): void {
+    this.dispatch({type: "PLAY_MOTION"})
+  }
+
+  pauseMotion(): void {
+    this.dispatch({type: "PAUSE_MOTION"})
+  }
+
+  stepMotion(direction: 1 | -1): void {
+    this.dispatch({type: "STEP_MOTION", direction})
+  }
+
+  resetPose(): void {
+    this.dispatch({type: "RESET_POSE"})
+  }
+
   /**
    * Applies a command. Re-entrant dispatches issued from listeners are queued and applied
    * in order after the current notification round, so transitions stay deterministic.
@@ -113,7 +147,7 @@ export class ExperienceStateMachine {
 
   private apply(command: AppCommand): void {
     const previousContext = this.context
-    const next = reduceContext(previousContext, command, this.groupVisibility)
+    const next = reduceContext(previousContext, command, this.groupVisibility, this.movementLookup)
     if (contextsEqual(previousContext, next)) {
       return
     }
@@ -122,13 +156,16 @@ export class ExperienceStateMachine {
     const state = deriveState(next)
     this.log(
       `[AnatomyLab] ${command.type}: ${previousState} -> ${state} ` +
-        `(mode=${next.mode}, region=${next.regionId ?? "none"}, selection=${next.selectedGroupId ?? "none"})`
+        `(mode=${next.mode}, region=${next.regionId ?? "none"}, selection=${next.selectedGroupId ?? "none"}, ` +
+        `motion=${next.motion.movementId ?? "none"}/${next.motion.playback}, step#${next.motion.stepSeq}` +
+        `${next.motion.stepSeq !== previousContext.motion.stepSeq ? (next.motion.stepDir > 0 ? "+" : "-") : ""}, ` +
+        `posed=${next.posed}, reset#${next.poseResetSeq})`
     )
     const change: StateChange = {
       state,
       previousState,
-      context: {...next},
-      previousContext: {...previousContext},
+      context: copyContext(next),
+      previousContext: copyContext(previousContext),
       command
     }
     // Snapshot the list so (un)subscribing inside a listener is safe.
@@ -140,4 +177,8 @@ export class ExperienceStateMachine {
       }
     }
   }
+}
+
+function copyContext(c: ExperienceContext): ExperienceContext {
+  return {...c, motion: {...c.motion}}
 }

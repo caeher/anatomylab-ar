@@ -29,10 +29,12 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
+    btnBones: false
     btnFemale: false
     btnMale: false
     btnRegions: false
     btnReset: false
+    btnResetPose: false
     btnSideBySide: false
     camera: false
     dockBacking: false
@@ -40,6 +42,7 @@
     dockRoot: false
     rowActions: false
     rowModes: false
+    rowPose: false
     statusLabel: false
   ScriptTypesHidden:
     {}
@@ -62,6 +65,9 @@
       btnFemale: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       btnReset: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       btnRegions: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnBones: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      rowPose: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      btnResetPose: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -78,3 +84,6 @@
     - // @input SceneObject btnFemale
     - // @input SceneObject btnReset
     - '// @input SceneObject btnRegions {"hint":"Opens the Regions panel (temporarily replaces the dock)"}'
+    - '// @input SceneObject btnBones {"hint":"Opens the Bones list / PartsPanel (temporarily replaces the dock)"}'
+    - '// @input SceneObject rowPose {"hint":"Row holding Btn_ResetPose; shown only while posed"}'
+    - '// @input SceneObject btnResetPose {"hint":"Returns both skeletons to the rest pose (visible only while posed)"}'

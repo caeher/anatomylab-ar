@@ -37,6 +37,7 @@
     infoCard: false
     leaderLine: false
     leaderMaterial: false
+    partsPanel: false
     regionsBacking: false
     regionsContent: false
     regionsPanel: false
@@ -59,6 +60,7 @@
       dock: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
       selection: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
       infoCard: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      partsPanel: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
       leaderLine: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       leaderMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       regionsPanel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
@@ -80,6 +82,7 @@
     - // @input AssignableType_1 dock
     - // @input AssignableType_2 selection
     - // @input AssignableType_3 infoCard
+    - '// @input AssignableType_4 partsPanel {"hint":"Bones list (PartsPanel); replaces the dock like the Regions panel"}'
     - '// @input SceneObject leaderLine {"hint":"Thin line from the card to the bone anchor"}'
     - '// @input Asset.Material leaderMaterial {"hint":"Unlit light material for the leader line"}'
     - // @input SceneObject regionsPanel

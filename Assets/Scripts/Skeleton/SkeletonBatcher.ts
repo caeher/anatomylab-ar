@@ -222,6 +222,38 @@ export class SkeletonBatcher {
     seg.dirty = true
   }
 
+  /**
+   * B4: `pivot_*` node names strictly between a segment's batch host and its units. A batch follows its
+   * host rigidly, so only a rotation of one of THESE pivots moves bones relative to the batch and
+   * requires `setSegmentUnbatched(segment, true)`. Empty for segments that are not batched.
+   */
+  getSegmentInnerPivots(): Map<string, string[]> {
+    const out = new Map<string, string[]>()
+    this.segments.forEach((seg) => {
+      const names: string[] = []
+      if (seg.batchable) {
+        for (const e of seg.units) {
+          let cur = e.input.node.getParent()
+          while (cur && !cur.isSame(seg.host) && !cur.isSame(this.frame)) {
+            if (cur.name.startsWith("pivot_") && names.indexOf(cur.name) < 0) names.push(cur.name)
+            cur = cur.getParent()
+          }
+        }
+      }
+      out.set(seg.id, names)
+    })
+    return out
+  }
+
+  /** Segments currently handed back to per-unit drawing by the articulation layer. */
+  getUnbatchedSegments(): string[] {
+    const out: string[] = []
+    this.segments.forEach((seg) => {
+      if (seg.unbatched) out.push(seg.id)
+    })
+    return out
+  }
+
   /** Re-evaluates dirty segments only. */
   flush(): void {
     this.segments.forEach((seg) => {

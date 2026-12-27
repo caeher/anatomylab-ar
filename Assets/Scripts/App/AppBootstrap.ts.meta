@@ -29,6 +29,7 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
+    articulation: false
     dock: false
     logSnapshots: false
     placement: false
@@ -49,6 +50,7 @@
       dock: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
       selection: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
       presenter: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      articulation: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
       logSnapshots: true
   ScriptTypes:
     -
@@ -59,4 +61,5 @@
     - // @input AssignableType_3 dock
     - // @input AssignableType_4 selection
     - // @input AssignableType_5 presenter
+    - '// @input AssignableType_6 articulation {"hint":"Joint articulation (B4): pivots, play / step / Reset Pose on both skeletons"}'
     - '// @input bool logSnapshots = true {"hint":"Print a compact state snapshot after every state change (diagnostics / LEAF logs)"}'

@@ -94,6 +94,28 @@ const txt = (t, where) => {
 }
 const txtOrNull = (t, where) => (t ? txt(t, where) : null)
 
+// The v2 pipeline names every left-side SET "<name> · Right" in English (the Spanish name and the
+// `laterality` field are correct; units are unaffected). Repair the EN side suffix from `laterality`,
+// count it, and fail if a unit or set name contradicts its laterality afterwards.
+repairCounts.set_side_from_laterality = 0
+const SIDE_EN = {left: "Left", right: "Right"}
+const sideFixed = (t, laterality, where) => {
+  const side = SIDE_EN[laterality]
+  if (!side) return t
+  const other = side === "Left" ? "Right" : "Left"
+  if (t.en.endsWith(` \u00b7 ${other}`)) {
+    repairCounts.set_side_from_laterality++
+    return {...t, en: t.en.slice(0, -other.length) + side}
+  }
+  return t
+}
+const checkSide = (t, laterality, where) => {
+  const side = SIDE_EN[laterality]
+  if (!side) return
+  const other = side === "Left" ? "Right" : "Left"
+  if (t.en.endsWith(` \u00b7 ${other}`)) fail(`${where}: EN name "${t.en}" contradicts laterality ${laterality}`)
+}
+
 // ---- Number helpers ---------------------------------------------------------------------------
 const r2 = (n) => Math.round(n * 100) / 100
 const r3 = (n) => Math.round(n * 1000) / 1000
@@ -277,6 +299,7 @@ const data = {
       name: loc(g.name, `${w}.name`),
       description: loc(g.description, `${w}.description`)
     }
+    checkSide(out.name, g.laterality, `${w}.name`)
     if (g.dimorphismNote) out.dimorphismNote = loc(g.dimorphismNote, `${w}.dimorphismNote`)
     out.setId = g.setId
     out.access = g.access
@@ -301,9 +324,10 @@ const data = {
       regionId: s.regionId,
       alsoShownInRegionIds: s.alsoShownInRegionIds ?? [],
       laterality: s.laterality,
-      name: loc(s.name, `${s.setId}.name`),
+      name: sideFixed(loc(s.name, `${s.setId}.name`), s.laterality, `${s.setId}.name`),
       description: loc(s.description, `${s.setId}.description`)
     }
+    checkSide(out.name, s.laterality, `${s.setId}.name`)
     if (s.dimorphismNote) out.dimorphismNote = loc(s.dimorphismNote, `${s.setId}.dimorphismNote`)
     out.unitIds = s.unitIds
     out.movementIds = s.movementIds ?? []

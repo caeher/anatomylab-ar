@@ -1,5 +1,16 @@
 import {SexKey} from "../Data/AnatomyCatalogTypes"
-import {ExperienceContext, ExperienceSnapshot, ExperienceState, PlacementSource, SkeletonMode, Vec3Tuple} from "../App/ExperienceTypes"
+import {
+  ArticulationSnapshot,
+  CardSnapshot,
+  ExperienceContext,
+  ExperienceSnapshot,
+  ExperienceState,
+  MotionSnapshot,
+  PartsPanelSnapshot,
+  PlacementSource,
+  SkeletonMode,
+  Vec3Tuple
+} from "../App/ExperienceTypes"
 
 /**
  * Read-only LEAF verification hooks (docs/architecture.md §3.5, criteria §6.4).
@@ -63,6 +74,27 @@ export interface TestSnapshot {
   missingUnitIds: string[]
   /** Skeleton draw calls right now (merged batches + per-unit draws), per skeleton. */
   activeDrawBatches: {male: number; female: number}
+
+  // ---- §8.13 v2-2 reachability & articulation (read-only) ----
+  /** `Bones` list: open, level, page / pages and the visible Btn_Part_* items. */
+  partsPanel: PartsPanelSnapshot
+  /** Active movement: ID, playback, own and effective value, range, step, card readout. */
+  motion: MotionSnapshot
+  /** Live pivot rotation away from rest (deg) per skeleton; only pivots not at rest. */
+  pivotAnglesDeg: Record<string, {male: number; female: number}>
+  /** 0 = every pivot of both skeletons at its saved rest rotation. */
+  maxJointErrorDeg: number
+  maxJointOffsetCm: number
+  /** Max |male - female| pivot angle (deg): ~0 = both skeletons move in sync. */
+  maxSexAngleDiffDeg: number
+  posed: boolean
+  poseResetSeq: number
+  articulation: ArticulationSnapshot
+  /** Units hidden to reveal the selected occluded unit (§8.3). */
+  revealHiddenIds: string[]
+  /** Card movement / navigation controls. */
+  card: CardSnapshot
+  dockResetPoseVisible: boolean
 }
 
 /** Where to aim a real pinch at one group on one skeleton. */
@@ -87,6 +119,7 @@ export interface SceneNodeNames {
   dock: string
   regionsPanel: string
   infoCard: string
+  partsPanel: string
   skeletonRoots: {male: string; female: string}
   /** Dock, Regions panel and card buttons LEAF presses (Btn_*). */
   buttons: string[]
@@ -125,7 +158,7 @@ export function getAnatomyLabTestApi(): AnatomyLabTestApi | undefined {
   return hooksGlobal[TEST_HOOKS_GLOBAL]
 }
 
-const API_VERSION = "v2-1"
+const API_VERSION = "v2-2"
 
 const copy3 = (v: Vec3Tuple): Vec3Tuple => [v[0], v[1], v[2]]
 
@@ -165,7 +198,7 @@ export class TestHooks {
   static toTestSnapshot(s: ExperienceSnapshot): TestSnapshot {
     return Object.freeze({
       state: s.state,
-      context: {...s.context},
+      context: {...s.context, motion: {...s.context.motion}},
       anchorScale: copy3(s.anchorScale),
       heightsCm: {...s.heightsCm},
       floorYcm: {...s.floorYcm},
@@ -194,7 +227,33 @@ export class TestHooks {
       indexedUnits: {...s.indexedUnits},
       indexedPivots: {...s.indexedPivots},
       missingUnitIds: s.missingUnitIds.slice(),
-      activeDrawBatches: {...s.activeDrawBatches}
+      activeDrawBatches: {...s.activeDrawBatches},
+      partsPanel: {...s.partsPanel, items: s.partsPanel.items.map((i) => ({...i}))},
+      motion: {...s.motion, available: s.motion.available.slice()},
+      pivotAnglesDeg: TestHooks.copyAngles(s.pivotAnglesDeg),
+      maxJointErrorDeg: s.maxJointErrorDeg,
+      maxJointOffsetCm: s.maxJointOffsetCm,
+      maxSexAngleDiffDeg: s.maxSexAngleDiffDeg,
+      posed: s.posed,
+      poseResetSeq: s.poseResetSeq,
+      articulation: {
+        ...s.articulation,
+        indexedPivots: {...s.articulation.indexedPivots},
+        values: {...s.articulation.values},
+        unbatchedSegments: {
+          male: s.articulation.unbatchedSegments.male.slice(),
+          female: s.articulation.unbatchedSegments.female.slice()
+        }
+      },
+      revealHiddenIds: s.revealHiddenIds.slice(),
+      card: {...s.card, motionButtons: s.card.motionButtons.slice()},
+      dockResetPoseVisible: s.dockResetPoseVisible
     })
+  }
+
+  private static copyAngles(a: Record<string, {male: number; female: number}>): Record<string, {male: number; female: number}> {
+    const out: Record<string, {male: number; female: number}> = {}
+    for (const k of Object.keys(a)) out[k] = {male: a[k].male, female: a[k].female}
+    return out
   }
 }

@@ -19,6 +19,8 @@ const ACCENT_COLOR = new vec4(0x8c / 255, 0xf2 / 255, 0xff / 255, 1) // #8CF2FF
 // Geometry (cm). Buttons >= 4 cm tall at ~1 m (brief: min 4, preferred 6 at 110 cm).
 const PANEL_W = 40
 const PANEL_H = 18
+/** Extra height while the Reset Pose row is shown. */
+const POSE_ROW_EXTRA = 4.6 + 1.1
 const CONTENT_W = 37
 const BUTTON_W = 11.4
 const BUTTON_H = 4.6
@@ -35,9 +37,10 @@ const REPOSITION_OUT_OF_VIEW_SEC = 2
 const OUT_OF_VIEW_COS = Math.cos((50 * Math.PI) / 180)
 
 /**
- * Compact floating spatial dock: Side-by-Side / Male / Female / Regions / Reset.
- * `Regions` asks the presenter to open the Regions panel, which temporarily replaces the dock
- * in the same spot (never two panels at once).
+ * Compact floating spatial dock: Side-by-Side / Male / Female, Regions / Bones / Reset, and
+ * `Reset Pose` (only while the skeletons are posed, §8.11).
+ * `Regions` and `Bones` ask the presenter to open the Regions panel or the PartsPanel, which
+ * temporarily replace the dock in the same spot (never two panels at once).
  *
  * Host SceneObjects are authored in Scene.scene (Dock, Dock_Backing, Dock_Content, rows, Btn_*);
  * this script attaches the UIKit components at runtime and only emits state-machine commands.
@@ -68,6 +71,18 @@ export class ControlDock extends BaseScriptComponent {
   @hint("Opens the Regions panel (temporarily replaces the dock)")
   btnRegions: SceneObject
 
+  @input
+  @hint("Opens the Bones list / PartsPanel (temporarily replaces the dock)")
+  btnBones: SceneObject
+
+  @input
+  @hint("Row holding Btn_ResetPose; shown only while posed")
+  rowPose: SceneObject
+
+  @input
+  @hint("Returns both skeletons to the rest pose (visible only while posed)")
+  btnResetPose: SceneObject
+
   private stateMachine: ExperienceStateMachine | null = null
   private unsubscribe: (() => void) | null = null
   private status: ElementContent | null = null
@@ -79,6 +94,10 @@ export class ControlDock extends BaseScriptComponent {
   private placed = false
   private replacedByPanel = false
   private regionsHandlers: Array<() => void> = []
+  private bonesHandlers: Array<() => void> = []
+  private backingRect: RoundedRectangle | null = null
+  private column: FlexLayout | null = null
+  private poseRowVisible = false
 
   onAwake(): void {
     this.createEvent("UpdateEvent").bind(() => this.onUpdate())
@@ -105,6 +124,16 @@ export class ControlDock extends BaseScriptComponent {
   /** Subscribe to `Regions` presses (the presenter swaps in the Regions panel). */
   onRegionsPressed(handler: () => void): void {
     this.regionsHandlers.push(handler)
+  }
+
+  /** Subscribe to `Bones` presses (the presenter swaps in the PartsPanel). */
+  onBonesPressed(handler: () => void): void {
+    this.bonesHandlers.push(handler)
+  }
+
+  /** Btn_ResetPose shown (only while posed). */
+  isResetPoseVisible(): boolean {
+    return this.visible && this.poseRowVisible && !!this.btnResetPose && this.btnResetPose.isEnabledInHierarchy
   }
 
   /** Hide the dock while another panel temporarily replaces it (same spot, one panel at a time). */
@@ -135,7 +164,10 @@ export class ControlDock extends BaseScriptComponent {
       ["btnMale", this.btnMale],
       ["btnFemale", this.btnFemale],
       ["btnRegions", this.btnRegions],
-      ["btnReset", this.btnReset]
+      ["btnBones", this.btnBones],
+      ["btnReset", this.btnReset],
+      ["rowPose", this.rowPose],
+      ["btnResetPose", this.btnResetPose]
     ]
     const missing = required.filter(([, v]) => !v).map(([k]) => k)
     if (missing.length > 0) {
@@ -157,6 +189,7 @@ export class ControlDock extends BaseScriptComponent {
     backing.size = new vec2(PANEL_W, PANEL_H)
     backing.cornerRadius = 1.6
     backing.backgroundColor = BACKING_COLOR
+    this.backingRect = backing
     this.setLocalZ(this.dockBacking, 0)
 
     // Layer 1: all content lifted once toward the viewer (Flex only writes x/y).
@@ -168,6 +201,7 @@ export class ControlDock extends BaseScriptComponent {
     column.justifyContent = FlexJustify.Center
     column.alignItems = FlexAlign.Center
     column.rowGap = ROW_GAP
+    this.column = column
 
     // Status line (standalone content: explicit sizeOverride + textSize).
     const statusItem = this.statusLabel.createComponent(FlexItem.getTypeName()) as FlexItem
@@ -184,6 +218,7 @@ export class ControlDock extends BaseScriptComponent {
 
     this.buildRow(this.rowModes)
     this.buildRow(this.rowActions)
+    this.buildRow(this.rowPose)
 
     this.addButton(this.btnSideBySide, MODE_LABELS.side_by_side, () => this.stateMachine?.setMode("side_by_side"))
     this.addButton(this.btnMale, MODE_LABELS.male, () => this.stateMachine?.setMode("male"))
@@ -192,9 +227,14 @@ export class ControlDock extends BaseScriptComponent {
     this.addButton(this.btnRegions, "Regions", () => {
       for (const h of this.regionsHandlers.slice()) h()
     })
+    if (!this.btnBones.enabled) this.btnBones.enabled = true
+    this.addButton(this.btnBones, "Bones", () => {
+      for (const h of this.bonesHandlers.slice()) h()
+    })
     this.addButton(this.btnReset, "Reset", () => this.stateMachine?.reset())
+    this.addButton(this.btnResetPose, "Reset Pose", () => this.stateMachine?.resetPose())
 
-    const rowLayouts = [this.rowModes, this.rowActions].map(
+    const rowLayouts = [this.rowModes, this.rowActions, this.rowPose].map(
       (o) => o.getComponent(FlexLayout.getTypeName()) as FlexLayout
     )
     for (const row of rowLayouts) row.refreshChildren()
@@ -246,6 +286,7 @@ export class ControlDock extends BaseScriptComponent {
   private applyContext(ctx: Readonly<ExperienceContext>, initial: boolean): void {
     this.placed = ctx.placed
     this.setStatus(ctx)
+    this.setPoseRow(ctx.placed && ctx.posed)
     this.setVisible(ctx.placed)
     if (initial) print(`[ControlDock] initial visibility: ${this.visible}`)
   }
@@ -258,6 +299,19 @@ export class ControlDock extends BaseScriptComponent {
       text += ` · ${label}${ctx.filterStyle === "isolate" ? " (isolated)" : ""}`
     }
     this.status.text = text
+  }
+
+  /** Shows Btn_ResetPose only while posed; the dock grows by one row. */
+  private setPoseRow(show: boolean): void {
+    if (this.poseRowVisible === show && this.rowPose.enabled === show) return
+    this.poseRowVisible = show
+    if (this.rowPose.enabled !== show) this.rowPose.enabled = show
+    const h = PANEL_H + (show ? POSE_ROW_EXTRA : 0)
+    if (this.backingRect) this.backingRect.size = new vec2(PANEL_W, h)
+    if (this.column) {
+      this.column.height = h - 2.4
+      this.column.refreshChildren()
+    }
   }
 
   private setVisible(placed: boolean): void {

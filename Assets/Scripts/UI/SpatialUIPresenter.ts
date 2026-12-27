@@ -7,13 +7,29 @@ import {FlexAlign, FlexDirection, FlexJustify} from "UIKit.lspkg/Scripts/Compone
 import {CanvasController} from "UIKit.lspkg/Scripts/Utility/CanvasController"
 import {RoundedRectangle} from "UIKit.lspkg/Scripts/Visuals/RoundedRectangle/RoundedRectangle"
 import {ExperienceStateMachine, StateChange} from "../App/ExperienceStateMachine"
-import {ExperienceContext} from "../App/ExperienceTypes"
+import {CardSnapshot, ExperienceContext, PartsPanelSnapshot} from "../App/ExperienceTypes"
 import {AnatomyCatalogService} from "../Data/AnatomyCatalogService"
-import {SexKey} from "../Data/AnatomyCatalogTypes"
+import {MovementRecord, SexKey} from "../Data/AnatomyCatalogTypes"
+import {ArticulationController} from "../Skeleton/ArticulationController"
+import {formatMotionRange, formatMotionValue} from "../Skeleton/PoseMath"
 import {RegionAndSelectionController} from "../Skeleton/RegionAndSelectionController"
 import {ControlDock} from "./ControlDock"
-import {CARD_W, InfoCard} from "./InfoCard"
+import {CardAction, CardMotionView, CardNavView, CARD_W, InfoCard} from "./InfoCard"
+import {PartsPanel} from "./PartsPanel"
 import {UIPressGuard} from "./UIPressGuard"
+
+/** Compact movement names for the card's selector buttons (8.4 cm wide). */
+const MOVEMENT_SHORT: Record<string, string> = {
+  "Flexion / Extension": "Flex/Ext",
+  "Abduction / Adduction": "Abd/Add",
+  "Outward / Inward Rotation": "Rotation",
+  "Pronation / Supination": "Pro/Sup",
+  "Radial / Ulnar Deviation": "Deviation",
+  "Dorsiflexion / Plantarflexion": "Dorsi/Plantar",
+  "Inversion / Eversion": "Inv/Ev",
+  "Open / Close": "Open",
+  "Side Bend": "Side Bend"
+}
 
 const TEXT_COLOR = new vec4(0xf2 / 255, 0xf5 / 255, 0xf7 / 255, 1) // #F2F5F7
 const ACCENT_COLOR = new vec4(0x8c / 255, 0xf2 / 255, 0xff / 255, 1) // #8CF2FF
@@ -49,6 +65,10 @@ const LEADER_THICKNESS = 0.25
  *  - Exactly one info card (0 or 1 visible), next to the selected bone on the skeleton the user
  *    picked, facing the camera, with a thin leader line to the catalog anchor. Never stacked:
  *    a new selection replaces the content.
+ *  - PartsPanel (`Bones`, §8.3): opens from the dock's `Bones` in the dock's place; opening one panel
+ *    closes the other, so there is never more than one panel.
+ *  - The card's neighbour arrows, `Whole group` and movement controls (§8.11) map to commands; the
+ *    live angle readout is refreshed each frame from the ArticulationController (read only).
  * Buttons only emit state-machine commands.
  */
 @component
@@ -60,6 +80,10 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   @input dock: ControlDock
   @input selection: RegionAndSelectionController
   @input infoCard: InfoCard
+
+  @input
+  @hint("Bones list (PartsPanel); replaces the dock like the Regions panel")
+  partsPanel: PartsPanel
 
   @input
   @hint("Thin line from the card to the bone anchor")
@@ -82,6 +106,8 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   @input btnRegionsDone: SceneObject
 
   private stateMachine: ExperienceStateMachine | null = null
+  private articulation: ArticulationController | null = null
+  private partsOpen = false
   private unsubscribe: (() => void) | null = null
   private regionsOpen = false
   private regionsBuilt = false
@@ -100,8 +126,9 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   }
 
   /** Called once by AppBootstrap from its OnStartEvent. */
-  init(stateMachine: ExperienceStateMachine): void {
+  init(stateMachine: ExperienceStateMachine, articulation: ArticulationController | null = null): void {
     this.stateMachine = stateMachine
+    this.articulation = articulation
     const missing = this.missingInputs()
     if (missing.length > 0) {
       print(`[SpatialUIPresenter] ERROR: missing inputs: ${missing.join(", ")}`)
@@ -110,8 +137,13 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     this.buildRegionsPanel()
     this.buildLeader()
     this.infoCard.build()
-    this.infoCard.onClose(() => this.stateMachine?.clearSelection())
+    this.infoCard.onAction((a) => this.onCardAction(a))
     this.dock.onRegionsPressed(() => this.openRegions())
+    if (this.partsPanel.init(stateMachine)) {
+      this.partsPanel.hide()
+      this.partsPanel.onClose(() => this.closeParts())
+      this.dock.onBonesPressed(() => this.openParts())
+    }
     this.unsubscribe?.()
     this.unsubscribe = stateMachine.onChange((change: StateChange) => this.onStateChange(change))
     // Let Flex measure while the hosts are enabled, then apply the real visibility.
@@ -138,6 +170,41 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   /** Skeleton the card is attached to. */
   getCardSex(): SexKey | null {
     return this.getVisibleCardCount() > 0 ? this.cardSex : null
+  }
+
+  isPartsPanelOpen(): boolean {
+    return this.partsOpen && !!this.partsPanel && this.partsPanel.isOpen()
+  }
+
+  getPartsPanelSnapshot(): PartsPanelSnapshot {
+    if (!this.partsPanel) {
+      return {open: false, level: "regions", regionId: null, setId: null, title: "", page: 0, pages: 0, items: [], selectAllVisible: false}
+    }
+    return this.partsPanel.getSnapshot()
+  }
+
+  getCardSnapshot(): CardSnapshot {
+    const card = this.infoCard
+    const visible = !!card && card.isVisible()
+    const motion = visible ? card.getMotionView() : null
+    const nav = visible ? card.getNavView() : null
+    return {
+      motionVisible: visible && card.isHostShown("Card_MotionControlRow"),
+      fixedNoteVisible: visible && !!motion?.fixedNote && card.isHostShown("Card_MotionLabel"),
+      motionLabel: visible ? card.getMotionLabel() : null,
+      motionButtons: visible && card.isHostShown("Card_MotionSelectRow") && motion ? motion.buttons.map((b) => b.label) : [],
+      playPauseLabel: visible ? card.getPlayPauseLabel() : null,
+      navVisible: visible && card.isHostShown("Card_NavRow"),
+      prevUnitId: nav?.prev ?? null,
+      nextUnitId: nav?.next ?? null,
+      selectSetVisible: visible && card.isHostShown("Btn_SelectSet")
+    }
+  }
+
+  /** Stable names of the card and PartsPanel buttons (LEAF). */
+  getButtonNames(): string[] {
+    const names = this.infoCard ? this.infoCard.getButtonNames() : []
+    return this.partsPanel ? names.concat(this.partsPanel.getButtonNames()) : names
   }
 
   isRegionsPanelOpen(): boolean {
@@ -236,6 +303,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
 
   private openRegions(): void {
     if (!this.stateMachine?.isPlaced()) return
+    this.closeParts(false)
     const pose = this.dock.getWorldPose()
     const t = this.regionsPanel.getTransform()
     t.setWorldPosition(pose.position)
@@ -244,6 +312,33 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     this.regionsOpen = true
     this.dock.setReplacedByPanel(true)
     this.applyRegionsPanel(this.stateMachine.getContext())
+  }
+
+  // ---- PartsPanel (Bones) --------------------------------------------------------
+
+  private openParts(): void {
+    const sm = this.stateMachine
+    if (!sm?.isPlaced() || !this.partsPanel) return
+    if (this.regionsOpen) {
+      this.regionsOpen = false
+      this.applyRegionsPanel(sm.getContext())
+    }
+    const pose = this.dock.getWorldPose()
+    const t = this.partsPanel.panelRoot.getTransform()
+    t.setWorldPosition(pose.position)
+    t.setWorldRotation(pose.rotation)
+    t.setWorldScale(vec3.one())
+    this.partsOpen = true
+    this.dock.setReplacedByPanel(true)
+    this.partsPanel.show(sm.getContext())
+  }
+
+  /** Hides the PartsPanel; gives the dock back unless another panel takes its place. */
+  private closeParts(restoreDock: boolean = true): void {
+    if (!this.partsOpen) return
+    this.partsOpen = false
+    this.partsPanel?.hide()
+    if (restoreDock) this.dock.setReplacedByPanel(false)
   }
 
   private closeRegions(): void {
@@ -305,6 +400,8 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       this.regionsOpen = false
       this.dock.setReplacedByPanel(false)
     }
+    if (!change.context.placed) this.closeParts()
+    else if (this.partsOpen && change.context.selectedGroupId !== change.previousContext.selectedGroupId) this.partsPanel.refresh()
     this.apply(change.context)
   }
 
@@ -333,7 +430,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     const changed = groupId !== this.cardGroupId || sex !== this.cardSex
     this.cardGroupId = groupId
     this.cardSex = sex
-    this.infoCard.show(content) // replaces content: one card only
+    this.infoCard.show(content, this.buildNavView(ctx, groupId), this.buildMotionView(ctx, groupId)) // one card only
     if (changed || !this.cardPlacedFrom) this.placeCard()
     print(`[SpatialUIPresenter] card "${content.title}" / "${content.subtitle}" on ${sex}`)
   }
@@ -349,10 +446,121 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     return active("male") ? "male" : null
   }
 
+  // ---- Card navigation & movement (§8.3, §8.11) ------------------------------------
+
+  private buildNavView(ctx: Readonly<ExperienceContext>, id: string): CardNavView {
+    const unit = AnatomyCatalogService.getUnit(id)
+    if (!unit) return {prev: null, next: null, position: "", canSelectSet: false, canResetPose: ctx.posed}
+    const n = AnatomyCatalogService.neighbors(id)
+    return {
+      prev: n.prev,
+      next: n.next,
+      position: n.count > 1 ? `${n.index + 1} / ${n.count}` : "",
+      canSelectSet: !!unit.setId,
+      canResetPose: ctx.posed
+    }
+  }
+
+  private buildMotionView(ctx: Readonly<ExperienceContext>, id: string): CardMotionView | null {
+    const unit = AnatomyCatalogService.getUnit(id)
+    if (unit && unit.motionRole === "fixed") {
+      const note = unit.fixedNote ? unit.fixedNote.en : "Fixed here: this joint moves very little."
+      return {fixedNote: note, label: null, sub: null, buttons: [], playing: false}
+    }
+    const ids = AnatomyCatalogService.getMovementIdsFor(id)
+    if (ids.length === 0) return null
+    const active = ctx.motion.movementId && ids.indexOf(ctx.motion.movementId) >= 0 ? ctx.motion.movementId : ids[0]
+    const m = AnatomyCatalogService.getMovement(active)
+    if (!m) return null
+    let buttons: {label: string; active: boolean}[]
+    if (ids.length <= 3) {
+      buttons = ids.map((mid) => ({label: this.shortMovementName(mid), active: mid === active}))
+    } else {
+      // Sets with many movements (a whole hand: 9): cycle with < and >.
+      const i = ids.indexOf(active)
+      buttons = [
+        {label: "<", active: false},
+        {label: `${this.shortMovementName(active)} ${i + 1}/${ids.length}`, active: true},
+        {label: ">", active: false}
+      ]
+    }
+    const joint = m.jointId ? AnatomyCatalogService.getJoint(m.jointId) : null
+    const sub = m.limitNote ? m.limitNote.en : `${joint ? `${joint.name.es} · ` : ""}${m.name.es}`
+    return {fixedNote: null, label: this.motionReadout(m), sub, buttons, playing: ctx.motion.playback === "playing"}
+  }
+
+  /** "Hip · Flexion 60°   -30 to 120°" from the live (effective) value. */
+  private motionReadout(m: MovementRecord): string {
+    const joint = m.jointId ? AnatomyCatalogService.getJoint(m.jointId) : null
+    const v = this.articulation ? this.articulation.getEffectiveValue(m.movementId) : 0
+    return `${joint ? `${joint.name.en} · ` : ""}${formatMotionValue(m, v)}   ${formatMotionRange(m)}`
+  }
+
+  private shortMovementName(movementId: string): string {
+    const m = AnatomyCatalogService.getMovement(movementId)
+    if (!m) return movementId
+    const joint = m.jointId ? AnatomyCatalogService.getJoint(m.jointId) : null
+    const base = MOVEMENT_SHORT[m.name.en] ?? m.name.en
+    // A set can offer the same movement on several joints (fingers): prefix the joint then.
+    if (joint && joint.jointId.indexOf("finger") >= 0) return joint.name.en.replace(" Finger", "")
+    if (joint && (joint.jointId.indexOf("thumb") >= 0 || joint.jointId.indexOf("toes") >= 0)) return `${joint.name.en} ${base}`.slice(0, 14)
+    return base
+  }
+
+  private onCardAction(a: CardAction): void {
+    const sm = this.stateMachine
+    if (!sm) return
+    const ctx = sm.getContext()
+    const id = ctx.selectedGroupId
+    switch (a.type) {
+      case "close":
+        sm.clearSelection()
+        return
+      case "prev":
+      case "next": {
+        if (!id) return
+        const n = AnatomyCatalogService.neighbors(id)
+        const target = a.type === "prev" ? n.prev : n.next
+        if (target) sm.selectGroup(target)
+        return
+      }
+      case "select_set": {
+        const set = id ? AnatomyCatalogService.getSetOf(id) : null
+        if (set) sm.selectGroup(set.setId)
+        return
+      }
+      case "motion": {
+        if (!id) return
+        const ids = AnatomyCatalogService.getMovementIdsFor(id)
+        if (ids.length === 0) return
+        if (ids.length <= 3) {
+          if (ids[a.index]) sm.selectMotion(ids[a.index])
+          return
+        }
+        if (a.index === 1) return
+        const cur = Math.max(0, ids.indexOf(ctx.motion.movementId ?? ids[0]))
+        const next = (cur + (a.index === 0 ? -1 : 1) + ids.length) % ids.length
+        sm.selectMotion(ids[next])
+        return
+      }
+      case "play_pause":
+        if (ctx.motion.playback === "playing") sm.pauseMotion()
+        else sm.playMotion()
+        return
+      case "step":
+        sm.stepMotion(a.direction)
+        return
+      case "reset_pose":
+        sm.resetPose()
+        return
+    }
+  }
+
   // ---- Card placement -------------------------------------------------------------
 
   private onUpdate(): void {
     if (!this.cardGroupId || !this.cardSex || !this.infoCard || !this.infoCard.isVisible()) return
+    this.updateMotionReadout()
     const camPos = this.camera.getTransform().getWorldPosition()
     if (this.cardPlacedFrom && camPos.distance(this.cardPlacedFrom) > REPLACE_CARD_MOVE_CM) {
       this.placeCard()
@@ -397,6 +605,15 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     const a = this.cardGroupId && this.cardSex ? AnatomyCatalogService.getAnchorCm(this.cardGroupId, this.cardSex) : null
     // Skeleton faces the user (+Z), so its local +X is on the user's right.
     return a && a[0] < -1 ? -1 : 1
+  }
+
+  /** Live angle on the card: text only, no relayout. */
+  private updateMotionReadout(): void {
+    const view = this.infoCard.getMotionView()
+    if (!view || view.fixedNote || view.label === null) return
+    const id = this.stateMachine?.getContext().motion.movementId
+    const m = id ? AnatomyCatalogService.getMovement(id) : null
+    if (m) this.infoCard.setMotionReadout(this.motionReadout(m))
   }
 
   private faceCamera(): void {
@@ -492,6 +709,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       ["dock", this.dock],
       ["selection", this.selection],
       ["infoCard", this.infoCard],
+      ["partsPanel", this.partsPanel],
       ["leaderLine", this.leaderLine],
       ["leaderMaterial", this.leaderMaterial],
       ["regionsPanel", this.regionsPanel],

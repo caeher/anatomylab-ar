@@ -264,6 +264,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/00c8adcd-299d-4936-bbe0-911a8e04605e>
+  PrefabRemaps:
+    []
+  Name: Card_MotionSub
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/012a3973-9507-4230-a6ff-2b8dfd2154fe>
   PrefabRemaps:
     []
@@ -817,6 +832,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/0673f212-4553-44b5-8447-cf05d48dbba5>
+  PrefabRemaps:
+    []
+  Name: Btn_NextUnit
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/06a38713-4bd7-4e54-8a4b-f88a352cebc0>
   PrefabRemaps:
     []
@@ -1918,6 +1948,21 @@
     - !<own> 72aa3d3c-00a3-47a7-846d-86d762cc12ff
   Components:
     []
+- !<SceneObject/0de30d09-5c6d-4999-b0e4-aa858671346f>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_8
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/0e778a10-bd57-4a2a-b20a-b6f4326e8058>
   PrefabRemaps:
     []
@@ -2464,6 +2509,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/13785e45-c120-4c75-966a-8ba0a701d748>
+  PrefabRemaps:
+    []
+  Name: Btn_PartsBack
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/13ef4851-6545-4c14-b6ff-3cb9f39cdc0f>
   PrefabRemaps:
     []
@@ -2618,6 +2678,21 @@
     []
   Components:
     - !<own> 7a5b3f0b-d44c-4c5d-82db-8bf2fd2d71b1
+- !<SceneObject/14d364ed-ac51-4814-85cd-05cd94a317c3>
+  PrefabRemaps:
+    []
+  Name: Btn_PartsNext
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/14d47d0f-6109-4284-b8be-233111842bcc>
   PrefabRemaps:
     []
@@ -4260,6 +4335,7 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 0d171c61-68ba-4ca4-80d7-c967219ccf68
+    - !<own> 2b071f96-d391-4211-aa22-6f639108ee5a
     - !<own> 20e61aaf-f42f-4f0b-9f3b-db9e3d8f0f5f
   Components:
     []
@@ -4641,6 +4717,23 @@
     []
   Components:
     - !<own> b88b619a-3533-48c9-baed-08026058ab0b
+- !<SceneObject/2798b52e-3f88-47a0-91b4-4bb5ca173970>
+  PrefabRemaps:
+    []
+  Name: Card_MotionControlRow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 43384514-7044-4f4b-a268-0876ab2e2bd1
+    - !<own> 56d85c17-96c9-4d73-84f5-647a09c06a18
+    - !<own> c655954a-eb8e-4d52-aa1f-b4596e03dbd2
+  Components:
+    []
 - !<RenderMeshVisual/2813af2c-eafa-455a-80b8-c77995ef6751>
   PrefabRemaps:
     []
@@ -4995,6 +5088,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/2b071f96-d391-4211-aa22-6f639108ee5a>
+  PrefabRemaps:
+    []
+  Name: Btn_Bones
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/2b08c04a-8713-45fc-a897-a5c4440b4331>
   PrefabRemaps:
     []
@@ -5401,6 +5509,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/303ae7e5-05bc-4746-8742-a27fe1b823ef>
+  PrefabRemaps:
+    []
+  Name: Btn_SelectSet
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/306e4221-835a-4470-9c1a-2450defe3dd1>
   PrefabRemaps:
     []
@@ -6524,6 +6647,23 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/3b9f77c5-2cb5-44dc-9b41-72375659370b>
+  PrefabRemaps:
+    []
+  Name: Card_ActionRow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5265c539-7e9b-43f3-afb7-6a9606998567
+    - !<own> 303ae7e5-05bc-4746-8742-a27fe1b823ef
+    - !<own> b7b5539c-a027-4c93-8e8f-6becf22d62ab
+  Components:
+    []
 - !<SceneObject/3bc522d8-378b-4ec2-af75-46866f342fe6>
   PrefabRemaps:
     []
@@ -7212,6 +7352,24 @@
     - !<own> 99cb27d9-b788-4010-b4bf-829ca9cd832c
   Components:
     []
+- !<ScriptComponent/4187db42-3d25-4962-9935-ad724fa51de2>
+  PrefabRemaps:
+    []
+  Name: PartsPanel
+  Enabled: true
+  ScriptAsset: !<reference> 35bdbb87-31c5-41bd-bc67-936d6acf53fb
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      panelRoot: !<reference.SceneObject> cc79a012-f830-4332-af79-d485d91c385a
+      panelBacking: !<reference.SceneObject> 5654cd47-16ed-48f6-b02e-686c3120fc88
+      panelContent: !<reference.SceneObject> c0fb1dfc-1fe4-4f99-be13-303189e3470c
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/41bf06c0-fce2-4e49-a230-e0b5eebb872f>
   PrefabRemaps:
     []
@@ -7391,6 +7549,23 @@
     - !<own> 9241bcd3-21d8-4892-8be7-fad113ed07ab
   Components:
     []
+- !<SceneObject/42da3451-ec00-4ca9-aa15-2902e42ffd90>
+  PrefabRemaps:
+    []
+  Name: Card_NavRow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 69e1c334-73f5-4334-8caf-3c172408bd57
+    - !<own> c50f2011-3411-44b4-9135-96b59acc6887
+    - !<own> 0673f212-4553-44b5-8447-cf05d48dbba5
+  Components:
+    []
 - !<SceneObject/42f6796b-e2b6-4419-b167-00db533b1efd>
   PrefabRemaps:
     []
@@ -7421,6 +7596,36 @@
     []
   Components:
     - !<own> 87246aca-9b32-44d0-b464-8dc502093cdd
+- !<SceneObject/4337a1c5-7266-4232-b59b-1974070ec69a>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_7
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/43384514-7044-4f4b-a268-0876ab2e2bd1>
+  PrefabRemaps:
+    []
+  Name: Btn_MotionStepBack
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/434fcceb-a0b2-42dc-9c20-312501b01a39>
   PrefabRemaps:
     []
@@ -7872,6 +8077,23 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 8fe2a532-9bf3-4cde-b598-04ce5470718d
+  Components:
+    []
+- !<SceneObject/46fe9680-1409-46e5-a904-ff7de69d5bfb>
+  PrefabRemaps:
+    []
+  Name: Card_MotionSelectRow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> a04705de-5b41-4c1a-a2aa-f439db637b06
+    - !<own> c18f0803-0494-4c74-bf11-6debd4f842dc
+    - !<own> 8cfa79bf-f802-4642-9b44-c182b4821dc7
   Components:
     []
 - !<SceneObject/471984d8-5d34-45ea-b3a5-81cfd6931d87>
@@ -8771,6 +8993,23 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/4ff3d9d5-147d-4e3b-ab0e-bd01e9f91c58>
+  PrefabRemaps:
+    []
+  Name: Parts_RowNav
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 13785e45-c120-4c75-966a-8ba0a701d748
+    - !<own> f9caa031-9503-46a9-9189-635d3d86361a
+    - !<own> 14d364ed-ac51-4814-85cd-05cd94a317c3
+  Components:
+    []
 - !<RenderMeshVisual/503e3627-1669-493b-a4af-f2bb35763e3d>
   PrefabRemaps:
     []
@@ -8887,6 +9126,21 @@
   Children:
     - !<own> 7a69fc88-8a46-4e7f-b87e-600d49c73c4a
     - !<own> a4a91bfd-1bbd-4df0-a9a7-d19da8b7b135
+  Components:
+    []
+- !<SceneObject/5265c539-7e9b-43f3-afb7-6a9606998567>
+  PrefabRemaps:
+    []
+  Name: Btn_CardResetPose
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<SceneObject/52784e42-bc18-4461-8d00-f8180cf57f2e>
@@ -9434,6 +9688,21 @@
     []
   Components:
     - !<own> 814af303-e86b-410f-b9f7-fa7f7d6eacf8
+- !<SceneObject/5654cd47-16ed-48f6-b02e-686c3120fc88>
+  PrefabRemaps:
+    []
+  Name: Parts_Backing
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/56719067-9dc5-4ba1-8ae7-c7e4bee74689>
   PrefabRemaps:
     []
@@ -9464,6 +9733,21 @@
     []
   Components:
     - !<own> 4b10fc72-83a9-4da3-9b5c-17f743a063b3
+- !<SceneObject/56d85c17-96c9-4d73-84f5-647a09c06a18>
+  PrefabRemaps:
+    []
+  Name: Btn_MotionPlayPause
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/5738d272-50f0-40cd-b685-de53cf03fdf9>
   PrefabRemaps:
     []
@@ -10710,6 +10994,7 @@
     - !<own> 8870c026-ff76-499e-a269-0336ac974fc3
     - !<own> 6417367d-b60a-4095-9d8f-8d3353e224a1
     - !<own> dbfb0794-515f-420b-8c2b-eda1b110b667
+    - !<own> cc79a012-f830-4332-af79-d485d91c385a
   Components:
     - !<own> ea143838-d8a2-497a-88a5-d43142cdf3d0
     - !<own> 333655a3-3b57-44da-ba97-1fc062f7fbc6
@@ -10718,6 +11003,8 @@
     - !<own> 7cba7eca-458e-4ff6-8eef-cc72270ea558
     - !<own> d0b90545-8f4f-45de-8a28-6a787ad5eccd
     - !<own> 45a9ad8a-f306-4914-8006-528d97fdbac0
+    - !<own> a0f81d74-0d3e-4122-ac38-3bb5f43d6542
+    - !<own> 4187db42-3d25-4962-9935-ad724fa51de2
 - !<RenderMeshVisual/609f322a-2e17-4eef-bc46-f1e946821576>
   PrefabRemaps:
     []
@@ -10978,6 +11265,22 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/6339e783-6afe-4b8b-b9c4-e7dd01f37555>
+  PrefabRemaps:
+    []
+  Name: Parts_Header
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 68fd7f8e-5fb1-461a-babd-d568e4cd739d
+    - !<own> dbd9fc01-e31c-437a-b14e-d3e281f2ac43
+  Components:
+    []
 - !<SceneObject/634f8eaa-cfce-4336-8853-10b185ec8a8f>
   PrefabRemaps:
     []
@@ -11454,6 +11757,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/68fd7f8e-5fb1-461a-babd-d568e4cd739d>
+  PrefabRemaps:
+    []
+  Name: Parts_Title
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/694b6f8a-4fa7-47b0-a939-44bb2c8816fe>
   PrefabRemaps:
     []
@@ -11504,6 +11822,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/69e1c334-73f5-4334-8caf-3c172408bd57>
+  PrefabRemaps:
+    []
+  Name: Btn_PrevUnit
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/69e5fe40-ff96-487d-bb84-1f76fa749c8a>
   PrefabRemaps:
     []
@@ -11750,6 +12083,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/6cddedb6-db63-4999-a20c-9a26c2034010>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_6
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/6d3e4976-bf84-4c4e-984f-d6d4148f285b>
   PrefabRemaps:
     []
@@ -12829,6 +13177,21 @@
     - !<own> 72d9607d-c6d7-45c0-ac25-a1dfaf5f7cf4
   Components:
     []
+- !<SceneObject/781be1b1-f7e5-411c-a135-56778e198555>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_5
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/788569cf-1cc1-40f7-af64-d24be2909ae7>
   PrefabRemaps:
     []
@@ -12905,6 +13268,23 @@
     - !<own> 4abfe6c3-ec2e-4dbd-84ab-51c5d493513c
     - !<own> 01e45320-9938-4d82-ba8f-e5726116714b
     - !<own> dcd40d23-3324-4347-985d-b33ee8bd7f63
+  Components:
+    []
+- !<SceneObject/78f0ae8f-bb87-457b-8ed9-fe6e02222f3f>
+  PrefabRemaps:
+    []
+  Name: Parts_Row3
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6cddedb6-db63-4999-a20c-9a26c2034010
+    - !<own> 4337a1c5-7266-4232-b59b-1974070ec69a
+    - !<own> 0de30d09-5c6d-4999-b0e4-aa858671346f
   Components:
     []
 - !<SceneObject/793980f9-cff3-405f-ab44-7b3ab410c217>
@@ -15079,6 +15459,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/8cfa79bf-f802-4642-9b44-c182b4821dc7>
+  PrefabRemaps:
+    []
+  Name: Btn_Motion_2
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/8d33bb1d-bcd2-4543-8a26-f29df5d5c1ec>
   PrefabRemaps:
     []
@@ -16337,6 +16732,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/9b79c9f3-3969-4df7-b458-eeaa2e167cbe>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_3
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/9b80ee86-38ea-4233-8f7b-406ebef9db15>
   PrefabRemaps:
     []
@@ -16386,6 +16796,21 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 5ce85c93-e187-4e71-8aaf-0528f205f58b
+  Components:
+    []
+- !<SceneObject/9c30f58a-01b3-4000-821f-50e91f9c6a39>
+  PrefabRemaps:
+    []
+  Name: Btn_ResetPose
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<SceneObject/9c3a7929-faa9-4369-a85c-c75a6ab4eee7>
@@ -16620,6 +17045,21 @@
     - !<own> 23861703-e5d4-4885-be1b-c3358c1877a4
   Components:
     []
+- !<SceneObject/9e474073-fe3f-49a9-a753-7bcd06360cc3>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/9e70c0c1-ba3d-4c4f-afc8-94bd6c6613c6>
   PrefabRemaps:
     []
@@ -16850,6 +17290,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/a04705de-5b41-4c1a-a2aa-f439db637b06>
+  PrefabRemaps:
+    []
+  Name: Btn_Motion_0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/a06413e0-9aa4-42ce-aba3-9104d486568a>
   PrefabRemaps:
     []
@@ -16905,6 +17360,22 @@
     []
   Components:
     - !<own> bf05fda8-9cbf-4979-ad49-80cac3ff3aa8
+- !<ScriptComponent/a0f81d74-0d3e-4122-ac38-3bb5f43d6542>
+  PrefabRemaps:
+    []
+  Name: ArticulationController
+  Enabled: true
+  ScriptAsset: !<reference> b2df804c-e4f5-4515-8536-d3ca54146ab9
+  ScriptInputsDefault:
+    verbose: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      verbose: true
+  ScriptTypes:
+    "":
+      {}
 - !<RenderMeshVisual/a0f88855-8019-451b-9723-f658f8bba517>
   PrefabRemaps:
     []
@@ -19039,6 +19510,9 @@
       btnFemale: !<reference.SceneObject> 41f58c85-256d-44aa-8325-cbc84f2d0d72
       btnReset: !<reference.SceneObject> 20e61aaf-f42f-4f0b-9f3b-db9e3d8f0f5f
       btnRegions: !<reference.SceneObject> 0d171c61-68ba-4ca4-80d7-c967219ccf68
+      btnBones: !<reference.SceneObject> 2b071f96-d391-4211-aa22-6f639108ee5a
+      rowPose: !<reference.SceneObject> f3b045f2-a657-49bd-9add-a2f86433c0bf
+      btnResetPose: !<reference.SceneObject> 9c30f58a-01b3-4000-821f-50e91f9c6a39
   ScriptTypes:
     "":
       {}
@@ -20416,6 +20890,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/beba1bc4-49d4-4a92-afce-5d6b3ef31ab4>
+  PrefabRemaps:
+    []
+  Name: Card_MotionLabel
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/bee233f1-4394-4860-93be-d3c4a21ffcb6>
   PrefabRemaps:
     []
@@ -20692,6 +21181,25 @@
     - !<own> 62781c46-74e7-471c-8112-0b5cc4512c2e
   Components:
     []
+- !<SceneObject/c0fb1dfc-1fe4-4f99-be13-303189e3470c>
+  PrefabRemaps:
+    []
+  Name: Parts_Content
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.300000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6339e783-6afe-4b8b-b9c4-e7dd01f37555
+    - !<own> cb4ba287-ace6-4e43-97d9-9b762d9cd073
+    - !<own> c30f3889-93b3-4708-929e-932018c18e12
+    - !<own> 78f0ae8f-bb87-457b-8ed9-fe6e02222f3f
+    - !<own> 4ff3d9d5-147d-4e3b-ab0e-bd01e9f91c58
+  Components:
+    []
 - !<RenderMeshVisual/c13e579c-ef42-423d-a0e9-a82aade7e3ec>
   PrefabRemaps:
     []
@@ -20727,6 +21235,21 @@
     []
   Components:
     - !<own> e126440a-e149-4b8d-9132-3dbf74704311
+- !<SceneObject/c18f0803-0494-4c74-bf11-6debd4f842dc>
+  PrefabRemaps:
+    []
+  Name: Btn_Motion_1
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/c1b4db16-14c5-4460-9664-08b41ec4ac77>
   PrefabRemaps:
     []
@@ -20858,6 +21381,23 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/c30f3889-93b3-4708-929e-932018c18e12>
+  PrefabRemaps:
+    []
+  Name: Parts_Row2
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 9b79c9f3-3969-4df7-b458-eeaa2e167cbe
+    - !<own> da6a4c25-79ee-410d-b679-ec48a49e5fea
+    - !<own> 781be1b1-f7e5-411c-a135-56778e198555
+  Components:
+    []
 - !<RenderMeshVisual/c31ad76c-d8a0-4692-9afe-2faefd004810>
   PrefabRemaps:
     []
@@ -21031,6 +21571,21 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> ccb916b2-9a4c-4175-95d5-89455ca68779
+  Components:
+    []
+- !<SceneObject/c50f2011-3411-44b4-9135-96b59acc6887>
+  PrefabRemaps:
+    []
+  Name: Card_NavLabel
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<RenderMeshVisual/c51f9778-a0c6-437d-83ef-a453d1ec7e9c>
@@ -21207,6 +21762,21 @@
     []
   Components:
     - !<own> d495f2b2-e7ed-4acb-ac06-51ca578930be
+- !<SceneObject/c655954a-eb8e-4d52-aa1f-b4596e03dbd2>
+  PrefabRemaps:
+    []
+  Name: Btn_MotionStepForward
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/c66b6846-b255-4a2f-a6cc-875d7ee8990e>
   PrefabRemaps:
     []
@@ -21732,6 +22302,23 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/cb4ba287-ace6-4e43-97d9-9b762d9cd073>
+  PrefabRemaps:
+    []
+  Name: Parts_Row1
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 9e474073-fe3f-49a9-a753-7bcd06360cc3
+    - !<own> e3c4c480-9f1c-44ce-94f8-49313a0bed73
+    - !<own> dd7408ea-f953-4723-bd09-66f30d912448
+  Components:
+    []
 - !<RenderMeshVisual/cb4c28fc-c323-45f2-b0ff-373f09086163>
   PrefabRemaps:
     []
@@ -21865,6 +22452,22 @@
     - !<own> e196d118-fae0-476e-a834-249566562e14
     - !<own> 54c6b5ec-0565-49b0-93ae-c3b743ada532
     - !<own> 3710af6a-72fc-4e32-b20c-7bf9477fbd17
+  Components:
+    []
+- !<SceneObject/cc79a012-f830-4332-af79-d485d91c385a>
+  PrefabRemaps:
+    []
+  Name: PartsPanel
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -30.000000, y: -30.000000, z: -95.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5654cd47-16ed-48f6-b02e-686c3120fc88
+    - !<own> c0fb1dfc-1fe4-4f99-be13-303189e3470c
   Components:
     []
 - !<SceneObject/ccb916b2-9a4c-4175-95d5-89455ca68779>
@@ -22412,6 +23015,7 @@
       dock: !<MappingBased.AssignableType_1> b4057da6-53e8-41ae-b973-73b7c021f4d4
       selection: !<MappingBased.AssignableType_2> 7cba7eca-458e-4ff6-8eef-cc72270ea558
       infoCard: !<MappingBased.AssignableType_3> 45a9ad8a-f306-4914-8006-528d97fdbac0
+      partsPanel: !<MappingBased.AssignableType_4> 4187db42-3d25-4962-9935-ad724fa51de2
       leaderLine: !<reference.SceneObject> dbfb0794-515f-420b-8c2b-eda1b110b667
       leaderMaterial: !<reference.Material> 8c9cb34c-b30b-4114-be0b-8c470246f79b
       regionsPanel: !<reference.SceneObject> 8870c026-ff76-499e-a269-0336ac974fc3
@@ -23396,6 +24000,21 @@
     - !<own> f74a6bbb-4fba-4d8b-9b4e-64dd1c3e9ac3
   Components:
     []
+- !<SceneObject/da6a4c25-79ee-410d-b679-ec48a49e5fea>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_4
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/da7e41cc-a6b9-4a6e-87a7-22bee53785f2>
   PrefabRemaps:
     []
@@ -23543,7 +24162,12 @@
     - !<own> b89dda26-7625-4ce6-96b3-55857a26ad4f
     - !<own> 6404870b-5206-4c6d-ad61-da5f456d7cbc
     - !<own> 76e15d7e-9aa7-4431-bd4f-c032d59fb037
-    - !<own> b7b5539c-a027-4c93-8e8f-6becf22d62ab
+    - !<own> 42da3451-ec00-4ca9-aa15-2902e42ffd90
+    - !<own> beba1bc4-49d4-4a92-afce-5d6b3ef31ab4
+    - !<own> 00c8adcd-299d-4936-bbe0-911a8e04605e
+    - !<own> 46fe9680-1409-46e5-a904-ff7de69d5bfb
+    - !<own> 2798b52e-3f88-47a0-91b4-4bb5ca173970
+    - !<own> 3b9f77c5-2cb5-44dc-9b41-72375659370b
   Components:
     []
 - !<RenderMeshVisual/db9942fd-7ee3-4152-8462-7649c250713a>
@@ -23596,6 +24220,21 @@
     []
   Components:
     - !<own> b04a4e98-5cb6-47fa-81d3-7dabd2aa9736
+- !<SceneObject/dbd9fc01-e31c-437a-b14e-d3e281f2ac43>
+  PrefabRemaps:
+    []
+  Name: Btn_PartsSelectAll
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/dbfb0794-515f-420b-8c2b-eda1b110b667>
   PrefabRemaps:
     []
@@ -23690,6 +24329,21 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> d4a9c5e3-fe96-4824-9b20-59f5ad39eabd
+  Components:
+    []
+- !<SceneObject/dd7408ea-f953-4723-bd09-66f30d912448>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_2
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<SceneObject/dd9444be-cb27-4cec-a030-019d033cc3f9>
@@ -24410,6 +25064,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/e3c4c480-9f1c-44ce-94f8-49313a0bed73>
+  PrefabRemaps:
+    []
+  Name: Btn_Part_1
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<RenderMeshVisual/e40d7b90-4ba0-4a54-b3d8-a7b18a37254e>
   PrefabRemaps:
     []
@@ -25288,6 +25957,7 @@
       dock: !<MappingBased.AssignableType_3> b4057da6-53e8-41ae-b973-73b7c021f4d4
       selection: !<MappingBased.AssignableType_4> 7cba7eca-458e-4ff6-8eef-cc72270ea558
       presenter: !<MappingBased.AssignableType_5> d0b90545-8f4f-45de-8a28-6a787ad5eccd
+      articulation: !<MappingBased.AssignableType_6> a0f81d74-0d3e-4122-ac38-3bb5f43d6542
       logSnapshots: true
   ScriptTypes:
     "":
@@ -25861,6 +26531,7 @@
     - !<own> f5fc8295-f730-474a-b031-ad2389be7e36
     - !<own> 596542f9-640c-4588-a395-937b02907db6
     - !<own> 247ad9ca-1929-4d98-ba6a-0c7b21468f77
+    - !<own> f3b045f2-a657-49bd-9add-a2f86433c0bf
   Components:
     []
 - !<SceneObject/ee8cb2c0-86eb-4fb7-9a73-7f3a652949bd>
@@ -26376,6 +27047,21 @@
     []
   Components:
     - !<own> 71429d3d-14cb-41f0-911c-87f420a47558
+- !<SceneObject/f3b045f2-a657-49bd-9add-a2f86433c0bf>
+  PrefabRemaps:
+    []
+  Name: Dock_RowPose
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 9c30f58a-01b3-4000-821f-50e91f9c6a39
+  Components:
+    []
 - !<SceneObject/f3b907f0-9565-49c9-9e36-18d24d5b6a45>
   PrefabRemaps:
     []
@@ -27006,6 +27692,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/f9caa031-9503-46a9-9189-635d3d86361a>
+  PrefabRemaps:
+    []
+  Name: Btn_PartsPrev
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/f9d6344b-6711-4b70-b9a1-cb382930e3f8>
   PrefabRemaps:
     []
