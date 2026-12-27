@@ -7179,7 +7179,6 @@
   Enabled: true
   ScriptAsset: !<reference> 8e9b1da4-40e9-4f1c-8cd3-822d39ca3679
   ScriptInputsDefault:
-    distanceCm: true
     fallbackDelaySec: true
     autoConfirmFallbackInEditor: true
     maxFloorTiltDeg: true
@@ -7193,7 +7192,7 @@
       reticleRoot: !<reference.SceneObject> dac0bec2-3267-4663-8bf6-584c2f61bc83
       reticleMaterial: !<reference.Material> 8c9cb34c-b30b-4114-be0b-8c470246f79b
       hintText: !<reference.Text> e126440a-e149-4b8d-9132-3dbf74704311
-      distanceCm: !<float> 240.000000
+      distanceCm: !<float> 290.000000
       fallbackDelaySec: !<float> 3.000000
       autoConfirmFallbackInEditor: true
       previewFloorYcm: !<float> -175.000000

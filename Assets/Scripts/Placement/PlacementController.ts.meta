@@ -69,7 +69,7 @@
     - '// @input SceneObject reticleRoot {"hint":"PlacementGuide root: carries the floor reticle mesh"}'
     - '// @input Asset.Material reticleMaterial {"hint":"Unlit material for the reticle (light color; additive display)"}'
     - "// @input Component.Text hintText {\"hint\":\"Optional 'Pinch to place' hint text\"}"
-    - '// @input float distanceCm = 240 {"hint":"Default placement distance in front of the user (cm)"}'
+    - '// @input float distanceCm = 290 {"hint":"Default placement distance in front of the user (cm)"}'
     - '// @input float fallbackDelaySec = 3 {"hint":"Seconds without a gaze floor hit before the deterministic fallback is used"}'
     - '// @input bool autoConfirmFallbackInEditor = true {"hint":"Editor only: auto-confirm at the fallback after fallbackDelaySec without manual placement"}'
     - '// @input float previewFloorYcm = -175 {"hint":"Editor: approximate Interactive Preview floor height in Lens world space (cm)"}'

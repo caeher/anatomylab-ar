@@ -190,7 +190,7 @@ function deriveState(c: ExperienceContext): ExperienceState {
 5. Gira el anclaje **solo en Y** para que el frente (+Z) mire al usuario. Una vez colocado, no lo sigue.
 6. La escala del anclaje es `(1, 1, 1)` y ningún módulo la modifica.
 
-**Respaldo determinista.** Si no hay un impacto válido durante 3 s, la guía se sitúa a 240 cm delante de la cámara, sobre la altura de suelo conocida del entorno. Pinch confirma igual. Preview y LEAF siempre pueden terminar la colocación. En gafas, el respaldo muestra "Look at the floor to place" y no supone una altura de suelo sin avisar.
+**Respaldo determinista.** Si no hay un impacto válido durante 3 s, la guía se sitúa a 290 cm delante de la cámara (ambos esqueletos caben de cabeza a pies en el campo visual de SPECS), sobre la altura de suelo conocida del entorno. Pinch confirma igual. Preview y LEAF siempre pueden terminar la colocación. En gafas, el respaldo muestra "Look at the floor to place" y no supone una altura de suelo sin avisar.
 
 World Query usa profundidad a unos 5 Hz [Oficial]: la guía debe suavizarse. Tras confirmar, el esqueleto no se mueve.
 

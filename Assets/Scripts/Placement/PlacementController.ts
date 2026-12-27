@@ -77,7 +77,7 @@ export class PlacementController extends BaseScriptComponent {
 
   @input
   @hint("Default placement distance in front of the user (cm)")
-  distanceCm: number = 240
+  distanceCm: number = 290
 
   @input
   @hint("Seconds without a gaze floor hit before the deterministic fallback is used")
