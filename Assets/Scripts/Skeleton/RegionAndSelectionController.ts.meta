@@ -29,6 +29,7 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
+    batchDrawing: false
     debugColliders: false
     dimMaterial: false
     femaleRoot: false
@@ -49,6 +50,7 @@
       normalMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       dimMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       selectedMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      batchDrawing: true
       debugColliders: false
   ScriptTypes:
     -
@@ -59,4 +61,5 @@
     - '// @input Asset.Material normalMaterial {"hint":"Mat_Lens_Normal: unlit vertex color x 0.85"}'
     - '// @input Asset.Material dimMaterial {"hint":"Mat_Lens_Dim: unlit vertex color x 0.22 (opaque)"}'
     - '// @input Asset.Material selectedMaterial {"hint":"Mat_Lens_Selected: unlit vertex color x cyan (0.55, 0.95, 1.0)"}'
+    - "// @input bool batchDrawing = true {\"hint\":\"Merge each segment's units into shared draw batches (architecture §8.11)\"}"
     - '// @input bool debugColliders {"hint":"Draw collider boxes (debug)"}'

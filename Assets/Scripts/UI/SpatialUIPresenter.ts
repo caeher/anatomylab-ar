@@ -45,7 +45,7 @@ const LEADER_THICKNESS = 0.25
  *  - Regions panel: 9 region buttons + Isolate / Show All / Done. Opens from the dock's `Regions`
  *    and temporarily replaces the dock in the same spot (never two panels at once).
  *    Region buttons apply the default `dim` filter and keep the panel open so `Isolate` can follow;
- *    `Isolate` hides non-members and returns to the dock; `Show All` restores all 40 groups.
+ *    `Isolate` hides non-members and returns to the dock; `Show All` restores all 273 units.
  *  - Exactly one info card (0 or 1 visible), next to the selected bone on the skeleton the user
  *    picked, facing the camera, with a thin leader line to the catalog anchor. Never stacked:
  *    a new selection replaces the content.

@@ -95,7 +95,11 @@ export class AppBootstrap extends BaseScriptComponent {
             dockVisible: s.dockVisible,
             anchorScale: s.anchorScale,
             heightsCm: s.heightsCm,
-            floorYcm: s.floorYcm
+            floorYcm: s.floorYcm,
+            indexedUnits: s.indexedUnits,
+            indexedPivots: s.indexedPivots,
+            missingUnitIds: s.missingUnitIds.length,
+            activeDrawBatches: s.activeDrawBatches
           })
       )
     })
@@ -176,7 +180,11 @@ export class AppBootstrap extends BaseScriptComponent {
       regionsPanelOpen: presenter ? presenter.isRegionsPanelOpen() : false,
       dockVisible: this.dock ? this.dock.isVisible() : false,
       placementSource: placement?.getLastPlacement()?.source ?? null,
-      measuredFloorY: placement ? placement.getMeasuredFloorY() : null
+      measuredFloorY: placement ? placement.getMeasuredFloorY() : null,
+      indexedUnits: selection ? selection.getIndexedNodeCount() : {male: 0, female: 0},
+      indexedPivots: selection ? selection.getIndexedPivotCount() : {male: 0, female: 0},
+      missingUnitIds: selection ? selection.getMissingUnitIds() : [],
+      activeDrawBatches: selection ? selection.getActiveDrawCalls() : {male: 0, female: 0}
     }
   }
 }

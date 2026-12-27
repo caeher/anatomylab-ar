@@ -73,6 +73,14 @@ export interface ExperienceSnapshot {
   placementSource: PlacementSource | null
   /** World Query floor height (world Y, cm); null until measured. */
   measuredFloorY: number | null
+  /** v2 coverage (§8.13): `grp_*` units indexed per skeleton (273 each). */
+  indexedUnits: {male: number; female: number}
+  /** `pivot_*` nodes indexed per skeleton (137 each). */
+  indexedPivots: {male: number; female: number}
+  /** Catalog unit IDs missing on either skeleton (empty = full coverage). */
+  missingUnitIds: string[]
+  /** Skeleton draw calls right now (merged batches + per-unit draws), per skeleton (§8.11). */
+  activeDrawBatches: {male: number; female: number}
 }
 
 /**

@@ -3,6 +3,7 @@ import {LeafSingleHandInteractor} from "Leaf.lspkg/Interactors/interactor/handIn
 import {LeafHandInteractor} from "Leaf.lspkg/Interactors/interactor/LeafTwoHandInteractor"
 import {expect} from "Leaf.lspkg/Utils/common/Expect"
 import {findSceneObjectByName, sleep, waitUntil} from "Leaf.lspkg/Utils/common/Utils"
+import {AnatomyCatalogService} from "../../Data/AnatomyCatalogService"
 import {SexKey} from "../../Data/AnatomyCatalogTypes"
 import {AnatomyLabTestApi, getAnatomyLabTestApi, GroupTarget, TestSnapshot} from "../TestHooks"
 
@@ -14,7 +15,10 @@ const PLACEMENT_SOURCES = ["floor_click", "world_query", "fallback", "fallback_a
 const STATE_TIMEOUT_MS = 3000
 
 export const PELVIS_REGION_ID = "region_06_pelvis"
-export const TOTAL_GROUPS = 40
+/** v2: 273 selectable units per skeleton (architecture §8.1). */
+export const TOTAL_GROUPS = AnatomyCatalogService.getUnitCount()
+/** Pickable with no filter: every unit except the 19 `list` units (§8.3, active filter B2). */
+export const TOTAL_PICKABLE = TOTAL_GROUPS - AnatomyCatalogService.getUnitIdsByAccess("list").length
 export const MALE_ROOT = "Skeleton_Male_Root"
 export const FEMALE_ROOT = "Skeleton_Female_Root"
 /** SkeletonManager places the wrappers at x = ∓37.5 cm in Side-by-Side. */
@@ -170,7 +174,7 @@ export class AnatomyLabTestDriver {
     expect(s.mode, `${from}: mode`).toBe("side_by_side")
     expect(s.activeRoots, `${from}: activeRoots`).toEqual([MALE_ROOT, FEMALE_ROOT])
     expect(s.activeGroupCount, `${from}: all groups shown`).toBe(TOTAL_GROUPS)
-    expect(s.pickableGroupCount, `${from}: all groups pickable`).toBe(TOTAL_GROUPS)
+    expect(s.pickableGroupCount, `${from}: all non-list units pickable`).toBe(TOTAL_PICKABLE)
     expect(s.visibleCardCount, `${from}: no card`).toBe(0)
     expect(s.highlightedNodes.length, `${from}: no highlight`).toBe(0)
   }

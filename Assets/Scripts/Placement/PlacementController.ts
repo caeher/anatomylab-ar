@@ -7,6 +7,8 @@ const DEG2RAD = Math.PI / 180
 const RAD2DEG = 180 / Math.PI
 /** A gaze floor hit older than this no longer counts as "currently looking at the floor". */
 const HIT_FRESH_SEC = 0.6
+/** Longest frame counted toward the PLACING fallback delay (start-up hitches are not counted in full). */
+const MAX_COUNTED_FRAME_SEC = 0.5
 const RAY_LENGTH_CM = 1000
 /** Floor points accepted from a gaze/pointer ray (horizontal distance from the user). */
 const MIN_PICK_DIST_CM = 60
@@ -114,7 +116,12 @@ export class PlacementController extends BaseScriptComponent {
   private lastDebugLogTime: Record<RayKind, number> = {gaze: -1, low: -1}
 
   private placing = false
-  private placingStartTime = 0
+  /**
+   * Seconds spent in PLACING, accumulated from frame deltas clamped to MAX_COUNTED_FRAME_SEC so a
+   * start-up hitch (v2: ~0.6-2 s to index 546 units and build draw batches) does not eat into the
+   * fallback delay that users and LEAF rely on.
+   */
+  private placingElapsed = 0
   private reticlePos: vec3 | null = null
   private reticleVisible = false
   private lastPlacement: PlacementPose | null = null
@@ -195,7 +202,7 @@ export class PlacementController extends BaseScriptComponent {
 
   private beginPlacing(): void {
     this.placing = true
-    this.placingStartTime = getTime()
+    this.placingElapsed = 0
     this.reticlePos = null
     this.gazeHitPos = null
     this.gazeHitTime = -1
@@ -222,7 +229,8 @@ export class PlacementController extends BaseScriptComponent {
     const camT = this.camera.getTransform()
     const camPos = camT.getWorldPosition()
     const look = camT.getWorldRotation().multiplyVec3(new vec3(0, 0, -1))
-    const elapsed = now - this.placingStartTime
+    this.placingElapsed += Math.min(getDeltaTime(), MAX_COUNTED_FRAME_SEC)
+    const elapsed = this.placingElapsed
 
     // 1) Real surfaces via World Query (async): gaze ray + low probe.
     this.requestHits(camPos, look)

@@ -29,9 +29,9 @@ export interface TestSnapshot {
   cardTitle: string | null
   /** Spanish card subtitle ("Coxal izquierdo"), null when no card is visible. */
   cardSubtitle: string | null
-  /** Groups enabled in the hierarchy on any active skeleton (40 = everything shown). */
+  /** Units enabled in the hierarchy on any active skeleton (273 = everything shown). */
   activeGroupCount: number
-  /** Groups both shown and pickable on any active skeleton. */
+  /** Units both shown and pickable on any active skeleton (`list` units only while isolated). */
   pickableGroupCount: number
 
   // ---- Diagnostics (read-only detail behind the counts above) ----
@@ -53,6 +53,16 @@ export interface TestSnapshot {
   placementSource: PlacementSource | null
   /** World Query floor height (world Y, cm); null until measured. */
   measuredFloorY: number | null
+
+  // ---- §8.13 v2 coverage / B2 performance (read-only) ----
+  /** `grp_*` units indexed per skeleton; 273 = catalog. */
+  indexedUnits: {male: number; female: number}
+  /** `pivot_*` nodes indexed per skeleton; 137 = catalog. */
+  indexedPivots: {male: number; female: number}
+  /** Catalog unit IDs missing on either skeleton (empty = full coverage). */
+  missingUnitIds: string[]
+  /** Skeleton draw calls right now (merged batches + per-unit draws), per skeleton. */
+  activeDrawBatches: {male: number; female: number}
 }
 
 /** Where to aim a real pinch at one group on one skeleton. */
@@ -115,7 +125,7 @@ export function getAnatomyLabTestApi(): AnatomyLabTestApi | undefined {
   return hooksGlobal[TEST_HOOKS_GLOBAL]
 }
 
-const API_VERSION = "m4"
+const API_VERSION = "v2-1"
 
 const copy3 = (v: Vec3Tuple): Vec3Tuple => [v[0], v[1], v[2]]
 
@@ -180,7 +190,11 @@ export class TestHooks {
       anchorWorldPosition: copy3(s.anchorWorldPosition),
       anchorYawDeg: s.anchorYawDeg,
       placementSource: s.placementSource,
-      measuredFloorY: s.measuredFloorY
+      measuredFloorY: s.measuredFloorY,
+      indexedUnits: {...s.indexedUnits},
+      indexedPivots: {...s.indexedPivots},
+      missingUnitIds: s.missingUnitIds.slice(),
+      activeDrawBatches: {...s.activeDrawBatches}
     })
   }
 }
