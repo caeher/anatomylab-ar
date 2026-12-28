@@ -271,13 +271,28 @@ export class ArticulationController extends BaseScriptComponent {
     this.applyBatching(ctx)
   }
 
+  private rate = 1
+  private span = 1
+
+  setPlayback(rate: number, span: number): void {
+    this.rate = rate
+    this.span = span
+    if (this.playing) this.startPlay()
+  }
+
+  // Narrow around rest. Include the current pose on the first leg to avoid a jump.
+  private low = 0
+  private high = 0
+
   private startPlay(): void {
     const id = this.activeMovementId
     const m = id ? this.byId.get(id) : null
     if (!m) return
     this.step = null
     const v = this.getValue(m.movementId)
-    this.phase = cyclePhaseFor(v, m.min, m.max, v < m.max)
+    this.low = Math.min(v, m.min * this.span)
+    this.high = Math.max(v, m.max * this.span)
+    this.phase = cyclePhaseFor(v, this.low, this.high, v < this.high)
     if (this.verbose) print(`[Articulation] play ${m.movementId} from ${v.toFixed(2)} (${m.min}..${m.max} ${m.unit}, ${m.defaultSpeed}/s)`)
   }
 
@@ -379,8 +394,16 @@ export class ArticulationController extends BaseScriptComponent {
     const m = id ? this.byId.get(id) : null
     if (!m) return
     if (this.blendIn(m.movementId, dt)) return
-    this.phase = advanceCycle(this.phase, dt, m.defaultSpeed, m.min, m.max)
-    this.setValue(m, cycleValue(this.phase, m.min, m.max))
+    const low = m.min * this.span
+    const high = m.max * this.span
+    const v = this.getValue(m.movementId)
+    if (v >= low && v <= high && (this.low !== low || this.high !== high)) {
+      this.phase = cyclePhaseFor(v, low, high, this.phase < 1)
+      this.low = low
+      this.high = high
+    }
+    this.phase = advanceCycle(this.phase, dt, m.defaultSpeed * this.rate, this.low, this.high)
+    this.setValue(m, cycleValue(this.phase, this.low, this.high))
   }
 
   private updateStep(dt: number): void {

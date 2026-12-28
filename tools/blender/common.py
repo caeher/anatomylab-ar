@@ -53,7 +53,7 @@ for name,parent,fit,m,f in J['pivots']:
         key=name.format(S=side)
         P[key]=dict(node=key,parent=parent and parent.format(S=side),
                     centerCm=dict(male=(mirror*m).tolist(),female=(mirror*f).tolist()))
-assert len(G)==273 and len(P)==137
+assert len(G)==271 and len(P)==137
 def load(p=B):
     assert sha(B)==H and bpy.app.version[:3]==(5,3,1)
     bpy.ops.wm.open_mainfile(filepath=str(p))
@@ -64,10 +64,12 @@ def inventory(O):
     out=[]
     for n,o in sorted(O.items()):
         ids=[g['id'] for g in G if re.fullmatch(g['src'],n)]
-        assert len(ids)==1,n
+        excluded=bool(re.fullmatch(r"(Malleus|Incus|Stapes)\.[lr]",n))
+        assert len(ids)==(0 if excluded else 1),n
         row=dict(source=n,nameEs=o.name,side=o.get('Lado'),sourceRegionPath=o['Región'],groupId=next(iter(ids),None))
+        if excluded: row["exclusionReason"]="ear_ossicle"
         out.append(row)
-    assert len(out)==320 and all(sum(r['groupId']==g['id'] for r in out)==g['meshes'] for g in G)
+    assert len(out)==320 and sum(r['groupId'] is not None for r in out)==314 and sum(r.get('exclusionReason')=='ear_ossicle' for r in out)==6 and all(sum(r['groupId']==g['id'] for r in out)==g['meshes'] for g in G)
     return out
 
 

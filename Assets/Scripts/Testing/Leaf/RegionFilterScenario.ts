@@ -3,7 +3,7 @@ import {expect} from "Leaf.lspkg/Utils/common/Expect"
 import {AnatomyLabTestDriver, PELVIS_REGION_ID, sorted} from "./AnatomyLabTestDriver"
 
 /**
- * §6.4 #4: Regions -> Pelvis -> Isolate -> only pelvis + alsoShownIn units; Show All restores all 273.
+ * §6.4 #4: Regions -> Pelvis -> Isolate -> only pelvis + alsoShownIn units; Show All restores all 271.
  * v2: the same Isolate / Show All round trip for every one of the 9 regions.
  */
 @component

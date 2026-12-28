@@ -67,7 +67,7 @@ export interface MotionInfo {
  * Typed, local-only lookup over the generated catalog (docs/architecture.md §2.9, §8.10).
  * No network, no JSON loading at runtime. Static class: safe to use from any module.
  *
- * Vocabulary: a *unit* is one selectable `grp_*` bone/group with a scene node (273); a *set* is a
+ * Vocabulary: a *unit* is one selectable `grp_*` bone/group with a scene node (271); a *set* is a
  * `set_*` shortcut list of units without a node (27). The v1 "group" methods operate on units and
  * keep their names so existing scripts compile; selection IDs may be either kind.
  */
@@ -157,7 +157,7 @@ export class AnatomyCatalogService {
 
   // ---- Units (v1 "groups") -------------------------------------------------
 
-  /** All 273 selectable units, in catalog order. */
+  /** All 271 selectable units, in catalog order. */
   static getGroups(): AnatomyGroup[] {
     return ANATOMY_CATALOG.groups.slice()
   }

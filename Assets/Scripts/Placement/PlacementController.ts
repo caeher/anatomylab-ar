@@ -118,7 +118,7 @@ export class PlacementController extends BaseScriptComponent {
   private placing = false
   /**
    * Seconds spent in PLACING, accumulated from frame deltas clamped to MAX_COUNTED_FRAME_SEC so a
-   * start-up hitch (v2: ~0.6-2 s to index 546 units and build draw batches) does not eat into the
+   * start-up hitch (v2: ~0.6-2 s to index 542 units and build draw batches) does not eat into the
    * fallback delay that users and LEAF rely on.
    */
   private placingElapsed = 0

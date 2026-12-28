@@ -1,6 +1,6 @@
 # Arquitectura: explorador de esqueletos humanos 1:1 para SPECS
 
-Learn AR with SPECS, Round 3. Documento del 26 de diciembre de 2026. **Versión 2:** cobertura de las 320 mallas y movimiento articular, en la **sección 8**, que manda donde difiera.
+Learn AR with SPECS, Round 3. Documento del 26 de diciembre de 2026. **Versión 2:** cobertura de 314 de las 320 mallas de origen y movimiento articular, en la **sección 8**, que manda donde difiera.
 Nombre provisional de la Lens: **AnatomyLab AR**. El nombre final lo decide Cristian en `plan-lens`.
 
 **Quién usa qué**
@@ -50,7 +50,7 @@ Nombre provisional de la Lens: **AnatomyLab AR**. El nombre final lo decide Cris
 | **P0** | Colocación en el suelo a escala 1:1 bloqueada |
 | **P0** | Modos `Male`, `Female` y `Side-by-Side` |
 | **P0** | Filtro por las 9 regiones: atenuar, aislar y restaurar |
-| **P0** | Selección de **todos** los huesos (273 unidades, 320 mallas) y de conjuntos; resaltado y selección vinculada (8.1 a 8.3) |
+| **P0** | Selección de los huesos incluidos (271 unidades, 314 mallas) y de conjuntos; resaltado y selección vinculada (8.1 a 8.3) |
 | **P0** | Movimiento articular sincronizado, con Play/Pause, paso y `Reset Pose` (8.4 a 8.11) |
 | **P0** | Una tarjeta EN/ES por selección, y `Reset` |
 | **P0** | Flujo completo con ratón y teclado en Preview; pruebas LEAF |
@@ -641,7 +641,7 @@ El modelo original ya contiene solapamientos. No se exige corregirlos, solo no e
 
 ### 4.4 Grupos, jerarquía y presupuesto
 
-> **[Sustituido v2]** en 4.4: 40 grupos, 291 mallas asignadas, 29 excluidas, nodos `region_*` y presupuesto de 46 100. Vigente: 273 unidades, 320 mallas, 137 pivotes y 47 128 triángulos (8.1, 8.2, 8.5 y 8.9). Lo que sigue describe los GLB que existen hoy.
+> **[Sustituido v2]** en 4.4: 40 grupos, 291 mallas asignadas, 29 excluidas, nodos `region_*` y presupuesto de 46 100. Vigente: 271 unidades, 314 mallas, 137 pivotes y 46 984 triángulos previstos (8.1, 8.2, 8.5 y 8.9). Lo que sigue describe los GLB que existen hoy.
 
 #### 4.4.1 Jerarquía (v1)
 
@@ -727,7 +727,7 @@ Skeleton_Male_Root                 (Empty; en el otro GLB, Skeleton_Female_Root)
 - `(Incus|Stapes|Malleus)\.[lr]`: 6. Son invisibles a esta escala y su licencia podría incluir CC BY-NC-SA.
 - `Nucleus pulposus .+`: 23. Son internos.
 
-Control de la v1: 291 mallas asignadas a **exactamente un** grupo + 29 excluidas = 320. Control de la v2: **320 asignadas + 0 excluidas**.
+Control de la v1: 291 mallas asignadas a **exactamente un** grupo + 29 excluidas = 320. Control de la v2: **314 asignadas + 6 excluidas**.
 
 **Decisión sobre el sacro.** En el `.blend`, sacro y cóccix pertenecen a la región 02. En AR forman parte de `region_06_pelvis`, porque la comparación pélvica no se entiende sin ellos. `also` los muestra también al filtrar la columna. En el maestro y en el inventario conservan su región original.
 
@@ -756,7 +756,7 @@ Control de la v1: 291 mallas asignadas a **exactamente un** grupo + 29 excluidas
 
 ### 4.5 Optimización AR
 
-v2: el método se mantiene, pero cada **unidad** es una malla, se asignan 320 mallas y el cráneo se reparte entre 13 huesos exteriores y 8 internos (8.9).
+v2: el método se mantiene, pero cada **unidad** es una malla, se asignan 314 mallas y el cráneo se reparte entre 13 huesos exteriores y 8 internos (8.9).
 
 **La reducción se hace una sola vez, en el masculino.** El femenino se obtiene por transferencia. Así ambos comparten topología, recuento y uniones.
 
@@ -829,7 +829,7 @@ bpy.ops.export_scene.gltf(
 | `glb_nodes` | 1 raíz, 9 regiones y 40 grupos; nombres y padres exactos; sin nodos extra. **[Sustituido v2]** por `glb_nodes_v2` |
 | `glb_identity` | Todos los nodos sin transformación, o con identidad. **[Sustituido v2]** por `pivot_sum` |
 | `glb_attributes` | `POSITION`, `NORMAL` y `COLOR_0` en todas las primitivas |
-| `glb_materials` | ≤ 3 materiales; 0 imágenes; 42 primitivas (v2: **273**) |
+| `glb_materials` | ≤ 3 materiales; 0 imágenes; 42 primitivas (v2: **271**) |
 | `glb_extensions` | `extensionsRequired` ausente o vacío |
 | `glb_axes` | Altura en +Y; esternón con Z > columna; nodos `_L` con X media > 0 |
 | `glb_bounds` | Altura y suelo dentro de tolerancia en los `min` y `max` de `POSITION` |
@@ -877,7 +877,7 @@ Los renders usan cámara ortográfica, masculino a la izquierda, fondo gris oscu
 | `common.py` | Rutas, S, medidas de 4.3.4, lectura de grupos | — |
 | `ar_groups.json` | Copia exacta de 4.4.2 (v2: de 8.2) | — |
 | `joints.json`, `kinematics.py` | v2: pivotes, movimientos y cinemática (8.8 y 8.9) | — |
-| `00_preflight.py` | Hash, 320 mallas, cobertura 291 + 29 (v2: 320 + 0), línea base | Fuente |
+| `00_preflight.py` | Hash, 320 mallas, cobertura 291 + 29 (v2: 314 + 6), línea base | Fuente |
 | `01_scale_reference.py` | Cubo y regla | — |
 | `02_build_female_master.py` | Maestro femenino y sus medidas | 00 |
 | `03_build_ar.py --sex male` | Reducción, color y GLB masculino; guarda la correspondencia | 00 |
@@ -1051,7 +1051,7 @@ Valores numéricos ilustrativos; los reales los calcula `04_build_catalog.py`.
 
 ### 5.4 Contenido de grupos
 
-v2: esta tabla define los nombres de los 27 conjuntos `set_*` y se conserva porque `catalog.py` la lee. Los textos de las 273 unidades están en 8.2.
+v2: esta tabla define los nombres de los 27 conjuntos `set_*` y se conserva porque `catalog.py` la lee. Los textos de las 271 unidades están en 8.2.
 
 En los grupos con lado, añadir ` · Left` o ` · Right` en inglés, e `izquierdo/a` o `derecho/a` con la concordancia correcta en español (en plural, `izquierdas` o `derechas`).
 
@@ -1123,7 +1123,7 @@ URL: `https://github.com/LluisV/Z-Anatomy/tree/PC-Version/Resources/Models/FBX`,
 | `cat_counts` | 2 esqueletos, 9 regiones, 40 grupos y 320 registros de inventario. **[Sustituido v2]** por `cat_counts_v2` |
 | `cat_unique` | `groupId` y `source` únicos |
 | `cat_nodes` | Cada `nodeName` existe en ambos GLB, y viceversa |
-| `cat_partition` | 291 registros con grupo y 29 con `exclusionReason`. **[Sustituido v2]**: 320 con grupo |
+| `cat_partition` | 291 registros con grupo y 29 con `exclusionReason`. **[Sustituido v2]**: 314 con grupo y 6 excluidas |
 | `cat_verbatim` | `source`, `side` y `sourceRegionPath` idénticos a los del `.blend` |
 | `cat_text` | EN y ES no vacíos; longitudes dentro del límite; UTF-8 sin BOM |
 | `cat_anchors` | Cada ancla a ≤ 5 mm de la superficie de su grupo |
@@ -1191,7 +1191,7 @@ Trabajar un hito cada vez, probar en Preview y hacer un commit antes de seguir.
 | **2. Colocación** | `PlacementController`, máquina de estados y respaldo | Clic en el suelo coloca y fija; sin impacto, funciona el respaldo; escala siempre 1 |
 | **3. Modos** | `SkeletonManager` y dock | Los tres modos correctos, sin solapes; lo oculto no se renderiza ni responde |
 | **4. Regiones y tarjeta** | Catálogo, filtro, selección y `InfoCard` | Las 9 regiones y los 40 grupos responden; una tarjeta como máximo |
-| **4b. Contrato v2** | Bloques B1 a B4 de 8.15 | 273 unidades alcanzables y 32 articulaciones en movimiento en ambos cuerpos |
+| **4b. Contrato v2** | Bloques B1 a B4 de 8.15 | 271 unidades alcanzables y 32 articulaciones en movimiento en ambos cuerpos |
 | **5. LEAF** | Criterios de 6.4 y 8.13 | Todos pasan dos veces seguidas desde un inicio limpio |
 | **6. Entrega** | Sección 6.5 | Lista completa |
 
@@ -1208,7 +1208,7 @@ Si `COLOR_0` no llega al material en el hito 1, resolverlo ahí: revisar el nodo
 | 5 | **Selección vinculada.** Clic en `grp_pelvis_hip_L` del femenino | `INSPECTING`; 2 nodos resaltados con ese ID; `visibleCardCount` = 1; título "Hip Bone · Left" |
 | 6 | **Reset.** Desde `INSPECTING` y desde `REGION_FILTER` | `PLACING`; sin región, selección ni tarjeta; se puede repetir la prueba 1 |
 
-**La v2 añade las pruebas 7 a 16** (8.13): cobertura 273 de 273, movimiento dentro del rango, arrastre de descendientes, sincronía entre cuerpos y `Reset Pose`.
+**La v2 añade las pruebas 7 a 16** (8.13): cobertura 271 de 271, movimiento dentro del rango, arrastre de descendientes, sincronía entre cuerpos y `Reset Pose`.
 
 En Side-by-Side, `Skeleton_Female_Root` queda a la derecha del usuario; el clic de la prueba 5 debe apuntar a ese nodo.
 
@@ -1286,7 +1286,7 @@ Al redactar este documento no se pudo consultar la web. Lo marcado [Oficial] pro
 2. Colocación a 2.9 m (antes 2.4 m) y plano inicial del video a 3.0 m.
 3. La Lens arranca en Side-by-Side.
 4. La pelvis masculina se conserva sin cambios.
-5. v2: los dientes se seleccionan en 8 grupos y los huesecillos en 2; el resto, hueso a hueso.
+5. v2: los dientes se seleccionan en 8 grupos; los seis huesecillos del oído quedan excluidos por procedencia incierta.
 6. v2: el tórax se mueve en bloque; por eso la rotación del tronco se limita a 17°.
 
 ---
@@ -1309,35 +1309,36 @@ Esta sección **manda** sobre las anteriores cuando difieran. Los números v1 se
 
 | Tema | v1 (sustituido) | **v2 (vigente)** |
 |---|---|---|
-| Unidades seleccionables por esqueleto | 40 grupos | **273 unidades** + 27 conjuntos |
-| Mallas de origen cubiertas | 291 + 29 excluidas | **320 de 320; 0 excluidas** |
+| Unidades seleccionables por esqueleto | 40 grupos | **271 unidades** + 27 conjuntos |
+| Mallas de origen cubiertas | 291 + 29 excluidas | **314 de 320; 6 excluidas** |
 | Padres de las mallas en el GLB | 9 nodos `region_*` | **137 nodos `pivot_*`**; la región vive solo en el catálogo |
-| Nodos por GLB | 50 | **411** (1 raíz + 137 pivotes + 273 mallas) |
-| Primitivas por GLB | 42 | **273**, una por unidad |
-| Triángulos por esqueleto | 46 100 previstos, 46 520 reales | **47 128** previstos, **48 000** como máximo |
-| Side-by-Side | 92 200 / 96 000 | **94 256** previstos, **96 000** como máximo, siempre < 100 000 |
+| Nodos por GLB | 50 | **409** (1 raíz + 137 pivotes + 271 mallas) |
+| Primitivas por GLB | 42 | **271**, una por unidad |
+| Triángulos por esqueleto | 46 100 previstos, 46 520 reales | **46 984** previstos, **48 000** como máximo |
+| Side-by-Side | 92 200 / 96 000 | **93 968** previstos, **96 000** como máximo, siempre < 100 000 |
 | Lado mínimo del collider | 6 cm | **1.2 cm**, ajustado al hueso, más lista y botones |
 | Movimiento | Fuera de alcance | **32 articulaciones, 49 movimientos** y 2 macros de mano |
 | Esquema del catálogo | `1.0` | **`2.0`** |
 
 **Conflicto con el brief.** `devpost/design-brief.md` todavía dice "40-group selection" y deja fuera "joint simulation, rigging, skinning, or animated bones". La sección 2.2 da prioridad al brief, así que **Cristian debe actualizarlo antes de construir la v2**. Aquí no hay rig, skinning ni simulación física: son objetos vacíos que giran.
 
-### 8.1 Cobertura: 320 mallas en 273 unidades
+> **Actualización de licencia:** los GLB de entrega tienen 47 186 triángulos cada uno (94 372 entre ambos), 271 nodos de malla y 137 pivotes. Se preservan los datos geométricos del resto de las unidades. Verificar en Lens Studio Preview antes de entregar.
 
-**Regla.** Cada malla de origen pertenece a **exactamente una** unidad `grp_*`. Una unidad es un hueso siempre que la malla sea un hueso distinto. Solo se agrupa en cuatro casos:
+### 8.1 Cobertura: 314 de 320 mallas en 271 unidades
+
+**Regla.** Cada malla incluida pertenece a **exactamente una** unidad `grp_*`. Una unidad es un hueso siempre que la malla sea un hueso distinto. Solo se agrupa en los siguientes tres casos:
 
 | Caso | Mallas → unidades | Motivo |
 |---|---|---|
 | Dientes | 28 → 8 | No son huesos y cada corona mide alrededor de 1 cm. Se dividen por arcada, lado y función: anteriores (incisivos y canino) y posteriores (premolares y molares) |
-| Huesecillos del oído | 6 → 2 | Miden milímetros y funcionan como una cadena. Una unidad por lado |
 | Discos | 46 → 23 | El núcleo pulposo está dentro de su disco: no se ve ni se puede señalar por separado |
 | Sesamoideos del pie | 2 → 2 | El modelo ya une los dos huesos de cada pie en una malla |
 
-Las otras 238 mallas tienen unidad propia. Total: 8 + 2 + 23 + 2 + 238 = **273**.
+Las otras 238 mallas tienen unidad propia. Total: 8 + 23 + 2 + 238 = **271**.
 
 | Región | Mallas | Unidades | Contenido |
 |---|---:|---:|---|
-| `region_01_head_neck` | 57 | 33 | 21 huesos del cráneo y la cara, mandíbula, hioides, 8 grupos de dientes, 2 de huesecillos |
+| `region_01_head_neck` | 51 | 31 | 21 huesos del cráneo y la cara, mandíbula, hioides, 8 grupos de dientes |
 | `region_02_spine` | 24 | 24 | C1 a L5, una a una |
 | `region_03_thorax` | 27 | 27 | 24 costillas, manubrio, cuerpo y xifoides |
 | `region_04_shoulder_arms` | 10 | 10 | Clavícula, escápula, húmero, radio y cúbito |
@@ -1346,9 +1347,9 @@ Las otras 238 mallas tienen unidad propia. Total: 8 + 2 + 23 + 2 + 238 = **273**
 | `region_07_thighs_legs` | 8 | 8 | Fémur, rótula, tibia y peroné |
 | `region_08_feet` | 54 | 54 | 7 tarsianos, 5 metatarsianos, sesamoideos y 14 falanges por pie |
 | `region_09_cartilage_joints` | 82 | 59 | 23 discos, 20 cartílagos costales, 6 piezas del hombro, 2 rodetes de cadera, 4 meniscos, 2 sínfisis, 2 discos de la mandíbula |
-| **Total por esqueleto** | **320** | **273** | 546 nodos seleccionables entre ambos |
+| **Total por esqueleto** | **314** | **271** | 542 nodos seleccionables entre ambos |
 
-La partición se comprobó contra `sourceInventory`: 320 de 320 mallas con una sola coincidencia, e ID y nombres EN/ES sin repetir **[Medido v2]**.
+La partición se comprobó contra `sourceInventory`: 314 mallas asignadas a una sola unidad y seis registros con `groupId: null` y `exclusionReason: "ear_ossicle"`. Los seis registros solo documentan exclusiones y no representan geometría distribuida.
 
 **Conjuntos (`set_*`).** Los grupos v1 con más de una pieza siguen disponibles como atajo: "Hand · Left" selecciona las 27 unidades de la mano.
 
@@ -1356,13 +1357,13 @@ La partición se comprobó contra `sourceInventory`: 320 de 320 mallas con una s
 - El ID es el de v1 cambiando `grp_` por `set_`. Reutilizan los textos de 5.4.
 - Los otros 13 grupos v1 ya eran un solo hueso y **conservan su ID** como unidad: hioides, clavículas, escápulas, húmeros, coxales, fémures y rótulas. 27 + 13 = 40.
 - `grp_skull_mandible` y `grp_pelvis_sacrum` cambian a `grp_skull_mandible_bone` y `grp_pelvis_sacrum_bone`: un ID v1 no puede cambiar de contenido.
-- Un conjunto **no cuenta** como cobertura. La cobertura se mide con las 273 unidades.
+- Un conjunto **no cuenta** como cobertura. La cobertura se mide con las 271 unidades.
 
-**Riesgo de licencia de los huesecillos.** La investigación (sección 5.5) recomendó excluirlos porque Z-Anatomy cita un modelo de oído interno CC BY-NC-SA y no se pudo confirmar su origen. La cobertura 320/320 los incluye. **Cristian debe resolverlo antes del envío.** Si no se confirma el origen, hay que retirar las 2 unidades y declarar 314/320; no se debe ocultar.
+**Licencia de los huesecillos.** Se excluyen las seis mallas (martillo, yunque y estribo de ambos lados) de los GLB y de la escena distribuida debido a procedencia no confirmada: Z-Anatomy cita un modelo de oído interno CC BY-NC-SA. Se declara cobertura de 314/320. Esta exclusión no determina la procedencia exacta de las mallas ni constituye una revisión jurídica integral.
 
 ### 8.2 Lista exacta: `ar_groups.json` v2
 
-Fuente de verdad de las unidades. Se copia tal cual a `scripts\blender\ar_groups.json`. Son 83 familias que se expanden a 273 unidades.
+Fuente de verdad de las unidades. Se copia tal cual a `scripts\blender\ar_groups.json`. Son 82 familias que se expanden a 271 unidades.
 
 - `gen` presente → se generan `L` y `R`. `{S}` = `L`/`R`, `{s}` = `l`/`r`, `{lado}` = izquierdo, izquierda, izquierdos o izquierdas según `gen` (`o`, `a`, `os`, `as`), y sus formas de derecho. Al nombre EN se añade ` · Left` o ` · Right`. Sin `gen`, la unidad es `midline`.
 - `each` → una unidad por elemento; sus claves sustituyen a `{clave}` en todos los campos.
@@ -1394,7 +1395,6 @@ Fuente de verdad de las unidades. Se copia tal cual a `scripts\blender\ar_groups
   {"id":"grp_teeth_lower_back_{S}","r":1,"src":"Lower (first|second) (premolar|molar tooth)\\.{s}","meshes":4,"tris":145,"set":"set_skull_mandible","pivot":"pivot_tmj","access":"near","en":"Lower Back Teeth","es":"Premolares y molares inferiores {lado}","den":"Two premolars and two molars, for grinding food.","des":"Dos premolares y dos molares, para triturar los alimentos.","gen":"os"},
   {"id":"grp_skull_mandible_bone","r":1,"src":"Mandible","meshes":1,"tris":1300,"set":"set_skull_mandible","pivot":"pivot_tmj","access":"direct","en":"Mandible","es":"Mandíbula","den":"The lower jaw, the skull's main movable bone.","des":"El principal hueso móvil del cráneo.","note":["Tends to be narrower and less angular in females.","Tiende a ser más estrecha y menos angulosa en mujeres."]},
   {"id":"grp_neck_hyoid","r":1,"src":"Hyoid bone","meshes":1,"tris":100,"set":null,"pivot":"pivot_spine_C3_C4","access":"near","en":"Hyoid Bone","es":"Hioides","den":"Anchors the tongue without touching another bone.","des":"Ancla la lengua sin articularse con otro hueso."},
-  {"id":"grp_ear_ossicles_{S}","r":1,"src":"(Malleus|Incus|Stapes)\\.{s}","meshes":3,"tris":72,"set":null,"pivot":"pivot_spine_C0_C1","access":"list","en":"Ear Ossicles","es":"Huesecillos del oído {lado}","den":"Malleus, incus and stapes: they carry sound to the inner ear.","des":"Martillo, yunque y estribo: llevan el sonido al oído interno.","gen":"os"},
   {"id":"grp_spine_C1","r":2,"src":"Atlas \\(C1\\)","meshes":1,"tris":200,"set":"set_spine_cervical","pivot":"pivot_spine_C1_C2","access":"near","en":"Atlas (C1)","es":"Atlas (C1)","den":"Ring-shaped first vertebra; carries the skull.","des":"Primera vértebra, en forma de anillo; sostiene el cráneo."},
   {"id":"grp_spine_C2","r":2,"src":"Axis \\(C2\\)","meshes":1,"tris":200,"set":"set_spine_cervical","pivot":"pivot_spine_C2_C3","access":"near","en":"Axis (C2)","es":"Axis (C2)","den":"Its peg lets the atlas and the head turn.","des":"Su diente permite girar el atlas y la cabeza."},
   {"id":"grp_spine_C{k}","r":2,"src":"Vertebra C{k}","meshes":1,"tris":200,"set":"set_spine_cervical","pivot":"pivot_spine_C{k}_{below}","access":"near","en":"Vertebra C{k}","es":"Vértebra C{k}","den":"Neck vertebra: small and mobile.","des":"Vértebra del cuello: pequeña y móvil.","each":[{"k":3,"below":"C4"},{"k":4,"below":"C5"},{"k":5,"below":"C6"},{"k":6,"below":"C7"},{"k":7,"below":"T1"}]},
@@ -1469,7 +1469,7 @@ A 110 cm el objetivo cómodo mínimo es de 4 cm [Oficial] y un carpiano mide uno
 | Camino | Cómo | Para |
 |---|---|---|
 | 1. Pinch directo | Apuntar al hueso | `direct` (49) desde lejos; `near` (205) de cerca o con la región activa |
-| 2. Lista `Bones` | `Regions` → región → `Bones` → conjunto → hueso | **Las 273**, incluidas las `list` (19), que están ocultas o son diminutas |
+| 2. Lista `Bones` | `Regions` → región → `Bones` → conjunto → hueso | **Las 271**, incluidas las `list` (17), que están ocultas o son diminutas |
 | 3. Vecinos en la tarjeta | `◀` y `▶` | Recorrer un conjunto en el orden del catálogo |
 
 **Panel `Bones` (`PartsPanel`)**
@@ -1478,7 +1478,7 @@ A 110 cm el objetivo cómodo mínimo es de 4 cm [Oficial] y un carpiano mide uno
 - Rejilla de 3 × 3 botones de 11.4 × 4.6 cm, con `Back`, `◀ página ▶` y el título de la región.
 - Primer nivel: los conjuntos de la región y las unidades sin conjunto. Segundo nivel: `Select all` y las unidades del conjunto.
 - Aparecen las unidades propias de la región y las de `alsoShownInRegionIds`.
-- Los botones se reutilizan entre páginas; no se crean 273.
+- Los botones se reutilizan entre páginas; no se crean 271.
 
 **Selección de unidad o conjunto.** `selectedGroupId` admite un ID `grp_*` o `set_*`. La tarjeta de una unidad ofrece `Whole group` si pertenece a un conjunto. En Side-by-Side el resaltado cian aparece en los mismos ID de ambos esqueletos.
 
@@ -1487,7 +1487,6 @@ A 110 cm el objetivo cómodo mínimo es de 4 cm [Oficial] y un carpiano mide uno
 | Seleccionada | Se ocultan |
 |---|---|
 | `grp_skull_ethmoid`, `grp_skull_vomer`, `grp_skull_lacrimal_*`, `grp_skull_concha_*`, `grp_skull_palatine_*` | Frontal, nasales, maxilares, cigomáticos y dientes superiores |
-| `grp_ear_ossicles_L` / `_R` | Temporal del mismo lado |
 | `grp_joint_tmj_disc_*` | Cigomático del mismo lado |
 | Las demás `list` | Nada: se ven al acercarse |
 
@@ -1498,7 +1497,7 @@ A 110 cm el objetivo cómodo mínimo es de 4 cm [Oficial] y un carpiano mide uno
 - Solo están activos los de las unidades visibles y dentro del filtro. Los de unidades `list` se activan solo si su región está aislada.
 - **Desempate.** Si el rayo cruza varias cajas a menos de 2 cm de profundidad, gana la unidad cuyo centro esté más cerca del rayo en ángulo, no la primera caja. Es una función pura, `resolvePick()`, que se puede probar sin escena.
 
-**Filtro por región.** La regla de 2.7 no cambia y ahora evalúa 273 unidades. `isolate` desactiva nodos `grp_*`, **nunca** nodos `pivot_*`: si se apagara un pivote desaparecería toda la extremidad.
+**Filtro por región.** La regla de 2.7 no cambia y ahora evalúa 271 unidades. `isolate` desactiva nodos `grp_*`, **nunca** nodos `pivot_*`: si se apagara un pivote desaparecería toda la extremidad.
 
 ### 8.4 Marco, signos y pose de reposo
 
@@ -1543,7 +1542,7 @@ Skeleton_<Sex>_Root
 │            │                                  ├── pivot_thumb_cmc → mcp → ip
 │            │                                  └── pivot_finger_<2..5>_mcp → pip → dip
 │            └── pivot_spine_C7_T1 → C6_C7 → … → C1_C2 → C0_C1
-│                      └── [C0_C1 = cabeza: cráneo, cara, dientes superiores, huesecillos]
+│                      └── [C0_C1 = cabeza: cráneo, cara, dientes superiores]
 │                           └── pivot_tmj_glide (discos) → pivot_tmj (mandíbula, dientes inferiores)
 │            (pivot_rib_11 cuelga de T11_T12;  pivot_rib_12, de T12_L1;  el hioides, de C3_C4)
 └── pivot_hip_<S>                              fémur
@@ -1812,7 +1811,7 @@ Archivo nuevo: `scripts\blender\joints.json`. Se copia tal cual. `{S}` se expand
 
 | Región | Unidades | Previsto | Máximo |
 |---|---:|---:|---:|
-| `region_01_head_neck` | 33 | 10 284 | 10 800 |
+| `region_01_head_neck` | 31 | 10 140 | 10 800 |
 | `region_02_spine` | 24 | 6 000 | 6 300 |
 | `region_03_thorax` | 27 | 4 996 | 5 250 |
 | `region_04_shoulder_arms` | 10 | 4 200 | 4 450 |
@@ -1821,16 +1820,16 @@ Archivo nuevo: `scripts\blender\joints.json`. Se copia tal cual. `{S}` se expand
 | `region_07_thighs_legs` | 8 | 3 300 | 3 500 |
 | `region_08_feet` | 54 | 2 892 | 3 050 |
 | `region_09_cartilage_joints` | 59 | 3 456 | 3 650 |
-| **Total por esqueleto** | **273** | **47 128** | **48 000** |
+| **Total por esqueleto** | **271** | **46 984** | **48 000** |
 
-El total manda aunque cada región cumpla el suyo. En Side-by-Side quedan 5 744 triángulos previstos para interfaz y guía por debajo de 100 000. **Los pivotes no suman ninguno.**
+El total manda aunque cada región cumpla el suyo. En Side-by-Side quedan 6 032 triángulos previstos para interfaz y guía por debajo de 100 000. **Los pivotes no suman ninguno.**
 
 **Cambios en la reducción (4.5)**
 
 - Cada unidad es su propia malla. El mínimo sigue siendo 24 triángulos por malla de origen.
 - **Cráneo.** El remallado se hace solo con los 13 huesos visibles desde fuera: frontal, parietales, temporales, occipital, esfenoides, maxilares, cigomáticos y nasales. Cada triángulo se asigna al hueso más cercano, ahora entre 13 etiquetas en vez de 2. Los 8 internos (etmoides, vómer, palatinos, lagrimales y cornetes) se reducen aparte y completan las órbitas y la nariz.
-- Los núcleos pulposos y los huesecillos se reducen a 24 triángulos por malla. Los núcleos se unen a su disco.
-- `deviation_max` para huesecillos, lagrimales y cornetes: ≤ 1.0 mm. Con 2.5 mm perderían la forma.
+- Los núcleos pulposos se reducen a 24 triángulos por malla. Los núcleos se unen a su disco.
+- `deviation_max` para lagrimales y cornetes: ≤ 1.0 mm. Con 2.5 mm perderían la forma.
 - Un solo material por unidad: `Mat_Teeth` en `grp_teeth_*`, `Mat_Cartilage` en la región 09 y `Mat_Bone` en el resto.
 - El color se hornea en reposo. Una articulación movida conserva la sombra del reposo; se acepta.
 
@@ -1861,7 +1860,7 @@ type MotionRole = "moving" | "fixed";
 type AccessClass = "direct" | "near" | "list";
 type MotionType = "rotation" | "translation" | "composite";
 
-interface AnatomyGroup {                 // 273; cada uno con nodo en ambos GLB
+interface AnatomyGroup {                 // 271; cada uno con nodo en ambos GLB
   // ...campos de 5.1. collidersCm: 1 a 4 cajas, lado mínimo 1.2 cm
   setId: string | null;
   access: AccessClass;
@@ -1922,15 +1921,15 @@ interface AnatomyCatalog {               // schemaVersion: "2.0"
 }
 ```
 
-- El movimiento está **normalizado**: varias unidades comparten articulación y repetir los datos 273 veces permitiría contradicciones. `AnatomyCatalogService.getMotions(groupId)` devuelve articulación EN/ES, tipo, ejes, mínimo, máximo, valor inicial, velocidad, pivotes y unidades arrastradas.
+- El movimiento está **normalizado**: varias unidades comparten articulación y repetir los datos 271 veces permitiría contradicciones. `AnatomyCatalogService.getMotions(groupId)` devuelve articulación EN/ES, tipo, ejes, mínimo, máximo, valor inicial, velocidad, pivotes y unidades arrastradas.
 - `jointId` sale del pivote: la articulación que lo acciona. **Cada pivote pertenece a una sola articulación** [Simulado v2], así que no hay ambigüedad.
-- `SourceMeshRecord.groupId` ya no puede ser `null` y desaparece `exclusionReason`.
+- `SourceMeshRecord.groupId` es `null` y `exclusionReason` es `ear_ossicle` solo para los seis registros excluidos.
 
 **Qué movimiento muestra cada unidad**
 
 | Unidades | N.º | Articulación |
 |---|---:|---|
-| Cráneo, cara, dientes superiores, huesecillos, C1–C7, sus discos e hioides | 41 | Cuello |
+| Cráneo, cara, dientes superiores, C1–C7, sus discos e hioides | 39 | Cuello |
 | Mandíbula, dientes inferiores y discos de la mandíbula | 7 | Mandíbula |
 | T1–L5 y sus discos | 34 | Tronco |
 | Costillas, cartílagos costales y esternón | 47 | Caja torácica |
@@ -1942,7 +1941,7 @@ interface AnatomyCatalog {               // schemaVersion: "2.0"
 | Tibia, peroné, rótula y meniscos | 5 por lado | Rodilla |
 | Astrágalo / resto del tarso, metatarso y sesamoideos | 1 / 12 por lado | Tobillo / retropié |
 | Falanges del pie | 14 por lado | Dedos del pie |
-| **Con movimiento** | **265** | |
+| **Con movimiento** | **263** | |
 | Coxales, sacro, cóccix, rodetes acetabulares, disco interpúbico y sínfisis sacrococcígea | **8** | **Ninguna** |
 
 Las 8 fijas llevan `fixedNote`: "Fixed here: this joint moves very little." / "Fija en este modelo: esta unión se mueve muy poco."
@@ -2023,13 +2022,13 @@ type AppCommand = /* ...los de 2.4 */
 
 | Módulo | Cambio |
 |---|---|
-| `RegionAndSelectionController` | 273 unidades; conjuntos; `COLLIDER_MIN_CM` = 1.2; `resolvePick()`; `reveal`. `getAnchorWorld()` usa hoy la raíz: debe usar un ancla hija del hueso, para que siga al movimiento |
+| `RegionAndSelectionController` | 271 unidades; conjuntos; `COLLIDER_MIN_CM` = 1.2; `resolvePick()`; `reveal`. `getAnchorWorld()` usa hoy la raíz: debe usar un ancla hija del hueso, para que siga al movimiento |
 | `SkeletonManager` | Mide altura y suelo **solo en reposo**. Un brazo levantado o un pie flexionado falsearían la medida |
 | `AnatomyCatalogService` | `getMotions`, `getSet`, `unitIdsOf(id)`, `neighbors(id)` |
 | `ControlDock`, `SpatialUIPresenter` | `Btn_ResetPose`, `PartsPanel` |
-| `tools/generate-catalog-ts.mjs` | Hoy exige 40 grupos y cajas ≥ 6 cm: pasa a 273 / 27 / 32 y 1.2 cm. Emite `sets`, `pivots`, `joints` y `movements` |
+| `tools/generate-catalog-ts.mjs` | Hoy exige 40 grupos y cajas ≥ 6 cm: pasa a 271 / 27 / 32 y 1.2 cm. Emite `sets`, `pivots`, `joints` y `movements` |
 
-**Draw calls: el riesgo técnico principal.** CLAD recomienda menos de 100. Hoy hay 84 en Side-by-Side; con una malla por unidad serían **546**.
+**Draw calls: el riesgo técnico principal.** CLAD recomienda menos de 100. Hoy hay 84 en Side-by-Side; con una malla por unidad serían **542**.
 
 `SkeletonBatcher` (nuevo) une al iniciar y dibuja por lotes. Los nodos `grp_*` siguen existiendo con sus colliders, pero su `RenderMeshVisual` queda desactivado mientras un lote los dibuja.
 
@@ -2055,9 +2054,9 @@ Se añade a `05_verify.py`; el resto de criterios sigue vigente con los números
 
 | ID | Criterio, en ambos sexos |
 |---|---|
-| `cov_320` | 320 de 320 mallas con una sola unidad; 0 excluidas; `meshes` exacto por unidad |
+| `cov_314` | 314 de 320 mallas con una sola unidad; seis huesecillos excluidos; `meshes` exacto por unidad |
 | `cov_geometry` | Cada malla de origen aporta ≥ 24 triángulos al GLB, salvo las 13 del cráneo exterior, que aportan ≥ 24 por unidad |
-| `glb_nodes_v2` | 1 raíz, 137 pivotes y 273 mallas; 0 `region_*`; padres exactos; mismos nombres en ambos GLB |
+| `glb_nodes_v2` | 1 raíz, 137 pivotes y 271 mallas; 0 `region_*`; padres exactos; mismos nombres en ambos GLB |
 | `glb_leaves` | Ningún `grp_*` tiene hijos; ningún `pivot_*` tiene malla |
 | `pivot_sum` | Rotación identidad y escala 1 en todos los nodos; suma de traslaciones de la raíz a cada malla ≤ 1e-6 m |
 | `rest_pose` | Caja de cada conjunto y de cada unidad con ID v1 a ≤ 2 mm de la v1, y `deviation_*` de 4.5 frente al maestro |
@@ -2066,12 +2065,12 @@ Se añade a `05_verify.py`; el resto de criterios sigue vigente con los números
 | `pivot_inside` | Centros `sphere_*` y `cylinder_*` dentro de la caja del hueso proximal ampliada 1 cm; cadera y hombro a ≤ 2 mm del centro de su cabeza |
 | `pivot_symmetry` | L y R en espejo a ≤ 1 mm |
 | `triangles_v2` | ≤ 48 000 por GLB y ≤ 96 000 entre ambos |
-| `mov_schema` | 32 articulaciones, 49 movimientos y 2 macros; `min ≤ 0 ≤ max`; cada pivote accionado por una sola articulación; 265 unidades con movimiento y 8 fijas |
+| `mov_schema` | 32 articulaciones, 49 movimientos y 2 macros; `min ≤ 0 ≤ max`; cada pivote accionado por una sola articulación; 263 unidades con movimiento y 8 fijas |
 | `mov_direction` | Al 50 % de `max`, el hueso distal se desplaza en el sentido de 8.4, en L y en R |
 | `mov_clearance` | En 5 poses por movimiento, la penetración entre vecinos no supera la de reposo en más de **3 mm**; hombro, **6 mm** |
 | `mov_floor` | Y mínima ≥ **−1.0 cm** en todas las poses |
 | `mov_gaps` | Rodilla: separación ≤ 3 mm sobre la de reposo. Respiración: cartílago–esternón ≤ 4 mm |
-| `cat_counts_v2` | 2 esqueletos, 9 regiones, 273 grupos, 27 conjuntos, 137 pivotes, 32 articulaciones, 51 movimientos y 320 registros |
+| `cat_counts_v2` | 2 esqueletos, 9 regiones, 271 grupos, 27 conjuntos, 137 pivotes, 32 articulaciones, 51 movimientos y 320 registros |
 | `cat_text_v2` | EN/ES no vacíos y ≤ 110 caracteres; `name` único; `fixedNote` en las 8 fijas |
 
 `mov_clearance` debe usar **paridad de rayos** para saber si un punto está dentro. El signo de la normal más cercana dio falsos positivos de hasta 22 mm en anillos finos como los rodetes, ya en reposo.
@@ -2089,7 +2088,7 @@ Se añade a `05_verify.py`; el resto de criterios sigue vigente con los números
 
 Si un movimiento no cumple, **reducir su `max` o `min`** y anotarlo en el informe. No aumentar la tolerancia.
 
-**Renders nuevos** en `renders\verification\`: `ar_units_exploded.png` (273 unidades con colores distintos), `ar_pivots.png` (esferas en los centros), `ar_pose_extremes_male.png` y `ar_pose_extremes_female.png`. Revisión `MANUAL`: `pose_plausibility`.
+**Renders nuevos** en `renders\verification\`: `ar_units_exploded.png` (271 unidades con colores distintos), `ar_pivots.png` (esferas en los centros), `ar_pose_extremes_male.png` y `ar_pose_extremes_female.png`. Revisión `MANUAL`: `pose_plausibility`.
 
 ### 8.13 LEAF
 
@@ -2097,8 +2096,8 @@ Las pruebas 1 a 6 siguen vigentes. La 5 no cambia: `grp_pelvis_hip_L` conserva s
 
 | # | Prueba | Aserción |
 |---|---|---|
-| 7 | **Cobertura.** Consultar el índice en Side-by-Side | `indexedUnits` = 273 y 273 = grupos del catálogo; diferencia de ID vacía en ambos sentidos |
-| 8 | **Todas alcanzables.** Recorrer `Regions` → `Bones` con pulsaciones reales, por todas las páginas | Cada una de las 273 abre su tarjeta, con 2 nodos resaltados. `reachedIds` = catálogo |
+| 7 | **Cobertura.** Consultar el índice en Side-by-Side | `indexedUnits` = 271 y 271 = grupos del catálogo; diferencia de ID vacía en ambos sentidos |
+| 8 | **Todas alcanzables.** Recorrer `Regions` → `Bones` con pulsaciones reales, por todas las páginas | Cada una de las 271 abre su tarjeta, con 2 nodos resaltados. `reachedIds` = catálogo |
 | 9 | **Pinch directo.** Las 49 `direct` a 110 cm y una muestra fija de 20 `near` a 60 cm | La unidad apuntada es la seleccionada |
 | 10 | **Movimiento.** Por cada una de las 32 articulaciones: seleccionar una unidad, `Play`, `Pause` | El pivote gira; el valor queda en `[min, max]`; los `movedGroupIds` muestreados se desplazan y un hueso ajeno no; ángulos iguales en ambos esqueletos (≤ 0.01°) |
 | 11 | **Paso y límite.** `+` repetido hasta el final | El valor crece `step` cada vez y se detiene en `max` |
@@ -2146,7 +2145,7 @@ En la descripción pública: "reference ranges", nunca "normal" ni "clinical".
 
 - [ ] Leer 4.0, 4.5–4.9 y toda la sección 8. SHA-256 del `.blend` igual antes y después
 - [ ] Reemplazar `ar_groups.json` (8.2) y crear `joints.json` (8.8), copiados de este documento
-- [ ] `common.py`: expansión → 273 unidades, 137 pivotes, 32 articulaciones, 49 movimientos y 2 macros
+- [ ] `common.py`: expansión → 271 unidades, 137 pivotes, 32 articulaciones, 49 movimientos y 2 macros
 - [ ] `kinematics.py`: centros, ejes y cinemática directa
 - [ ] `reduce_ar.py` y `03_build_ar.py`: una malla `grp_*` por unidad, cráneo de 13 + 8 huesos, transferencia al femenino
 - [ ] `binary.py`: nodos `pivot_*` con traslación; mallas con traslación inversa
@@ -2157,25 +2156,52 @@ En la descripción pública: "reference ranges", nunca "normal" ni "clinical".
 
 **B. Lens (Claude Code)**
 
-- [ ] **Antes de empezar:** Cristian actualiza `devpost/design-brief.md` y decide sobre los huesecillos
+- [ ] **Antes de empezar:** Actualizar `devpost/design-brief.md` y documentar los seis huesecillos excluidos
 - [ ] **B1. Cobertura.** Importar los GLB con Convert meters to centimeters y comprobar que Lens Studio conserva los 137 pivotes vacíos. `AnatomyCatalogTypes.ts`, `generate-catalog-ts.mjs`, `AnatomyCatalogGenerated.ts`, `AnatomyCatalogService.ts` y `RegionAndSelectionController.ts`. Alturas y pruebas 1 a 7
-- [ ] **B2. Rendimiento.** `Assets/Scripts/Skeleton/SkeletonBatcher.ts`. Medir la fluidez en Preview con 546 `Interactable` y ajustar antes de seguir
+- [ ] **B2. Rendimiento.** `Assets/Scripts/Skeleton/SkeletonBatcher.ts`. Medir la fluidez en Preview con 542 `Interactable` y ajustar antes de seguir
 - [ ] **B3. Alcance.** `Assets/Scripts/UI/PartsPanel.ts`, vecinos, conjuntos y `reveal`. Pruebas 8 y 9
 - [ ] **B4. Movimiento.** `Assets/Scripts/Skeleton/ArticulationController.ts` y `Assets/Scripts/Skeleton/PoseMath.ts` (funciones puras). `ExperienceTypes.ts`, `ExperienceStateMachine.ts`, `InfoCard.ts`, `ControlDock.ts`, `SpatialUIPresenter.ts` y `TestHooks.ts`. Pruebas 10 a 16
 - [ ] Las 16 pruebas pasan dos veces seguidas desde un inicio limpio
 
-**Si falta tiempo,** recortar en este orden y decirlo en la entrega: macros de mano → rotaciones de hombro y cadera → protrusión → abducción del pulgar. **No se recorta** la cobertura de 273 unidades ni un movimiento por articulación.
+**Si falta tiempo,** recortar en este orden y decirlo en la entrega: macros de mano → rotaciones de hombro y cadera → protrusión → abducción del pulgar. **No se recorta** la cobertura de 271 unidades ni un movimiento por articulación.
 
 ### 8.16 Riesgos y pendientes de la v2
 
 | Riesgo | Nivel | Respuesta |
 |---|---|---|
 | El brief contradice esta sección | **Alto** | Actualizarlo antes de B1 |
-| 546 draw calls si falla la agrupación | **Alto** | B2 temprano; plan B en 8.11 |
-| Licencia de los huesecillos | **Alto** | Confirmar origen o retirar y declarar 314/320 |
+| 542 draw calls si falla la agrupación | **Alto** | B2 temprano; plan B en 8.11 |
+| Licencia de los huesecillos | **Alto** | Excluidos del artefacto; declarar 314/320 y mantener registro de exclusión |
 | Se parece más a Hingra, que ya trata huesos y articulaciones | **Alto** | Mostrar el mismo movimiento **a la vez en ambos cuerpos** a escala real; es lo distintivo |
 | El alcance crece y el cierre es el 25 de enero | **Alto** | Orden de recorte de 8.15; revisar las metas de 6.6 |
 | Rangos sin confirmar en la fuente original | Medio | Contrastar 8.6 con una persona o publicación |
-| Coste de 546 `Interactable` y más de 546 colliders | Medio | Activar solo los del filtro; medir en B2 |
+| Coste de 542 `Interactable` y más de 542 colliders | Medio | Activar solo los del filtro; medir en B2 |
 | Lens Studio elimina o renombra nodos vacíos al importar | Medio | Primera comprobación de B1 |
 | Pinch en huesos pequeños con manos reales | Medio | La lista `Bones` es el camino garantizado. Sin gafas, queda sin comprobar |
+
+## 9. Aprendizaje local y verificación de la rama learning/elbow
+
+Esta ampliación conserva la escena y el punto de entrada de AppBootstrap. ControlDock crea dos filas UIKit, StudyButton0 a StudyButton5, bajo Dock_Content. UIPressGuard también se aplica aquí. SpatialUIPresenter conserva el recorrido, idioma y pregunta solo durante la sesión. Usa los comandos de ExperienceStateMachine, sin un segundo motor de poses. Reset y Move cancelan el recorrido y restauran la velocidad y la amplitud. El idioma se conserva. No se guardan resultados ni se usan servicios remotos.
+
+### Prueba en Lens Studio
+
+1. Abrir anatomylab-ar.esproj en Lens Studio 5.25+ con los paquetes del proyecto. Dejar terminar la importación, comprobar el compilador y abrir Preview con SPECS 27. Confirmar el suelo como en FloorPlacementScenario. Esperar al menos 0,8 s entre pulsaciones.
+2. En exploración libre, pellizcar un hueso o entrar por Bones. Probar una unidad pequeña de la mano. Focus aísla la selección, 2x amplía las unidades individuales alrededor del anclaje y Restore restaura la geometría. Los conjuntos omiten 2x. Comprobar ambos modelos, colisiones, cierre de tarjeta y Reset. El aumento es didáctico y altera temporalmente la escala local. Para comparar tamaños, volver a Restore. El material Dim es opaco. La progresión usa atenuación y ocultación, sin mezcla alfa.
+3. Pulsar ES y Guía sin filtro, o elegir Shoulders & Arms desde Regions. Verificar ambos esqueletos, húmero izquierdo, Sigue, radio, Sigue, cúbito. Comparar el movimiento del antebrazo con el húmero. El eje mediolateral (ML) y plano sagital son aproximaciones didácticas en posición de referencia. El ángulo mostrado incluye los 15° de reposo del catálogo. No constituye una medición clínica.
+4. Probar Play/Pause, pasos, Vel (1, 0,5 y 1,5) y Arco (100 o 50 %). La velocidad es el promedio programado por tramo, con aceleración y frenado suaves. El arco escala los límites respecto al reposo, de 0–150° a 7,5–82,5° para el codo. Una pose exterior vuelve gradualmente al intervalo. Los pasos manuales siguen usando el rango del catálogo. Probar Male, Female y Side-by-Side y verificar sincronía.
+5. Pulsar Prueba. La tarjeta se cierra. Elegir una opción incorrecta y comprobar que se puede reintentar. Responder Húmero, Radio, Cúbito y Sagital. 4/4 indica preguntas resueltas con reintentos. Libre vuelve a la exploración y Reset Pose permite recuperar el reposo. Repetir en EN. El selector traduce la guía, la evaluación y las descripciones. Los controles previos conservan sus nombres.
+6. Elegir otra región y Guide para recorrer sus unidades y descripciones en orden de catálogo. El último paso ofrece Elbow para pasar al caso del codo. Cambiar de selección manualmente sale del recorrido. Revisar la legibilidad con cada panel y al caminar. Hay una sola tarjeta con línea al anclaje. Al colocarla se reserva el ancho proyectado del dock. Comprobar especialmente bordes del campo visual y movimientos de cabeza, pues el cálculo no detecta oclusiones de la habitación.
+7. Ejecutar desde LEAF los escenarios de AnatomyLabScenarioIndex, especialmente BiomechanicalArticulationScenario (t8_articulation), que ahora pulsa los botones de guía, valida el movimiento y sale del cuestionario. Revisar errores, sincronía y presupuesto de dibujo en dispositivo. Para la entrega del hackathon, completar y documentar el trabajo con CLAD y MCP previsto en §2.1. Las pruebas offline no acreditan ese requisito.
+
+### Verificación offline desde la raíz
+
+Con Python 3 y Node 22 o posterior, instalar TypeScript fuera de Assets y ejecutar lo siguiente en Bash.
+
+```bash
+python3 tools/verify-delivery.py
+deps=$(mktemp -d)
+npm install --prefix "$deps" typescript@5.7.3
+NODE_PATH="$deps/node_modules" node tools/study-test.cjs
+```
+
+La prueba ejecuta los callbacks reales de ControlDock, el presentador, el reductor, el catálogo y el ciclo de movimiento. Sustituye las API de Lens, UIKit, la visualización de tarjetas y las transformaciones por dobles de prueba. No valida renderizado, seguimiento, tiempos de cuadro ni interacción física.

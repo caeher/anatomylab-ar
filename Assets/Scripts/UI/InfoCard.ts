@@ -27,7 +27,7 @@ const BADGE_H = 2.0
 const DESC_H = 3.8
 const NOTE_H = 3.8
 const MOTION_LABEL_H = 3.0
-const MOTION_SUB_H = 2.4
+const MOTION_SUB_H = 3.2
 /** Buttons >= 4.4 cm tall (§8.11). Three per row. */
 const BTN_H = 4.4
 const BTN_W = (CONTENT_W - 2 * BTN_GAP) / 3
@@ -183,7 +183,7 @@ export class InfoCard extends BaseScriptComponent {
 
     for (const n of rowNames) this.rows[n] = hosts.get(n) as SceneObject
     this.motionLabel = this.addText(this.rows["Card_MotionLabel"], MOTION_LABEL_H, 40, ACCENT_COLOR)
-    this.motionSub = this.addText(this.rows["Card_MotionSub"], MOTION_SUB_H, 34, SECONDARY_COLOR)
+    this.motionSub = this.addText(this.rows["Card_MotionSub"], MOTION_SUB_H, 26, SECONDARY_COLOR)
     for (const n of ["Card_NavRow", "Card_MotionSelectRow", "Card_MotionControlRow", "Card_ActionRow"]) this.buildRow(this.rows[n])
 
     // The authored Btn_CardClose moves into the action row (Reset Pose · Whole group · Close).

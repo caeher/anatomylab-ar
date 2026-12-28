@@ -30,8 +30,8 @@ for sex,height,tol in zip(sexes,[1.696,1.62],[.002,.005]):
     check('glb_size',path.stat().st_size<3000000,path.stat().st_size,3000000,unit='bytes')
     expected={k:v['parent'] or root for k,v in P.items()}
     expected.update({g['id']:g['pivot'] or root for g in G})
-    check('glb_nodes_v2',len(nodes)==411 and nodes[0]['name']==root and parents==expected and
-          d['scenes']==[dict(nodes=[0])] and sum(len(n.get('children',[])) for n in nodes)==410,len(nodes),411)
+    check('glb_nodes_v2',len(nodes)==409 and nodes[0]['name']==root and parents==expected and
+          d['scenes']==[dict(nodes=[0])] and sum(len(n.get('children',[])) for n in nodes)==408,len(nodes),409)
     check('glb_leaves',all(('mesh' in n)==n['name'].startswith('grp_') and
           ('mesh' not in n or (not n.get('children') and d['meshes'][n['mesh']]['name']==n['name']+'_mesh')) for n in nodes))
     centers={}
@@ -46,7 +46,7 @@ for sex,height,tol in zip(sexes,[1.696,1.62],[.002,.005]):
     check('pivot_symmetry',err<=.001,err,.001,unit='m')
     ps=[p for m in d['meshes'] for p in m['primitives']]
     check('glb_attributes',all(set(p['attributes'])=={'POSITION','NORMAL','COLOR_0'} for p in ps))
-    check('glb_materials',not d.get('images') and len(ps)==273 and sorted(m['name'] for m in d['materials'])==['Mat_Bone','Mat_Cartilage','Mat_Teeth'])
+    check('glb_materials',not d.get('images') and len(ps)==271 and sorted(m['name'] for m in d['materials'])==['Mat_Bone','Mat_Cartilage','Mat_Teeth'])
     for g in G:
         mesh_node=next(n for n in nodes if n['name']==g['id'])
         prims=d['meshes'][mesh_node['mesh']]['primitives']
@@ -93,17 +93,17 @@ check('same_topology',top['male']==top['female'])
 rows=cat['sourceInventory']
 groups=cat['groups']
 check('triangles_v2',tri['male']+tri['female']<=96000,tri['male']+tri['female'],96000)
-check('cat_counts_v2',cat['schemaVersion']=='2.0' and [len(cat[k]) for k in ('skeletons','regions','groups','sets','pivots','joints','movements','sourceInventory')]==[2,9,273,27,137,32,51,320])
+check('cat_counts_v2',cat['schemaVersion']=='2.0' and [len(cat[k]) for k in ('skeletons','regions','groups','sets','pivots','joints','movements','sourceInventory')]==[2,9,271,27,137,32,51,320])
 owners=[p for j in cat['joints'] for p in j['pivotNodes']]
 ms=cat['movements']
-check('mov_schema',sorted(owners)==sorted(P) and sum(bool(g['movementIds']) for g in groups)==265 and
+check('mov_schema',sorted(owners)==sorted(P) and sum(bool(g['movementIds']) for g in groups)==263 and
       sum(m['jointId'] is None for m in ms)==2 and len({m['movementId'] for m in ms})==51 and
       all(m['min']<=m['default']==0<=m['max'] and m['defaultSpeed']>0 for m in ms) and
       all((g['motionRole']=='moving' and g['movementIds'] and g['pivotNode'] and g['jointId']) or
           (g['motionRole']=='fixed' and not g['movementIds'] and g['fixedNote'] and not g['pivotNode']) for g in groups))
-check('cat_text_v2',all(len({g['name'][lang] for g in groups})==273 for lang in ['en','es']))
-check('cat_unique',len(set(g['groupId'] for g in groups))==273 and len(set(r['source'] for r in rows))==320)
-check('cov_320',sum(bool(x['groupId']) for x in rows)==320 and sum('exclusionReason' in x for x in rows)==0)
+check('cat_text_v2',all(len({g['name'][lang] for g in groups})==271 for lang in ['en','es']))
+check('cat_unique',len(set(g['groupId'] for g in groups))==271 and len(set(r['source'] for r in rows))==320)
+check('cov_314',sum(bool(x['groupId']) for x in rows)==314 and {x['source'] for x in rows if x.get('exclusionReason')=='ear_ossicle' and x['groupId'] is None}=={f'{bone}.{side}' for bone in ('Malleus','Incus','Stapes') for side in 'lr'} and sum('exclusionReason' in x for x in rows)==6)
 check('cat_verbatim',rows==inv)
 check('cat_text',not C.read_bytes().startswith(b'\xef\xbb\xbf') and all(0<len(row[key][lang])<=limit for row in groups+cat['regions'] for key,limit in [('name',110),('description',110),('summary',110),('dimorphismNote',120)] if key in row for lang in ['en','es']))
 check('catalog_schema',json.loads(json.dumps(catalog(inv,metrics),default=lambda x:x.tolist()))==cat)
@@ -124,7 +124,7 @@ outputs=[dict(path=p.relative_to(R).as_posix(),bytes=p.stat().st_size,sha256=sha
 ok=all(r['status']!='FAIL' for r in checks)
 dump(V/'verification_report.json',dict(schemaVersion='2.0',blenderVersion=bpy.app.version_string,sourceSha256=dict(before=before,after=after),overall='PASS' if ok else 'FAIL',manualReviewPending=manual,
     deviations=['Knee flexion holds ankle dorsiflexion at 10 deg to avoid toe penetration at intermediate angles.'],
-    coverage=dict(assigned=len(inv),excluded=sum(not r['groupId'] for r in inv),units=len(groups),pivots=len(P),joints=len(cat['joints']),movements=len(ms)),
+    coverage=dict(assigned=sum(bool(r['groupId']) for r in inv),excluded=sum(not r['groupId'] for r in inv),units=len(groups),pivots=len(P),joints=len(cat['joints']),movements=len(ms)),
     triangles=tri,checks=checks,outputs=outputs))
 if not ok:
     raise RuntimeError('Verification failed')

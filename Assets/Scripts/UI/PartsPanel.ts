@@ -46,8 +46,8 @@ interface Slot {
 }
 
 /**
- * `Bones` panel (docs/architecture.md §8.3, path 2): the guaranteed way to reach ALL 273 units,
- * including the 19 hidden / tiny `list` units (ear ossicles, conchae, sesamoids…).
+ * `Bones` panel (docs/architecture.md §8.3, path 2): the guaranteed way to reach ALL 271 units,
+ * including the 17 hidden / tiny `list` units (conchae, sesamoids…).
  *
  * - Replaces the dock in the same spot, like `Regions`: never two panels at once (the presenter
  *   swaps them).

@@ -111,7 +111,7 @@ for sex in sexes:
     expected={k:(p['parent'] or root,'EMPTY') for k,p in P.items()}
     expected.update({g['id']:(g['pivot'] or root,'MESH') for g in G})
     actual={k:(o.parent.name if o.parent else None,o.type) for k,o in objects.items() if k!=root}
-    check('roundtrip_nodes',sex,actual==expected and root in objects,len(objects),411)
+    check('roundtrip_nodes',sex,actual==expected and root in objects,len(objects),409)
     tris=sum(len(o.data.loop_triangles) for o in objects.values() if o.type=='MESH')
     want=next(s['triangles'] for s in cat['skeletons'] if s['sex']==sex)
     check('roundtrip_geometry',sex,tris==want,tris,want)

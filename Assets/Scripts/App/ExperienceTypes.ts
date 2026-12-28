@@ -102,7 +102,7 @@ export interface ExperienceSnapshot {
   placementSource: PlacementSource | null
   /** World Query floor height (world Y, cm); null until measured. */
   measuredFloorY: number | null
-  /** v2 coverage (§8.13): `grp_*` units indexed per skeleton (273 each). */
+  /** v2 coverage (§8.13): `grp_*` units indexed per skeleton (271 each). */
   indexedUnits: {male: number; female: number}
   /** `pivot_*` nodes indexed per skeleton (137 each). */
   indexedPivots: {male: number; female: number}

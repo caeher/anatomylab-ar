@@ -511,8 +511,6 @@
     Meshes/grp_disc_T7_T8_mesh: !<reference> 65acdbec-0afa-4fad-8efd-35b0cc9bcbd0
     Meshes/grp_disc_T8_T9_mesh: !<reference> 00fe1eae-c3de-40e8-94b7-4552595415f1
     Meshes/grp_disc_T9_T10_mesh: !<reference> ad19b6d5-6772-48e8-9850-14ec523761b0
-    Meshes/grp_ear_ossicles_L_mesh: !<reference> 812321e3-484c-443e-bec4-ad1a5f966587
-    Meshes/grp_ear_ossicles_R_mesh: !<reference> 968eec63-e60d-4d5c-aae9-4b78ad5c92e5
     Meshes/grp_foot_calcaneus_L_mesh: !<reference> 4336f166-734f-4833-b022-0f82304a1fc0
     Meshes/grp_foot_calcaneus_R_mesh: !<reference> b09396ed-bf39-433a-a0de-a30f5ee87094
     Meshes/grp_foot_cuboid_L_mesh: !<reference> cc7d1012-2c4c-4f58-90bb-cad2b68c1c01

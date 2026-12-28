@@ -25,7 +25,6 @@ def segment(g):
 def reveal(key):
     if re.match('grp_skull_(ethmoid|vomer|lacrimal|concha|palatine)',key):
         return [g['id'] for g in G if re.match('grp_(skull_(frontal|nasal|maxilla|zygomatic)|teeth_upper)',g['id'])]
-    if 'ossicles' in key: return ['grp_skull_temporal_'+key[-1]]
     if 'tmj_disc' in key: return ['grp_skull_zygomatic_'+key[-1]]
     return []
 

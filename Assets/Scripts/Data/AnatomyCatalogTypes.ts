@@ -47,7 +47,7 @@ export interface AnatomyRegion {
 }
 
 /**
- * One selectable unit (`grp_*`), 273 per skeleton, each with a node of the same name in both GLBs.
+ * One selectable unit (`grp_*`), 271 per skeleton, each with a node of the same name in both GLBs.
  * The interface keeps the v1 name `AnatomyGroup` so existing scripts compile unchanged.
  */
 export interface AnatomyGroup {
@@ -190,7 +190,7 @@ export interface AnatomyCatalogData {
   translationScale: {male: number; female: number}
   skeletons: SkeletonInfo[]
   regions: AnatomyRegion[]
-  /** The 273 selectable units (field name kept from schema 1.0). */
+  /** The 271 selectable units (field name kept from schema 1.0). */
   groups: AnatomyGroup[]
   sets: AnatomySet[]
   pivots: PivotRecord[]

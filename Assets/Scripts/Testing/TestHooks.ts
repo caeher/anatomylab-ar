@@ -40,7 +40,7 @@ export interface TestSnapshot {
   cardTitle: string | null
   /** Spanish card subtitle ("Coxal izquierdo"), null when no card is visible. */
   cardSubtitle: string | null
-  /** Units enabled in the hierarchy on any active skeleton (273 = everything shown). */
+  /** Units enabled in the hierarchy on any active skeleton (271 = everything shown). */
   activeGroupCount: number
   /** Units both shown and pickable on any active skeleton (`list` units only while isolated). */
   pickableGroupCount: number
@@ -66,7 +66,7 @@ export interface TestSnapshot {
   measuredFloorY: number | null
 
   // ---- §8.13 v2 coverage / B2 performance (read-only) ----
-  /** `grp_*` units indexed per skeleton; 273 = catalog. */
+  /** `grp_*` units indexed per skeleton; 271 = catalog. */
   indexedUnits: {male: number; female: number}
   /** `pivot_*` nodes indexed per skeleton; 137 = catalog. */
   indexedPivots: {male: number; female: number}

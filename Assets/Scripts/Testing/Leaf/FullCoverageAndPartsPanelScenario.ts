@@ -7,14 +7,14 @@ import {AnatomyLabTestDriver, FEMALE_ROOT, MALE_ROOT, sorted, TOTAL_GROUPS, TOTA
 const HEAD_NECK = "region_01_head_neck"
 const HANDS = "region_05_hands"
 const HAND_SET_L = "set_hand_L"
-/** `list` unit (not pinchable on the body): hidden inside the left temporal bone (§8.3 reveal). */
-const OSSICLES_L = "grp_ear_ossicles_L"
-const OSSICLES_R = "grp_ear_ossicles_R"
+/** Internal cranium unit that remains available after the license exclusion. */
+const CRANIUM = "set_skull_cranium"
+const ETHMOID = "grp_skull_ethmoid"
 /** Last unit of the 27-unit left hand set: on page 3 / 3 of the Bones list. */
 const D5_DISTAL_L = "grp_hand_d5_distal_L"
 
 /**
- * §8.13 #7 (coverage) + #8 (reachability, sampled): 273/273 units and 137/137 pivots indexed on
+ * §8.13 #7 (coverage) + #8 (reachability, sampled): 271/271 units and 137/137 pivots indexed on
  * both skeletons; the Bones list (Btn_Bones) reaches an internal `list` unit that triggers the
  * occlusion reveal and a tiny hand bone on a later page, each with a linked selection on both
  * skeletons and a single bilingual card; card neighbours (Btn_PrevUnit / Btn_NextUnit) and
@@ -28,8 +28,10 @@ export class FullCoverageAndPartsPanelScenario extends Scenario {
     let s = await t.waitForPlacement()
 
     // ---- #7 Coverage ---------------------------------------------------------------
-    expect(TOTAL_GROUPS, "catalog units").toBe(273)
+    expect(TOTAL_GROUPS, "catalog units").toBe(271)
     expect(TOTAL_PIVOTS, "catalog pivots").toBe(137)
+    expect(AnatomyCatalogService.getGroup("grp_ear_ossicles_L"), "excluded left ossicles").toBe(null)
+    expect(AnatomyCatalogService.getGroup("grp_ear_ossicles_R"), "excluded right ossicles").toBe(null)
     expect(s.indexedUnits, "indexedUnits male / female").toEqual({male: TOTAL_GROUPS, female: TOTAL_GROUPS})
     expect(s.missingUnitIds, "no catalog unit missing on either skeleton").toEqual([])
     expect(s.indexedPivots, "indexedPivots male / female").toEqual({male: TOTAL_PIVOTS, female: TOTAL_PIVOTS})
@@ -38,8 +40,8 @@ export class FullCoverageAndPartsPanelScenario extends Scenario {
     expect(s.activeGroupCount, "all units shown in Side-by-Side").toBe(TOTAL_GROUPS)
     expect(s.activeDrawBatches.male, "male skeleton batched (draw calls)").toBeGreaterThan(0)
     expect(s.activeDrawBatches.female, "female skeleton batched (draw calls)").toBeGreaterThan(0)
-    expect(s.activeDrawBatches.male, "male draw calls far below 273 units").toBeLessThan(TOTAL_GROUPS)
-    expect(s.activeDrawBatches.female, "female draw calls far below 273 units").toBeLessThan(TOTAL_GROUPS)
+    expect(s.activeDrawBatches.male, "male draw calls far below 271 units").toBeLessThan(TOTAL_GROUPS)
+    expect(s.activeDrawBatches.female, "female draw calls far below 271 units").toBeLessThan(TOTAL_GROUPS)
     t.log("COVERAGE", {
       indexedUnits: s.indexedUnits,
       indexedPivots: s.indexedPivots,
@@ -58,30 +60,31 @@ export class FullCoverageAndPartsPanelScenario extends Scenario {
     expect(s.dockVisible, "the Bones panel replaces the dock").toBe(false)
     expect(s.regionsPanelOpen, "never two panels at once").toBe(false)
 
-    // ---- Head & neck -> ear ossicles (internal `list` unit, occlusion reveal) --------
+    // ---- Head & neck -> cranium -> ethmoid (internal list unit) -------------------
     await t.openPartsItem(HEAD_NECK)
     s = await t.waitFor("head & neck level", (x) => x.partsPanel.level === "region" && x.partsPanel.regionId === HEAD_NECK)
-    t.log("HEAD_NECK", {title: s.partsPanel.title, items: s.partsPanel.items.map((i) => i.id)})
-    await t.openPartsItem(OSSICLES_L)
-    s = await t.waitFor("ossicles L selected", (x) => x.selectedGroupId === OSSICLES_L && x.visibleCardCount === 1)
-    this.expectLinkedSelection(s, OSSICLES_L)
-    expect(s.revealHiddenIds, "temporal bone hidden to reveal the ossicles").toEqual(AnatomyCatalogService.getRevealHides(OSSICLES_L))
-    expect(s.revealHiddenIds.length, "one occluder hidden").toBe(1)
+    await t.openPartsItem(CRANIUM)
+    s = await t.waitFor("cranium level", (x) => x.partsPanel.level === "set" && x.partsPanel.setId === CRANIUM)
+    await t.openPartsItem(ETHMOID)
+    s = await t.waitFor("ethmoid selected", (x) => x.selectedGroupId === ETHMOID && x.visibleCardCount === 1)
+    this.expectLinkedSelection(s, ETHMOID)
+    expect(s.revealHiddenIds, "occluders hidden to reveal the ethmoid").toEqual(AnatomyCatalogService.getRevealHides(ETHMOID))
+    expect(s.revealHiddenIds.length, "ethmoid occluders hidden").toBeGreaterThan(0)
     expect(s.partsPanel.open, "list stays open after picking").toBe(true)
     expect(s.card.navVisible, "card neighbour arrows").toBe(true)
-    const nOss = AnatomyCatalogService.neighbors(OSSICLES_L)
-    expect(s.card.nextUnitId, "card next = catalog neighbour").toBe(nOss.next)
-    expect(s.card.prevUnitId, "card prev = catalog neighbour").toBe(nOss.prev)
-    t.log("OSSICLES_L", {...t.summary(s), reveal: s.revealHiddenIds, prev: s.card.prevUnitId, next: s.card.nextUnitId})
-
+    const nEthmoid = AnatomyCatalogService.neighbors(ETHMOID)
+    expect(s.card.nextUnitId, "card next = catalog neighbour").toBe(nEthmoid.next)
+    expect(s.card.prevUnitId, "card prev = catalog neighbour").toBe(nEthmoid.prev)
+    t.log("ETHMOID", {...t.summary(s), reveal: s.revealHiddenIds, prev: s.card.prevUnitId, next: s.card.nextUnitId})
     await t.press("Btn_NextUnit")
-    s = await t.waitFor("next unit (ossicles R)", (x) => x.selectedGroupId === OSSICLES_R && x.visibleCardCount === 1)
-    expect(nOss.next, "catalog next of ossicles L").toBe(OSSICLES_R)
-    this.expectLinkedSelection(s, OSSICLES_R)
-    expect(s.revealHiddenIds, "reveal follows the selection").toEqual(AnatomyCatalogService.getRevealHides(OSSICLES_R))
+    s = await t.waitFor("next cranium unit", (x) => x.selectedGroupId === nEthmoid.next && x.visibleCardCount === 1)
+    this.expectLinkedSelection(s, nEthmoid.next as string)
+    expect(s.revealHiddenIds, "reveal follows the selection").toEqual(AnatomyCatalogService.getRevealHides(nEthmoid.next as string))
     await t.press("Btn_PrevUnit")
-    s = await t.waitFor("prev unit (ossicles L)", (x) => x.selectedGroupId === OSSICLES_L)
-    this.expectLinkedSelection(s, OSSICLES_L)
+    s = await t.waitFor("prev unit (ethmoid)", (x) => x.selectedGroupId === ETHMOID)
+    this.expectLinkedSelection(s, ETHMOID)
+    await t.press("Btn_PartsBack")
+    await t.waitFor("back to head & neck", (x) => x.partsPanel.level === "region")
 
     // ---- Hands -> left hand set -> page 3 -> little distal phalanx -------------------
     await t.press("Btn_PartsBack")

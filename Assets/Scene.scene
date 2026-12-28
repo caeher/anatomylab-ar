@@ -8563,26 +8563,6 @@
     []
   Components:
     - !<own> ca647aee-630c-4075-be60-0424081f6418
-- !<RenderMeshVisual/4c09df1d-99e7-4a13-bb33-06ef7194442d>
-  PrefabRemaps:
-    []
-  Name: grp_ear_ossicles_L_mesh
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
-  Mesh: !<reference> 61f9939e-0d89-44e5-96ef-b850db692889
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<SceneObject/4c195c04-c397-454e-bd08-3485f37d84fe>
   PrefabRemaps:
     []
@@ -8823,26 +8803,6 @@
     []
   Components:
     []
-- !<RenderMeshVisual/4ee18e36-c6d9-4a07-a6e9-9e82d847d22d>
-  PrefabRemaps:
-    []
-  Name: grp_ear_ossicles_L_mesh
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
-  Mesh: !<reference> 812321e3-484c-443e-bec4-ad1a5f966587
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<RenderMeshVisual/4ee8c186-60ab-4447-833f-a8bdb8ffcce1>
   PrefabRemaps:
     []
@@ -8898,21 +8858,6 @@
   BlendNormals: false
   BlendShapes:
     {}
-- !<SceneObject/4fa93306-6a79-47df-a2b1-6a0f76caa6c7>
-  PrefabRemaps:
-    []
-  Name: grp_ear_ossicles_L
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -0.000000, y: -1.509900, z: 0.023900}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 4ee18e36-c6d9-4a07-a6e9-9e82d847d22d
 - !<RenderMeshVisual/4faffe61-a33d-497b-ac4d-24bde6c1f34b>
   PrefabRemaps:
     []
@@ -10731,21 +10676,6 @@
     []
   Components:
     - !<own> 940f9c46-ac8d-4f60-9d60-0e6729d59c7b
-- !<SceneObject/5ec0a19d-f676-4d45-9b7d-776df40e8237>
-  PrefabRemaps:
-    []
-  Name: grp_ear_ossicles_R
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -0.000000, y: -1.580900, z: 0.025000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> f121811f-1223-494b-8fcd-de69f42d710e
 - !<RenderMeshVisual/5ee57fb7-665d-4251-a8d6-8cfaf8d04725>
   PrefabRemaps:
     []
@@ -14500,8 +14430,6 @@
     - !<own> a18f9095-31ac-4d3f-b522-15cdf2ca9850
     - !<own> eadaa90c-1773-4a01-ac5f-0d3dc8a9299b
     - !<own> 754b054a-416a-4f6c-87b1-846d636cabd0
-    - !<own> 4fa93306-6a79-47df-a2b1-6a0f76caa6c7
-    - !<own> 895922f1-fb53-41d1-9451-0a653224e194
   Components:
     []
 - !<SceneObject/82a4b4e8-283b-441c-8b94-9fdc50c958f2>
@@ -15176,21 +15104,6 @@
   BlendNormals: false
   BlendShapes:
     {}
-- !<SceneObject/895922f1-fb53-41d1-9451-0a653224e194>
-  PrefabRemaps:
-    []
-  Name: grp_ear_ossicles_R
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -0.000000, y: -1.509900, z: 0.023900}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> d30b73bb-dfb3-4fd1-a76b-b7a2c13a6953
 - !<SceneObject/8a09033e-037a-473a-a3b7-1934bff6de03>
   PrefabRemaps:
     []
@@ -19976,21 +19889,6 @@
     []
   Components:
     - !<own> 105185fc-b45d-45fe-abd7-65c0b769fdb7
-- !<SceneObject/b6fabaa0-577c-4898-9ea4-8daa2761f3c4>
-  PrefabRemaps:
-    []
-  Name: grp_ear_ossicles_L
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -0.000000, y: -1.580900, z: 0.025000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 4c09df1d-99e7-4a13-bb33-06ef7194442d
 - !<RenderMeshVisual/b6fb4457-77f2-47d8-9826-92ceabc796ea>
   PrefabRemaps:
     []
@@ -22886,8 +22784,6 @@
     - !<own> d0ce94a7-5529-4371-a8a2-10c83254c906
     - !<own> 5be3fd3a-f8c6-4bdc-a363-f11112c47f38
     - !<own> 5ea2f0a8-c9a8-44f3-90ac-dfe5180efcf2
-    - !<own> b6fabaa0-577c-4898-9ea4-8daa2761f3c4
-    - !<own> 5ec0a19d-f676-4d45-9b7d-776df40e8237
   Components:
     []
 - !<RenderMeshVisual/cfe144c8-ebb7-4229-a5ee-ed0f858ddc67>
@@ -23208,26 +23104,6 @@
     []
   Components:
     - !<own> 6ae717d9-a4a3-4a2f-bc8d-941a6f6bfa9d
-- !<RenderMeshVisual/d30b73bb-dfb3-4fd1-a76b-b7a2c13a6953>
-  PrefabRemaps:
-    []
-  Name: grp_ear_ossicles_R_mesh
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 83763341-e0e8-4a33-a376-13692ab11842
-  Mesh: !<reference> 968eec63-e60d-4d5c-aae9-4b78ad5c92e5
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<RenderMeshVisual/d32f44b5-703b-4849-8614-971bda065c9d>
   PrefabRemaps:
     []
@@ -26784,26 +26660,6 @@
     []
   Components:
     - !<own> 28996e74-57ce-483f-bf32-82bf74583eb3
-- !<RenderMeshVisual/f121811f-1223-494b-8fcd-de69f42d710e>
-  PrefabRemaps:
-    []
-  Name: grp_ear_ossicles_R_mesh
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 2b98f4b0-5cf1-4d2d-af64-843b223fc4ad
-  Mesh: !<reference> 0b86c35b-a0c2-4d91-8529-0527157b31ac
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<SceneObject/f1775a7c-fa2f-4fc1-814d-fb8aa5fa111b>
   PrefabRemaps:
     []

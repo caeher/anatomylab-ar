@@ -53,7 +53,7 @@ const CARD_MAX_DIST = 120
 const CARD_IN_FRONT_OF_BONE = 45
 const CARD_SIDE_MARGIN = 4
 const BONE_HALF_WIDTH = 8
-const REPLACE_CARD_MOVE_CM = 40
+const REPLACE_CARD_MOVE_CM = 15
 const LEADER_THICKNESS = 0.25
 
 /**
@@ -61,7 +61,7 @@ const LEADER_THICKNESS = 0.25
  *  - Regions panel: 9 region buttons + Isolate / Show All / Done. Opens from the dock's `Regions`
  *    and temporarily replaces the dock in the same spot (never two panels at once).
  *    Region buttons apply the default `dim` filter and keep the panel open so `Isolate` can follow;
- *    `Isolate` hides non-members and returns to the dock; `Show All` restores all 273 units.
+ *    `Isolate` hides non-members and returns to the dock; `Show All` restores all 271 units.
  *  - Exactly one info card (0 or 1 visible), next to the selected bone on the skeleton the user
  *    picked, facing the camera, with a thin leader line to the catalog anchor. Never stacked:
  *    a new selection replaces the content.
@@ -134,6 +134,8 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       print(`[SpatialUIPresenter] ERROR: missing inputs: ${missing.join(", ")}`)
       return
     }
+    this.dock.onStudy = i => this.studyPress(i)
+    this.renderStudy()
     this.buildRegionsPanel()
     this.buildLeader()
     this.infoCard.build()
@@ -395,7 +397,148 @@ export class SpatialUIPresenter extends BaseScriptComponent {
 
   // ---- State ----------------------------------------------------------------------
 
+  private es = false
+  private route: string[] = []
+  private cursor = 0
+  private quiz = -1
+  private readonly answers = [0, 1, 2, 2]
+  private feedback = ""
+  private detail = 0
+  private rate = 1
+  private span = 1
+  private readonly arms = "region_04_shoulder_arms"
+  private readonly elbow = ["grp_arm_humerus_L", "grp_arm_radius_L", "grp_arm_ulna_L"]
+
+  private renderStudy(): void {
+    const ctx = this.stateMachine?.getContext()
+    if (!ctx) return
+    const es = this.es
+    const guided = this.route.length > 0
+    const labels = [
+      guided ? (this.cursor + 1 < this.route.length ? (es ? "Sigue" : "Next") : (es ? "Prueba" : "Quiz")) : (es ? "Guía" : "Guide"),
+      guided || this.quiz >= 0 ? (es ? "Libre" : "Free") : (es ? "Prueba" : "Quiz"),
+      es ? "EN" : "ES",
+      [es ? "Aislar" : "Focus", "2x", es ? "Volver" : "Restore"][this.detail],
+      (es ? "Vel " : "Rate ") + this.rate + "x",
+      (es ? "Arco " : "Arc ") + this.span * 100 + "%"
+    ]
+    if (this.detail === 1 && ctx.selectedGroupId && !AnatomyCatalogService.isUnitId(ctx.selectedGroupId)) {
+      labels[3] = es ? "Volver" : "Restore"
+    }
+    let prompt = es ? "Pellizca un hueso o usa Bones" : "Pinch a bone or open Bones"
+    if (ctx.regionId) prompt = AnatomyCatalogService.getRegionShortLabel(ctx.regionId) + (es ? " · Guía para estudiar" : " · Guide to study")
+    if (ctx.selectedGroupId) {
+      const canZoom = AnatomyCatalogService.isUnitId(ctx.selectedGroupId)
+      prompt = canZoom ? (es ? "Aislar > 2x" : "Focus > 2x") : (es ? "Aislar grupo" : "Focus group")
+      if (ctx.motion.movementId) prompt += es ? " · Play para mover" : " · Play for motion"
+    }
+    if (guided && this.route !== this.elbow && this.cursor + 1 === this.route.length) {
+      labels[0] = es ? "Codo" : "Elbow"
+    }
+    if (guided) {
+      const hints = es ? ["Húmero · brazo", "Radio · lado del pulgar", "Cúbito · observa la flexión"] :
+        ["Humerus · upper arm", "Radius · thumb side", "Ulna · watch flexion"]
+      const unit = AnatomyCatalogService.getUnit(this.route[this.cursor])
+      prompt = (this.cursor + 1) + "/" + this.route.length + " · " +
+        (this.route === this.elbow ? hints[this.cursor] : unit?.name[es ? "es" : "en"] ?? "")
+    }
+    if (this.quiz >= 0) {
+      labels[0] = this.quiz === this.answers.length ? (es ? "Repetir" : "Retry") : (es ? "Reiniciar" : "Restart")
+      const questions = es ? ["¿Hueso del brazo?", "¿Lado del pulgar?", "¿Lado del meñique?", "¿Plano de flexión del codo?", "4/4 · ¡Completado!"] :
+        ["Upper arm bone?", "Thumb side of forearm?", "Little finger side?", "Elbow flexion plane?", "4/4 · Complete!"]
+      const choices = this.quiz === 3 ? (es ? ["Frontal", "Axial", "Sagital"] : ["Frontal", "Axial", "Sagittal"]) :
+        (es ? ["Húmero", "Radio", "Cúbito"] : ["Humerus", "Radius", "Ulna"])
+      labels.splice(3, 3, ...(this.quiz === this.answers.length ? (es ? ["Guía", "Libre", "Repetir"] : ["Guide", "Free", "Retry"]) : choices))
+      prompt = this.feedback + questions[this.quiz]
+    }
+    this.dock.showStudy(labels, prompt)
+  }
+
+  private studyPress(i: number): void {
+    const sm = this.stateMachine
+    if (!sm || !sm.isPlaced()) return
+    const ctx = sm.getContext()
+    if (this.quiz === this.answers.length && i >= 3) {
+      this.quiz = i === 3 ? -1 : this.quiz
+      if (i === 3) sm.setRegionFilter(this.arms, "dim")
+      i = i === 4 ? 1 : 0
+    }
+    const active = this.route.length > 0 || this.quiz >= 0
+    if (i === 0 && this.route.length && this.route !== this.elbow && this.cursor + 1 === this.route.length) {
+      sm.setRegionFilter(this.arms, "dim")
+      this.studyPress(0)
+      return
+    }
+    if (i === 2) {
+      this.es = !this.es
+      this.feedback = ""
+      this.applyCard(ctx)
+    } else if (i === 1 && active) {
+      this.route = []
+      this.quiz = -1
+      this.detail = 0
+      this.selection.setDetail(0)
+      sm.clearSelection()
+      sm.setRegionFilter(null, "dim")
+    } else if (i === 1 || (i === 0 && (this.quiz >= 0 || (active && this.cursor + 1 === this.route.length)))) {
+      this.route = []
+      this.quiz = 0
+      this.feedback = ""
+      sm.clearSelection()
+      sm.setMode("side_by_side")
+    } else if (this.quiz >= 0) {
+      if (this.quiz < this.answers.length) {
+        const correct = i - 3 === this.answers[this.quiz]
+        if (correct) this.quiz++
+        this.feedback = correct ? (this.es ? "Bien · " : "Yes · ") : (this.es ? "Reintenta · " : "Retry · ")
+      }
+    } else if (i === 0) {
+      if (!active) {
+        const region = ctx.regionId ?? this.arms
+        sm.setMode("side_by_side")
+        sm.setRegionFilter(region, "dim")
+        this.route = region === this.arms ? this.elbow : AnatomyCatalogService.getGroupsForRegion(region).map(g => g.groupId)
+        this.cursor = 0
+      } else this.cursor++
+      this.detail = 0
+      this.selection.setDetail(0)
+      const target = this.route[this.cursor]
+      if (target && sm.getContext().selectedGroupId !== target) sm.selectGroup(target)
+      if (target === this.elbow[2]) {
+        sm.selectMotion("mov_elbow_flexion_L")
+        sm.playMotion()
+      }
+    } else if (i === 3) {
+      if (ctx.selectedGroupId) {
+        this.detail = (this.detail + 1) % (AnatomyCatalogService.isUnitId(ctx.selectedGroupId) ? 3 : 2)
+        this.selection.setDetail(this.detail)
+      }
+    } else {
+      if (i === 4) this.rate = this.rate === 1 ? 0.5 : this.rate === 0.5 ? 1.5 : 1
+      if (i === 5) this.span = this.span === 1 ? 0.5 : 1
+      this.articulation?.setPlayback(this.rate, this.span)
+      this.applyCard(ctx)
+    }
+    this.renderStudy()
+  }
+
   private onStateChange(change: StateChange): void {
+    const ctx = change.context
+    if (!ctx.placed || change.command.type === "SET_REGION" ||
+        (change.command.type === "SELECT_GROUP" && ctx.selectedGroupId !== this.route[this.cursor]) ||
+        (change.command.type === "CLEAR_SELECTION" && this.route.length)) {
+      this.route = []
+      this.quiz = -1
+    }
+    if (!ctx.placed) {
+      this.span = this.rate = 1
+      this.articulation?.setPlayback(1, 1)
+    }
+    if (!ctx.selectedGroupId || ctx.selectedGroupId !== change.previousContext.selectedGroupId) {
+      if (this.detail) this.selection.setDetail(0)
+      this.detail = 0
+    }
+    this.renderStudy()
     if (!change.context.placed && this.regionsOpen) {
       this.regionsOpen = false
       this.dock.setReplacedByPanel(false)
@@ -430,6 +573,10 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     const changed = groupId !== this.cardGroupId || sex !== this.cardSex
     this.cardGroupId = groupId
     this.cardSex = sex
+    if (this.es) {
+      const unit = AnatomyCatalogService.getUnit(groupId) ?? AnatomyCatalogService.getSet(groupId)
+      if (unit) content.description = unit.description.es
+    }
     this.infoCard.show(content, this.buildNavView(ctx, groupId), this.buildMotionView(ctx, groupId)) // one card only
     if (changed || !this.cardPlacedFrom) this.placeCard()
     print(`[SpatialUIPresenter] card "${content.title}" / "${content.subtitle}" on ${sex}`)
@@ -485,14 +632,31 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       ]
     }
     const joint = m.jointId ? AnatomyCatalogService.getJoint(m.jointId) : null
-    const sub = m.limitNote ? m.limitNote.en : `${joint ? `${joint.name.es} · ` : ""}${m.name.es}`
+    const sub = active.startsWith("mov_elbow_flexion_")
+      ? (this.es ? "Eje ML · sagital · radio + cúbito" : "ML axis · sagittal · radius + ulna")
+      : m.limitNote ? m.limitNote[this.es ? "es" : "en"] : this.motionAxis(m)
     return {fixedNote: null, label: this.motionReadout(m), sub, buttons, playing: ctx.motion.playback === "playing"}
+  }
+
+  private motionAxis(m: MovementRecord): string {
+    const axis = m.drives.length === 1 ? m.drives[0].axis : null
+    if (!axis || m.type !== "rotation") return m.name.es
+    const planes = this.es ? ["X · sagital", "Y · transversal", "Z · frontal"] :
+      ["X · sagittal", "Y · transverse", "Z · frontal"]
+    const i = axis.findIndex(v => Math.abs(v) >= 0.95)
+    return i < 0 ? m.name.es : (this.es ? "Eje local " : "Local axis ") + planes[i]
   }
 
   /** "Hip · Flexion 60°   -30 to 120°" from the live (effective) value. */
   private motionReadout(m: MovementRecord): string {
     const joint = m.jointId ? AnatomyCatalogService.getJoint(m.jointId) : null
     const v = this.articulation ? this.articulation.getEffectiveValue(m.movementId) : 0
+    if (m.movementId.startsWith("mov_elbow_flexion_")) {
+      const angle = Math.round(v + m.anatomicalAtRest)
+      const lo = m.min * this.span + m.anatomicalAtRest
+      const hi = m.max * this.span + m.anatomicalAtRest
+      return `${this.es ? "Codo" : "Elbow"} ${angle}° · ${lo}–${hi}° · ${m.defaultSpeed * this.rate}°/s`
+    }
     return `${joint ? `${joint.name.en} · ` : ""}${formatMotionValue(m, v)}   ${formatMotionRange(m)}`
   }
 
@@ -573,6 +737,8 @@ export class SpatialUIPresenter extends BaseScriptComponent {
    * Places the card between the user and the bone, at a comfortable reading distance, offset to the
    * outer side of the bone so it never covers it; scaled so it subtends the same angle as at 110 cm.
    */
+  private cardSide = 1
+
   private placeCard(): void {
     if (!this.cardGroupId || !this.cardSex) return
     const anchor = this.selection.getAnchorWorld(this.cardGroupId, this.cardSex)
@@ -586,10 +752,24 @@ export class SpatialUIPresenter extends BaseScriptComponent {
 
     const cardDist = Math.min(CARD_MAX_DIST, Math.max(CARD_MIN_DIST, dist - CARD_IN_FRONT_OF_BONE))
     const scale = Math.min(1.1, Math.max(0.5, cardDist / CARD_DESIGN_DIST))
-    const sign = this.outwardSign()
+    let sign = this.outwardSign()
     const boneHalfAtCard = (BONE_HALF_WIDTH * Math.min(cardDist, dist)) / dist
     const offset = (CARD_W / 2) * scale + CARD_SIDE_MARGIN + boneHalfAtCard
-    const pos = camPos.add(dir.uniformScale(Math.min(cardDist, dist))).add(right.uniformScale(sign * offset))
+    // Compare horizontal footprints at the card depth, including the dock replacement panels.
+    const depth = Math.min(cardDist, dist)
+    const dock = this.dock.getWorldPose().position.sub(camPos)
+    const z = dir.dot(dock)
+    let shift = offset
+    if (z > 1) {
+      const x = right.dot(dock) * depth / z
+      const margin = 21 * depth / z + CARD_W * scale / 2 + CARD_SIDE_MARGIN
+      if (Math.abs(x - sign * offset) < margin) {
+        if (sign * x > 0) sign *= -1
+        shift = Math.max(offset, sign * x + margin)
+      }
+    }
+    this.cardSide = sign
+    const pos = camPos.add(dir.uniformScale(depth)).add(right.uniformScale(sign * shift))
 
     const t = this.infoCard.cardRoot.getTransform()
     t.setWorldPosition(pos)
@@ -682,7 +862,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     const cardT = this.infoCard.cardRoot.getTransform()
     const s = cardT.getWorldScale().x
     // Start at the card's inner edge (the side facing the bone), at mid height.
-    const inward = this.outwardSign() > 0 ? -1 : 1
+    const inward = this.cardSide > 0 ? -1 : 1
     const start = cardT.getWorldTransform().multiplyPoint(new vec3((inward * CARD_W) / 2, 0, 0))
     const seg = anchor.sub(start)
     const len = seg.length

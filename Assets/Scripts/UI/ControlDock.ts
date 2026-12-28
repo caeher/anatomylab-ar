@@ -18,14 +18,14 @@ const ACCENT_COLOR = new vec4(0x8c / 255, 0xf2 / 255, 0xff / 255, 1) // #8CF2FF
 
 // Geometry (cm). Buttons >= 4 cm tall at ~1 m (brief: min 4, preferred 6 at 110 cm).
 const PANEL_W = 40
-const PANEL_H = 18
+const PANEL_H = 33
 /** Extra height while the Reset Pose row is shown. */
 const POSE_ROW_EXTRA = 4.6 + 1.1
 const CONTENT_W = 37
 const BUTTON_W = 11.4
 const BUTTON_H = 4.6
 const ROW_GAP = 1.1
-const STATUS_H = 3.2
+const STATUS_H = 6
 const CONTENT_Z = 0.3
 
 // Placement relative to the user (cm): ~104 cm away, lower-left, below eye level.
@@ -177,6 +177,23 @@ export class ControlDock extends BaseScriptComponent {
     return true
   }
 
+  private studyLabels: ElementContent[] = []
+  private prompt = ""
+  onStudy: (index: number) => void = () => {}
+
+  showStudy(labels: string[], prompt: string): void {
+    this.studyLabels.forEach((label, i) => label.text = labels[i])
+    this.prompt = prompt
+    if (this.stateMachine) this.setStatus(this.stateMachine.getContext())
+  }
+
+  private studyHost(parent: SceneObject, name: string): SceneObject {
+    const host = global.scene.createSceneObject(name)
+    host.layer = parent.layer
+    host.setParent(parent)
+    return host
+  }
+
   private build(): void {
     if (this.built) return
     this.built = true
@@ -210,7 +227,7 @@ export class ControlDock extends BaseScriptComponent {
     statusItem.flexShrink = 0
     this.status = addContentToElement(this.statusLabel, {
       text: "View: Side-by-Side",
-      textSize: 30,
+      textSize: 25,
       sizeOverride: new vec2(CONTENT_W, STATUS_H)
     })
     this.status.useTextColorOverride = true
@@ -234,6 +251,16 @@ export class ControlDock extends BaseScriptComponent {
     this.addButton(this.btnReset, "Reset", () => this.stateMachine?.reset())
     this.addButton(this.btnResetPose, "Reset Pose", () => this.stateMachine?.resetPose())
 
+    for (let r = 0; r < 2; r++) {
+      const row = this.studyHost(this.dockContent, "StudyRow" + r)
+      this.buildRow(row)
+      for (let col = 0; col < 3; col++) {
+        const i = r * 3 + col
+        const host = this.studyHost(row, "StudyButton" + i)
+        this.studyLabels.push(this.addButton(host, "...", () => this.onStudy(i)))
+      }
+      ;(row.getComponent(FlexLayout.getTypeName()) as FlexLayout).refreshChildren()
+    }
     const rowLayouts = [this.rowModes, this.rowActions, this.rowPose].map(
       (o) => o.getComponent(FlexLayout.getTypeName()) as FlexLayout
     )
@@ -254,7 +281,7 @@ export class ControlDock extends BaseScriptComponent {
     layout.columnGap = ROW_GAP
   }
 
-  private addButton(host: SceneObject, label: string, onPress: () => void): void {
+  private addButton(host: SceneObject, label: string, onPress: () => void): ElementContent {
     const item = host.createComponent(FlexItem.getTypeName()) as FlexItem
     item.flexShrink = 0
     const button = host.createComponent(Button.getTypeName()) as Button
@@ -274,6 +301,7 @@ export class ControlDock extends BaseScriptComponent {
       onPress()
     })
     this.buttons.push(button)
+    return content
   }
 
   // ---- State -----------------------------------------------------------------
@@ -298,7 +326,7 @@ export class ControlDock extends BaseScriptComponent {
       const label = AnatomyCatalogService.getRegionShortLabel(ctx.regionId)
       text += ` · ${label}${ctx.filterStyle === "isolate" ? " (isolated)" : ""}`
     }
-    this.status.text = text
+    this.status.text = this.prompt ? text + "\n" + this.prompt : text
   }
 
   /** Shows Btn_ResetPose only while posed; the dock grows by one row. */

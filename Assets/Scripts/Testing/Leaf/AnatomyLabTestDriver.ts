@@ -16,7 +16,7 @@ const PLACEMENT_SOURCES = ["floor_click", "world_query", "fallback", "fallback_a
 const STATE_TIMEOUT_MS = 3000
 
 export const PELVIS_REGION_ID = "region_06_pelvis"
-/** v2: 273 selectable units per skeleton (architecture §8.1). */
+/** v2: 271 selectable units per skeleton (architecture §8.1). */
 export const TOTAL_GROUPS = AnatomyCatalogService.getUnitCount()
 /** Pickable with no filter: every unit except the 19 `list` units (§8.3, active filter B2). */
 export const TOTAL_PICKABLE = TOTAL_GROUPS - AnatomyCatalogService.getUnitIdsByAccess("list").length

@@ -1,7 +1,7 @@
 /**
  * Draw-call batching for one skeleton (docs/architecture.md §8.11, milestone B2).
  *
- * With one mesh per unit a skeleton would cost 273 draw calls (546 in Side-by-Side). The batcher
+ * With one mesh per unit a skeleton would cost 271 draw calls (542 in Side-by-Side). The batcher
  * merges, at start, the units of each rigid segment (`segmentId`, 20 per skeleton) that share the
  * same appearance into one MeshBuilder mesh:
  *

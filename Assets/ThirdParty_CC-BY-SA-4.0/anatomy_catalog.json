@@ -3147,8 +3147,6 @@
         "grp_teeth_lower_back_R",
         "grp_skull_mandible_bone",
         "grp_neck_hyoid",
-        "grp_ear_ossicles_L",
-        "grp_ear_ossicles_R",
         "grp_spine_C1",
         "grp_spine_C2",
         "grp_spine_C3",
@@ -3228,8 +3226,6 @@
         "grp_teeth_lower_back_R",
         "grp_skull_mandible_bone",
         "grp_neck_hyoid",
-        "grp_ear_ossicles_L",
-        "grp_ear_ossicles_R",
         "grp_spine_C1",
         "grp_spine_C2",
         "grp_spine_C3",
@@ -8771,7 +8767,7 @@
       "rootNode": "Skeleton_Male_Root",
       "glb": "skeleton_male_ar.glb",
       "heightCm": 169.71206386224367,
-      "triangles": 47330,
+      "triangles": 47186,
       "origin": "source_model",
       "measurementsMm": {
         "stature": 1696.1770246271044,
@@ -8796,7 +8792,7 @@
       "rootNode": "Skeleton_Female_Root",
       "glb": "skeleton_female_ar.glb",
       "heightCm": 162.08792801189702,
-      "triangles": 47330,
+      "triangles": 47186,
       "origin": "morphological_adaptation",
       "measurementsMm": {
         "stature": 1619.9781126342714,
@@ -8861,9 +8857,7 @@
         "grp_teeth_lower_back_L",
         "grp_teeth_lower_back_R",
         "grp_skull_mandible_bone",
-        "grp_neck_hyoid",
-        "grp_ear_ossicles_L",
-        "grp_ear_ossicles_R"
+        "grp_neck_hyoid"
       ]
     },
     {
@@ -11617,160 +11611,6 @@
         "mov_cervical_rotation"
       ],
       "triangles": 100
-    },
-    {
-      "groupId": "grp_ear_ossicles_L",
-      "nodeName": "grp_ear_ossicles_L",
-      "regionId": "region_01_head_neck",
-      "alsoShownInRegionIds": [],
-      "laterality": "left",
-      "name": {
-        "en": "Ear Ossicles ? Left",
-        "es": "Huesecillos del oído izquierdos"
-      },
-      "description": {
-        "en": "Malleus, incus and stapes: they carry sound to the inner ear.",
-        "es": "Martillo, yunque y estribo: llevan el sonido al oído interno."
-      },
-      "sourceMeshes": [
-        "Incus.l",
-        "Malleus.l",
-        "Stapes.l"
-      ],
-      "anchorCm": {
-        "male": [
-          4.753527417778969,
-          157.45956897735596,
-          -0.3250848036259413
-        ],
-        "female": [
-          4.539979994297028,
-          150.38585662841797,
-          -0.3104806877672672
-        ]
-      },
-      "collidersCm": {
-        "male": [
-          {
-            "center": [
-              4.534788243472576,
-              157.3066234588623,
-              -0.6157560041174293
-            ],
-            "size": [
-              1.2937489241361617,
-              1.2229732513427733,
-              1.2
-            ]
-          }
-        ],
-        "female": [
-          {
-            "center": [
-              4.331067390739918,
-              150.23978352546692,
-              -0.5880937911570072
-            ],
-            "size": [
-              1.253598490357399,
-              1.2,
-              1.2
-            ]
-          }
-        ]
-      },
-      "setId": null,
-      "access": "list",
-      "segmentId": "head",
-      "revealHides": [
-        "grp_skull_temporal_L"
-      ],
-      "motionRole": "moving",
-      "pivotNode": "pivot_spine_C0_C1",
-      "jointId": "jnt_cervical",
-      "movementIds": [
-        "mov_cervical_flexion",
-        "mov_cervical_lateral",
-        "mov_cervical_rotation"
-      ],
-      "triangles": 72
-    },
-    {
-      "groupId": "grp_ear_ossicles_R",
-      "nodeName": "grp_ear_ossicles_R",
-      "regionId": "region_01_head_neck",
-      "alsoShownInRegionIds": [],
-      "laterality": "right",
-      "name": {
-        "en": "Ear Ossicles ? Right",
-        "es": "Huesecillos del oído derechos"
-      },
-      "description": {
-        "en": "Malleus, incus and stapes: they carry sound to the inner ear.",
-        "es": "Martillo, yunque y estribo: llevan el sonido al oído interno."
-      },
-      "sourceMeshes": [
-        "Incus.r",
-        "Malleus.r",
-        "Stapes.r"
-      ],
-      "anchorCm": {
-        "male": [
-          -4.753528907895088,
-          157.45956897735596,
-          -0.3250847803428769
-        ],
-        "female": [
-          -4.539981484413147,
-          150.38585662841797,
-          -0.3104806877672672
-        ]
-      },
-      "collidersCm": {
-        "male": [
-          {
-            "center": [
-              -4.53408807516098,
-              157.3066234588623,
-              -0.6157560623250902
-            ],
-            "size": [
-              1.2951522409915923,
-              1.2229732513427733,
-              1.2
-            ]
-          }
-        ],
-        "female": [
-          {
-            "center": [
-              -4.330398887395859,
-              150.23978352546692,
-              -0.5880938959307969
-            ],
-            "size": [
-              1.2549384772777556,
-              1.2,
-              1.2
-            ]
-          }
-        ]
-      },
-      "setId": null,
-      "access": "list",
-      "segmentId": "head",
-      "revealHides": [
-        "grp_skull_temporal_R"
-      ],
-      "motionRole": "moving",
-      "pivotNode": "pivot_spine_C0_C1",
-      "jointId": "jnt_cervical",
-      "movementIds": [
-        "mov_cervical_flexion",
-        "mov_cervical_lateral",
-        "mov_cervical_rotation"
-      ],
-      "triangles": 72
     },
     {
       "groupId": "grp_spine_C1",
@@ -31717,14 +31557,16 @@
       "nameEs": "Yunque.L",
       "side": "Izquierdo",
       "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
-      "groupId": "grp_ear_ossicles_L"
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
     },
     {
       "source": "Incus.r",
       "nameEs": "Yunque.R",
       "side": "Derecho",
       "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
-      "groupId": "grp_ear_ossicles_R"
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
     },
     {
       "source": "Inferior nasal concha bone.l",
@@ -32081,14 +31923,16 @@
       "nameEs": "Martillo.L",
       "side": "Izquierdo",
       "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
-      "groupId": "grp_ear_ossicles_L"
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
     },
     {
       "source": "Malleus.r",
       "nameEs": "Martillo.R",
       "side": "Derecho",
       "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
-      "groupId": "grp_ear_ossicles_R"
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
     },
     {
       "source": "Mandible",
@@ -32816,14 +32660,16 @@
       "nameEs": "Estribo.L",
       "side": "Izquierdo",
       "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
-      "groupId": "grp_ear_ossicles_L"
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
     },
     {
       "source": "Stapes.r",
       "nameEs": "Estribo.R",
       "side": "Derecho",
       "sourceRegionPath": "01   Cabeza y cuello/Oído medio",
-      "groupId": "grp_ear_ossicles_R"
+      "groupId": null,
+      "exclusionReason": "ear_ossicle"
     },
     {
       "source": "Talus.l",

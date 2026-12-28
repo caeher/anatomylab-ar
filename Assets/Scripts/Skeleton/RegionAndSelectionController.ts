@@ -45,7 +45,7 @@ interface SkeletonIndex {
 /** §8.3: collider boxes are fitted to the bone with a 1.2 cm minimum side. */
 const COLLIDER_MIN_CM = 1.2
 /**
- * Interactable creation costs ~2 ms each in Preview (546 = ~1.3 s). `direct` units get theirs at init;
+ * Interactable creation costs ~2 ms each in Preview (542 = ~1.3 s). `direct` units get theirs at init;
  * the rest are created over several frames within this budget while the skeletons are still hidden in
  * PLACING, and whatever is left is created at once when placement is confirmed (B2).
  */
@@ -53,9 +53,9 @@ const INTERACTABLE_BUDGET_MS = 8
 const ACCESS_PRIORITY: Record<string, number> = {direct: 0, near: 1, list: 2}
 
 /**
- * Region filtering + linked selection over the 273 v2 units (docs/architecture.md §2.7, §8.3, §8.11).
+ * Region filtering + linked selection over the 271 v2 units (docs/architecture.md §2.7, §8.3, §8.11).
  *
- * - Indexes the 273 `grp_*` unit nodes and the 137 `pivot_*` nodes under both skeleton wrappers
+ * - Indexes the 271 `grp_*` unit nodes and the 137 `pivot_*` nodes under both skeleton wrappers
  *   (Skeleton_Male_Root / Skeleton_Female_Root). Units are leaves nested at any depth below pivots.
  * - Gives each unit its catalog box colliders (1-4 boxes, >= 1.2 cm per side, never mesh colliders)
  *   under a `<unitId>_hit` child of the unit node — so they follow the bone when a pivot moves —
@@ -178,7 +178,7 @@ export class RegionAndSelectionController extends BaseScriptComponent {
     return this.uniqueIds(this.nodes.filter((n) => n.node.isEnabledInHierarchy && n.interactive))
   }
 
-  /** Units indexed per skeleton (273 each when the v2 GLBs are in the scene). */
+  /** Units indexed per skeleton (271 each when the v2 GLBs are in the scene). */
   getIndexedNodeCount(): {male: number; female: number} {
     return {
       male: this.nodes.filter((n) => n.sex === "male").length,
@@ -561,7 +561,21 @@ export class RegionAndSelectionController extends BaseScriptComponent {
 
   // ---- Apply state ----------------------------------------------------------------
 
+  private detail = 0
+  private enlarged: {node: SceneObject; position: vec3; scale: vec3}[] = []
+
+  setDetail(level: number): void {
+    this.detail = level
+    if (this.stateMachine) this.apply(this.stateMachine.getContext())
+  }
+
   private apply(ctx: Readonly<ExperienceContext>): void {
+    for (const old of this.enlarged) {
+      old.node.getTransform().setLocalScale(old.scale)
+      old.node.getTransform().setLocalPosition(old.position)
+    }
+    this.enlarged = []
+    if (!ctx.selectedGroupId || !ctx.placed) this.detail = 0
     const region = ctx.regionId
     const style: FilterStyle = ctx.filterStyle
     const selected = ctx.selectedGroupId
@@ -576,7 +590,16 @@ export class RegionAndSelectionController extends BaseScriptComponent {
     this.revealHidden = Array.from(reveal)
     for (const n of this.nodes) {
       const member = region ? AnatomyCatalogService.isGroupInRegion(n.groupId, region) : true
-      const shown = (member || style !== "isolate") && !reveal.has(n.groupId)
+      const focused = !!selectedUnits && selectedUnits.indexOf(n.groupId) >= 0
+      // Selected visuals draw individually. Scale around the tracked anchor, never a pivot.
+      if (this.detail === 2 && focused && selectedUnits?.length === 1 && n.anchorLocal) {
+        const t = n.node.getTransform()
+        const anchor = t.getWorldTransform().multiplyPoint(n.anchorLocal)
+        this.enlarged.push({node: n.node, position: t.getLocalPosition(), scale: t.getLocalScale()})
+        t.setLocalScale(t.getLocalScale().uniformScale(2))
+        t.setWorldPosition(t.getWorldPosition().add(anchor.sub(t.getWorldTransform().multiplyPoint(n.anchorLocal))))
+      }
+      const shown = (!this.detail || focused) && (member || style !== "isolate") && !reveal.has(n.groupId)
       // Active filter (§8.3 / B2): only shown members are pickable; `list` units only while isolated.
       const interactive = shown && member && (n.access !== "list" || isolated)
       let look: GroupLook = "normal"

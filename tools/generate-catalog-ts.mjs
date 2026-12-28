@@ -3,7 +3,7 @@
 // Assets/ThirdParty_CC-BY-SA-4.0/anatomy_catalog.json, schema 2.0
 // (docs/architecture.md §2.9, §5, §8.1, §8.8, §8.10).
 //
-// - Keeps every runtime field: 9 regions, 273 units (`groups`), 27 sets, 137 pivots, 32 joints,
+// - Keeps every runtime field: 9 regions, 271 units (`groups`), 27 sets, 137 pivots, 32 joints,
 //   49 movements + 2 hand macros, anchors, colliders, bilingual EN/ES text and motion metadata.
 // - Drops the 320-record sourceInventory, per-unit sourceMeshes / triangle counts and the skeleton
 //   measurement block (not needed at runtime).
@@ -39,7 +39,7 @@ const bail = () => {
 }
 
 // ---- Expected counts (§8.0, §8.6, §8.12 cat_counts_v2) ---------------------------------------
-const EXPECT = {regions: 9, groups: 273, sets: 27, pivots: 137, joints: 32, movements: 49, macros: 2, segments: 20}
+const EXPECT = {regions: 9, groups: 271, sets: 27, pivots: 137, joints: 32, movements: 49, macros: 2, segments: 20}
 const COLLIDER_MIN_CM = 1.2
 const TEXT_MAX = 110
 
@@ -199,7 +199,7 @@ for (const g of cat.groups) {
   }
 }
 count("segments", segments.size, EXPECT.segments)
-count("moving units", cat.groups.filter((g) => g.motionRole === "moving").length, 265)
+count("moving units", cat.groups.filter((g) => g.motionRole === "moving").length, 263)
 count("fixed units", cat.groups.filter((g) => g.motionRole === "fixed").length, 8)
 
 for (const r of cat.regions) for (const id of r.groupIds) if (!groupIds.has(id)) fail(`${r.id}: unknown groupId ${id}`)

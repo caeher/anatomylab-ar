@@ -10,7 +10,7 @@ interface SkeletonMetrics {
   floorYcm: number
 }
 
-/** The 273 unit visuals and 137 pivots of one skeleton, indexed once from the v2 GLB hierarchy. */
+/** The 271 unit visuals and 137 pivots of one skeleton, indexed once from the v2 GLB hierarchy. */
 interface SkeletonUnits {
   visuals: RenderMeshVisual[]
   unitCount: number
@@ -24,7 +24,7 @@ interface SkeletonUnits {
  * Hidden skeletons are DISABLED (`SceneObject.enabled = false`): no draw calls, no colliders,
  * no interaction. Mode switches never instantiate or destroy anything.
  *
- * Height and floor contact are measured from the rest-pose bounds of all 273 unit meshes (mesh AABB
+ * Height and floor contact are measured from the rest-pose bounds of all 271 unit meshes (mesh AABB
  * corners through each unit's world transform). The measure does not depend on which visuals are
  * enabled, so draw batching (§8.11) and region isolate cannot falsify it. It only runs at rest: a
  * raised arm or a flexed foot would falsify it (§8.11), so while posed the last rest value is kept.
@@ -153,7 +153,7 @@ export class SkeletonManager extends BaseScriptComponent {
     }
   }
 
-  /** Units and pivots found under each wrapper (273 / 137 each with the v2 GLBs). */
+  /** Units and pivots found under each wrapper (271 / 137 each with the v2 GLBs). */
   getIndexedCounts(): {male: {units: number; pivots: number}; female: {units: number; pivots: number}} {
     return {
       male: {units: this.units.male?.unitCount ?? 0, pivots: this.units.male?.pivotCount ?? 0},

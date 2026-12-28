@@ -199,6 +199,20 @@ export class BiomechanicalArticulationScenario extends Scenario {
     // ---- #13 Reset Pose from the card -----------------------------------------------
     r = await this.resetPose(t, "Btn_CardResetPose", FOREARM_SET_L, restBatchesSet, rest)
     t.log("RESET_POSE_CARD", r)
+    // Exercise the same dynamic UIKit controls as a learner.
+    await t.press("StudyButton0")
+    await t.waitFor("guide: upper arm", x => x.selectedGroupId === "grp_arm_humerus_L")
+    await t.press("StudyButton0")
+    await t.waitFor("guide: radius", x => x.selectedGroupId === "grp_arm_radius_L")
+    await t.press("StudyButton0")
+    s = await t.waitFor("guided flexion", x => x.selectedGroupId === ULNA_L &&
+      x.motion.playback === "playing" && x.motion.movementId === ELBOW_FLEX_L && x.motion.value > 10)
+    expect(s.maxSexAngleDiffDeg, "guided sync").toBeWithinRange(0, SYNC_TOL_DEG)
+    await t.press("StudyButton0")
+    await t.waitFor("quiz hides answer", x => !x.selectedGroupId && x.motion.playback !== "playing")
+    await t.press("StudyButton1")
+    await t.press("Btn_ResetPose")
+    await t.waitFor("free exploration at rest", x => !x.posed && !x.activeRegionId)
     t.log("RESULT", t.summary())
   }
 
