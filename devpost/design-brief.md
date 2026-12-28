@@ -4,6 +4,7 @@ status: draft
 
 # Design brief: AnatomyLab AR — 1:1 Human Skeleton Explorer for SPECS
 
+> Historical planning document. The shipped study flows now include bilingual elbow and knee guides, local quizzes and playback controls. See the [current walkthrough](../README.md) for implemented features and pending editor checks.
 <!-- Filled in by plan-lens from Cristian Escalante's product decisions and updated for v2 (314-of-320-mesh / 271-unit selection coverage + synced male/female biomechanical joint articulation). Values from docs/architecture.md are marked (architecture default). -->
 
 **Audience:** Health science students (medicine, nursing, physical therapy), anatomy teachers, and curious learners who struggle to grasp true human skeletal proportions, individual bones, joint mechanics, and male/female anatomical differences from small 2D textbook diagrams.

@@ -30,8 +30,8 @@ const CONTENT_Z = 0.3
 
 // Placement relative to the user (cm): ~104 cm away, lower-left, below eye level.
 const DOCK_FORWARD = 95
-const DOCK_LEFT = 30
-const DOCK_DOWN = 30
+const DOCK_LEFT = 24
+const DOCK_DOWN = 25
 const REPOSITION_DISTANCE_CM = 150
 const REPOSITION_OUT_OF_VIEW_SEC = 2
 const OUT_OF_VIEW_COS = Math.cos((50 * Math.PI) / 180)
@@ -115,6 +115,10 @@ export class ControlDock extends BaseScriptComponent {
     const delayed = this.createEvent("DelayedCallbackEvent")
     delayed.bind(() => this.applyContext(stateMachine.getContext(), true))
     delayed.reset(0.15)
+  }
+
+  getStudyText(): string {
+    return this.status?.text ?? ""
   }
 
   isVisible(): boolean {

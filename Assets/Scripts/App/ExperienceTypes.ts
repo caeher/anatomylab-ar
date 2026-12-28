@@ -98,6 +98,7 @@ export interface ExperienceSnapshot {
   cardSubtitle: string | null
   cardSkeleton: "male" | "female" | null
   regionsPanelOpen: boolean
+  studyText: string
   dockVisible: boolean
   placementSource: PlacementSource | null
   /** World Query floor height (world Y, cm); null until measured. */

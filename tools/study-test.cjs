@@ -170,3 +170,43 @@ for (const side of [-1,1]) {
   }
 }
 console.log("PASS", placements, "projected layouts, guide arrows, bilingual hints and first-try scoring")
+
+buttons.btnReset()
+sm.confirmPlacement()
+ui.pickRegion("region_07_thighs_legs")
+press(0)
+assert.equal(sm.getContext().selectedGroupId, "grp_leg_femur_L")
+press(0)
+assert.equal(sm.getContext().selectedGroupId, "grp_leg_patella_L")
+press(0)
+assert.equal(sm.getContext().selectedGroupId, "grp_leg_tibia_L")
+assert.equal(sm.getContext().motion.playback, "playing")
+const kneeId = sm.getContext().motion.movementId
+assert.equal(kneeId, "mov_knee_flexion_L")
+assert.match(ui.motionReadout(catalog.getMovement(kneeId)), /Rodilla.*135/)
+const {evaluatePose} = require("../Assets/Scripts/Skeleton/PoseMath.ts")
+const moves = catalog.getMovements()
+const index = new Map(moves.map(m => [m.movementId,m]))
+for (const angle of [15,45,90,135]) {
+  const input = {values:new Map([[kneeId,angle]]), holdBlend:new Map()}
+  const [male,female] = ["male","female"].map(sex => evaluatePose(moves,index,input,catalog.getTranslationScale(sex)))
+  for (const key of ["pivot_knee_L","pivot_patella_L"]) {
+    assert.deepEqual(male.get(key).q,female.get(key).q)
+    assert.ok(male.get(key).t.every(Number.isFinite))
+  }
+  assert.notDeepEqual(male.get("pivot_knee_L").q,male.get("pivot_patella_L").q)
+}
+press(0)
+press(4)
+assert.match(dock.getStudyText(), /muslo.*\n.*cadera/)
+press(2)
+assert.match(dock.getStudyText(), /Thigh.*\n.*hip/)
+for (const answer of [3,4,5,5]) press(answer)
+assert.match(dock.getStudyText(), /4\/4.*\nFirst try 3\/4/)
+press(3)
+assert.equal(sm.getContext().selectedGroupId,"grp_leg_femur_L")
+for (const side of [-1,1]) {
+  assert.equal(ui.preferredSide(side,-side*0.4,0.9),-side)
+  assert.equal(ui.preferredSide(side,-side*0.05,0.99),side)
+}
+console.log("PASS knee guide, dual pivot curves, synchronized angles, hints, replay and edge preference")

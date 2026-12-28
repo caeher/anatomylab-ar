@@ -58,6 +58,7 @@ export interface TestSnapshot {
   pickableGroupIds: string[]
   cardSkeleton: SexKey | null
   regionsPanelOpen: boolean
+  studyText: string
   dockVisible: boolean
   anchorWorldPosition: Vec3Tuple
   anchorYawDeg: number
@@ -231,6 +232,7 @@ export class TestHooks {
       pickableGroupIds: s.interactiveGroupIds.slice(),
       cardSkeleton: s.cardSkeleton,
       regionsPanelOpen: s.regionsPanelOpen,
+      studyText: s.studyText,
       dockVisible: s.dockVisible,
       anchorWorldPosition: copy3(s.anchorWorldPosition),
       anchorYawDeg: s.anchorYawDeg,

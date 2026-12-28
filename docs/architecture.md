@@ -1,5 +1,6 @@
 # Arquitectura: explorador de esqueletos humanos 1:1 para SPECS
 
+> Estado actual. El plan original se conserva como referencia. Para las funciones educativas y la verificación vigente, consultar la sección 9 y el [recorrido para evaluadores](../README.md).
 Learn AR with SPECS, Round 3. Documento del 26 de diciembre de 2026. **Versión 2:** cobertura de 314 de las 320 mallas de origen y movimiento articular, en la **sección 8**, que manda donde difiera.
 Nombre provisional de la Lens: **AnatomyLab AR**. El nombre final lo decide Cristian en `plan-lens`.
 
@@ -2212,3 +2213,9 @@ La prueba ejecuta los callbacks reales de ControlDock, el presentador, el reduct
 - Probar una respuesta incorrecta en la primera pregunta y cambiar EN/ES. Debe mantenerse la misma pregunta con una pista en el idioma elegido. Resolver todo lo demás sin errores. La pantalla final debe distinguir 4/4 resueltas de 3/4 al primer intento. Repetir comienza desde cero. El resultado es local y no utiliza colores como única señal.
 - La tarjeta compara los rectángulos proyectados en ambos ejes. Si hay espacio vertical conserva el lado anatómico. Si hay conflicto prueba el lado opuesto y luego desplaza la tarjeta hasta despejar el panel. Recalcula al cambiar la altura de la tarjeta, desplazarse el dock más de 1 cm o moverse la cámara más de 15 cm. La prueba de rectángulos idealizados no cubre el campo visual del dispositivo ni la perspectiva de paneles oblicuos. Comprobar en Preview con Reset Pose visible y con Regions y Bones abiertos por separado.
 - Los materiales Normal, Dim y Selected tienen BlendMode Disabled y DepthWrite true. Se mantiene Dim opaco hasta poder ensayar un material translúcido compatible en Lens Studio y comprobar la ordenación de las superficies superpuestas.
+
+### 9.2 Rodilla y regresión de evaluación
+
+Regions → Legs → Done → Guide inicia el recorrido izquierdo por fémur, rótula y tibia. En el tercer paso se activa mov_knee_flexion_L con las curvas existentes de rodilla y rótula. La prueba de esta región evalúa muslo, palanca muscular, carga y plano sagital. Guide desde el resultado conserva la región. Otras regiones mantienen su recorrido de catálogo y Arms conserva la lección de codo.
+
+La tarjeta intenta acercarse al centro de la mirada si su lado habitual la alejaría del eje visual. El cálculo es heurístico. El panel se sitúa 24 cm a la izquierda y 25 cm por debajo de la referencia del usuario. Verificar los bordes y la lectura de las dos líneas en Preview. TestHooks expone studyText de solo lectura para que t8_articulation compruebe lo mostrado tras pulsar los botones reales. La prueba offline no ejecuta LEAF.
