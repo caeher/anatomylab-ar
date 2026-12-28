@@ -402,7 +402,9 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   private cursor = 0
   private quiz = -1
   private readonly answers = [0, 1, 2, 2]
-  private feedback = ""
+  private firstTry = 0
+  private missed = false
+  private correctLast = false
   private detail = 0
   private rate = 1
   private span = 1
@@ -425,7 +427,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     if (this.detail === 1 && ctx.selectedGroupId && !AnatomyCatalogService.isUnitId(ctx.selectedGroupId)) {
       labels[3] = es ? "Volver" : "Restore"
     }
-    let prompt = es ? "Pellizca un hueso o usa Bones" : "Pinch a bone or open Bones"
+    let prompt = es ? "Apunta y junta pulgar e índice" : "Aim and pinch thumb to index"
     if (ctx.regionId) prompt = AnatomyCatalogService.getRegionShortLabel(ctx.regionId) + (es ? " · Guía para estudiar" : " · Guide to study")
     if (ctx.selectedGroupId) {
       const canZoom = AnatomyCatalogService.isUnitId(ctx.selectedGroupId)
@@ -449,7 +451,17 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       const choices = this.quiz === 3 ? (es ? ["Frontal", "Axial", "Sagital"] : ["Frontal", "Axial", "Sagittal"]) :
         (es ? ["Húmero", "Radio", "Cúbito"] : ["Humerus", "Radius", "Ulna"])
       labels.splice(3, 3, ...(this.quiz === this.answers.length ? (es ? ["Guía", "Libre", "Repetir"] : ["Guide", "Free", "Retry"]) : choices))
-      prompt = this.feedback + questions[this.quiz]
+      const hints = es ? ["Entre hombro y codo", "Gira sobre el cúbito", "Forma la punta del codo", "Separa derecha e izquierda"] :
+        ["Between shoulder and elbow", "Rotates around the ulna", "Forms the elbow tip", "Divides left and right"]
+      if (this.quiz === this.answers.length) {
+        prompt = questions[this.quiz] + "\n" + (es ? "Al primer intento " : "First try ") + this.firstTry + "/4"
+      } else {
+        const progress = (this.quiz + 1) + "/4 · " + questions[this.quiz]
+        const help = this.missed ? (es ? "Reintenta · " : "Retry · ") + hints[this.quiz] :
+          this.correctLast ? (es ? "Correcto · Sigue abajo" : "Correct · Choose below") :
+          (es ? "Pellizca una opción abajo" : "Pinch an answer below")
+        prompt = progress + "\n" + help
+      }
     }
     this.dock.showStudy(labels, prompt)
   }
@@ -471,7 +483,6 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     }
     if (i === 2) {
       this.es = !this.es
-      this.feedback = ""
       this.applyCard(ctx)
     } else if (i === 1 && active) {
       this.route = []
@@ -483,14 +494,19 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     } else if (i === 1 || (i === 0 && (this.quiz >= 0 || (active && this.cursor + 1 === this.route.length)))) {
       this.route = []
       this.quiz = 0
-      this.feedback = ""
+      this.firstTry = 0
+      this.missed = this.correctLast = false
       sm.clearSelection()
       sm.setMode("side_by_side")
     } else if (this.quiz >= 0) {
       if (this.quiz < this.answers.length) {
         const correct = i - 3 === this.answers[this.quiz]
-        if (correct) this.quiz++
-        this.feedback = correct ? (this.es ? "Bien · " : "Yes · ") : (this.es ? "Reintenta · " : "Retry · ")
+        if (correct) {
+          if (!this.missed) this.firstTry++
+          this.quiz++
+        }
+        this.correctLast = correct
+        this.missed = !correct
       }
     } else if (i === 0) {
       if (!active) {
@@ -500,14 +516,8 @@ export class SpatialUIPresenter extends BaseScriptComponent {
         this.route = region === this.arms ? this.elbow : AnatomyCatalogService.getGroupsForRegion(region).map(g => g.groupId)
         this.cursor = 0
       } else this.cursor++
-      this.detail = 0
-      this.selection.setDetail(0)
-      const target = this.route[this.cursor]
-      if (target && sm.getContext().selectedGroupId !== target) sm.selectGroup(target)
-      if (target === this.elbow[2]) {
-        sm.selectMotion("mov_elbow_flexion_L")
-        sm.playMotion()
-      }
+      this.showLessonStep(sm)
+      return
     } else if (i === 3) {
       if (ctx.selectedGroupId) {
         this.detail = (this.detail + 1) % (AnatomyCatalogService.isUnitId(ctx.selectedGroupId) ? 3 : 2)
@@ -518,6 +528,19 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       if (i === 5) this.span = this.span === 1 ? 0.5 : 1
       this.articulation?.setPlayback(this.rate, this.span)
       this.applyCard(ctx)
+    }
+    this.renderStudy()
+  }
+
+  private showLessonStep(sm: ExperienceStateMachine): void {
+    this.detail = 0
+    this.selection.setDetail(0)
+    const target = this.route[this.cursor]
+    if (target && sm.getContext().selectedGroupId !== target) sm.selectGroup(target)
+    else this.applyCard(sm.getContext())
+    if (target === this.elbow[2]) {
+      sm.selectMotion("mov_elbow_flexion_L")
+      sm.playMotion()
     }
     this.renderStudy()
   }
@@ -598,6 +621,16 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   private buildNavView(ctx: Readonly<ExperienceContext>, id: string): CardNavView {
     const unit = AnatomyCatalogService.getUnit(id)
     if (!unit) return {prev: null, next: null, position: "", canSelectSet: false, canResetPose: ctx.posed}
+    if (this.route.length && this.route[this.cursor] === id) {
+      const count = this.route.length
+      return {
+        prev: this.route[(this.cursor + count - 1) % count],
+        next: this.route[(this.cursor + 1) % count],
+        position: (this.cursor + 1) + " / " + count,
+        canSelectSet: !!unit.setId,
+        canResetPose: ctx.posed
+      }
+    }
     const n = AnatomyCatalogService.neighbors(id)
     return {
       prev: n.prev,
@@ -683,6 +716,12 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       case "prev":
       case "next": {
         if (!id) return
+        if (this.route.length) {
+          const count = this.route.length
+          this.cursor = (this.cursor + count + (a.type === "prev" ? -1 : 1)) % count
+          this.showLessonStep(sm)
+          return
+        }
         const n = AnatomyCatalogService.neighbors(id)
         const target = a.type === "prev" ? n.prev : n.next
         if (target) sm.selectGroup(target)
@@ -722,11 +761,25 @@ export class SpatialUIPresenter extends BaseScriptComponent {
 
   // ---- Card placement -------------------------------------------------------------
 
+  private dockAtPlacement: vec3 | null = null
+  private cardHeight = 0
+
+  // Projected rectangle centres and combined half extents, in cm at card depth.
+  private cardOffset(side: number, gap: number, x: number, y: number, w: number, h: number): number {
+    const preferred = side * gap
+    if (Math.abs(y) >= h || Math.abs(x - preferred) >= w) return preferred
+    if (Math.abs(x + preferred) >= w) return -preferred
+    // Both sides blocked. Clear the nearer edge while preserving bone clearance.
+    return x > 0 ? Math.min(-gap, x - w) : Math.max(gap, x + w)
+  }
+
   private onUpdate(): void {
     if (!this.cardGroupId || !this.cardSex || !this.infoCard || !this.infoCard.isVisible()) return
     this.updateMotionReadout()
     const camPos = this.camera.getTransform().getWorldPosition()
-    if (this.cardPlacedFrom && camPos.distance(this.cardPlacedFrom) > REPLACE_CARD_MOVE_CM) {
+    const dockMoved = this.dockAtPlacement && this.dockAtPlacement.distance(this.dock.getWorldPose().position) > 1
+    if (dockMoved || this.cardHeight !== this.infoCard.getHeight() ||
+        (this.cardPlacedFrom && camPos.distance(this.cardPlacedFrom) > REPLACE_CARD_MOVE_CM)) {
       this.placeCard()
     } else {
       this.faceCamera()
@@ -752,24 +805,26 @@ export class SpatialUIPresenter extends BaseScriptComponent {
 
     const cardDist = Math.min(CARD_MAX_DIST, Math.max(CARD_MIN_DIST, dist - CARD_IN_FRONT_OF_BONE))
     const scale = Math.min(1.1, Math.max(0.5, cardDist / CARD_DESIGN_DIST))
-    let sign = this.outwardSign()
+    const sign = this.outwardSign()
     const boneHalfAtCard = (BONE_HALF_WIDTH * Math.min(cardDist, dist)) / dist
     const offset = (CARD_W / 2) * scale + CARD_SIDE_MARGIN + boneHalfAtCard
-    // Compare horizontal footprints at the card depth, including the dock replacement panels.
     const depth = Math.min(cardDist, dist)
-    const dock = this.dock.getWorldPose().position.sub(camPos)
+    this.dockAtPlacement = this.dock.getWorldPose().position
+    this.cardHeight = this.infoCard.getHeight()
+    const dock = this.dockAtPlacement.sub(camPos)
     const z = dir.dot(dock)
-    let shift = offset
+    let shift = sign * offset
     if (z > 1) {
-      const x = right.dot(dock) * depth / z
-      const margin = 21 * depth / z + CARD_W * scale / 2 + CARD_SIDE_MARGIN
-      if (Math.abs(x - sign * offset) < margin) {
-        if (sign * x > 0) sign *= -1
-        shift = Math.max(offset, sign * x + margin)
-      }
+      const ratio = depth / z
+      const x = right.dot(dock) * ratio
+      const y = right.cross(dir).dot(dock) * ratio
+      // Reserve the largest dock footprint, including Reset Pose and replacement panels.
+      const w = PANEL_W / 2 * ratio + CARD_W * scale / 2 + CARD_SIDE_MARGIN
+      const h = 20 * ratio + this.cardHeight * scale / 2 + CARD_SIDE_MARGIN
+      shift = this.cardOffset(sign, offset, x, y, w, h)
     }
-    this.cardSide = sign
-    const pos = camPos.add(dir.uniformScale(depth)).add(right.uniformScale(sign * shift))
+    this.cardSide = shift < 0 ? -1 : 1
+    const pos = camPos.add(dir.uniformScale(depth)).add(right.uniformScale(shift))
 
     const t = this.infoCard.cardRoot.getTransform()
     t.setWorldPosition(pos)

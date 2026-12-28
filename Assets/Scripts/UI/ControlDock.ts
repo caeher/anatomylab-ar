@@ -326,7 +326,8 @@ export class ControlDock extends BaseScriptComponent {
       const label = AnatomyCatalogService.getRegionShortLabel(ctx.regionId)
       text += ` · ${label}${ctx.filterStyle === "isolate" ? " (isolated)" : ""}`
     }
-    this.status.text = this.prompt ? text + "\n" + this.prompt : text
+    // A question and its hint occupy both lines and take priority over the view caption.
+    this.status.text = this.prompt.includes("\n") ? this.prompt : this.prompt ? text + "\n" + this.prompt : text
   }
 
   /** Shows Btn_ResetPose only while posed; the dock grows by one row. */

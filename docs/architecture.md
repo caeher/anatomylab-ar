@@ -2205,3 +2205,10 @@ NODE_PATH="$deps/node_modules" node tools/study-test.cjs
 ```
 
 La prueba ejecuta los callbacks reales de ControlDock, el presentador, el reductor, el catálogo y el ciclo de movimiento. Sustituye las API de Lens, UIKit, la visualización de tarjetas y las transformaciones por dobles de prueba. No valida renderizado, seguimiento, tiempos de cuadro ni interacción física.
+
+### 9.1 Segunda pasada de demostración
+
+- Tras colocar los modelos, apuntar y juntar pulgar e índice. En la guía, las flechas de la tarjeta recorren circularmente la región o los tres huesos del codo. Sigue avanza desde el panel y Prueba abre la evaluación tras el cúbito.
+- Probar una respuesta incorrecta en la primera pregunta y cambiar EN/ES. Debe mantenerse la misma pregunta con una pista en el idioma elegido. Resolver todo lo demás sin errores. La pantalla final debe distinguir 4/4 resueltas de 3/4 al primer intento. Repetir comienza desde cero. El resultado es local y no utiliza colores como única señal.
+- La tarjeta compara los rectángulos proyectados en ambos ejes. Si hay espacio vertical conserva el lado anatómico. Si hay conflicto prueba el lado opuesto y luego desplaza la tarjeta hasta despejar el panel. Recalcula al cambiar la altura de la tarjeta, desplazarse el dock más de 1 cm o moverse la cámara más de 15 cm. La prueba de rectángulos idealizados no cubre el campo visual del dispositivo ni la perspectiva de paneles oblicuos. Comprobar en Preview con Reset Pose visible y con Regions y Bones abiertos por separado.
+- Los materiales Normal, Dim y Selected tienen BlendMode Disabled y DepthWrite true. Se mantiene Dim opaco hasta poder ensayar un material translúcido compatible en Lens Studio y comprobar la ordenación de las superficies superpuestas.

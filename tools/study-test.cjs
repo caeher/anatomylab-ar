@@ -68,6 +68,11 @@ press(0)
 assert.equal(sm.getContext().selectedGroupId, "grp_arm_humerus_L")
 press(0)
 assert.equal(sm.getContext().selectedGroupId, "grp_arm_radius_L")
+assert.equal(ui.buildNavView(sm.getContext(), "grp_arm_radius_L").position, "2 / 3")
+ui.onCardAction({type:"prev"})
+assert.equal(sm.getContext().selectedGroupId, "grp_arm_humerus_L")
+ui.onCardAction({type:"next"})
+assert.equal(sm.getContext().selectedGroupId, "grp_arm_radius_L")
 press(0)
 assert.equal(sm.getContext().selectedGroupId, "grp_arm_ulna_L")
 assert.equal(sm.getContext().motion.playback, "playing")
@@ -85,12 +90,18 @@ for (let i = 0; i < 300; i++) {
 }
 press(0)
 press(4)
-assert.match(dock.status.text, /Reintenta/)
+assert.match(dock.status.text, /Reintenta.*hombro/)
+press(2)
+assert.match(dock.status.text, /Retry.*shoulder/)
+press(2)
 press(3)
 press(4)
 press(5)
 press(5)
-assert.match(dock.status.text, /4\/4/)
+assert.match(dock.status.text, /4\/4.*\nAl primer intento 3\/4/)
+press(0)
+for (const answer of [3,4,5,5]) press(answer)
+assert.match(dock.status.text, /Al primer intento 4\/4/)
 press(1)
 for (const region of catalog.getRegions()) {
   sm.setRegionFilter(region.id, "dim")
@@ -142,3 +153,20 @@ assert.equal(peer.shown, true)
 assert.equal(t.getLocalScale().x, 1)
 assert.equal(t.getLocalPosition().x, 5)
 console.log("PASS isolation, anchor-preserving enlargement, restoration")
+
+// Verify projected card clearance on both sides, including the centred obstruction.
+let placements = 0
+for (const side of [-1,1]) {
+  for (let x = -80; x <= 80; x += 2) {
+    for (const y of [-50,-35,-1,0,1,35,50]) {
+      for (const w of [18,35,55]) {
+        const shift = ui.cardOffset(side, 24, x, y, w, 35)
+        assert.ok(Math.abs(shift) >= 24)
+        assert.ok(Math.abs(y) >= 35 || Math.abs(shift - x) >= w)
+        if (Math.abs(y) >= 35 || Math.abs(side * 24 - x) >= w) assert.equal(shift, side * 24)
+        placements++
+      }
+    }
+  }
+}
+console.log("PASS", placements, "projected layouts, guide arrows, bilingual hints and first-try scoring")
