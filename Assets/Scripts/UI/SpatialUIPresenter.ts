@@ -134,6 +134,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       print(`[SpatialUIPresenter] ERROR: missing inputs: ${missing.join(", ")}`)
       return
     }
+    this.selection.onStudyPick = id => this.identify(id)
     this.dock.onStudy = i => this.studyPress(i)
     this.renderStudy()
     this.buildRegionsPanel()
@@ -413,6 +414,36 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   private readonly arms = "region_04_shoulder_arms"
   private readonly elbow = ["grp_arm_humerus_L", "grp_arm_radius_L", "grp_arm_ulna_L"]
 
+  private readonly forearm = ["grp_arm_humerus_L", "grp_arm_ulna_L", "grp_arm_radius_L"]
+  private rotationLesson = false
+  private menu = false
+  private completed = new Set<string>()
+  private targets: string[] = []
+  private errors = new Set<string>()
+  private found = 0
+  private lastHit = ""
+
+  private identify(id: string): boolean {
+    if (!this.targets.length) return false
+    const target = this.targets[this.found]
+    if (!target) return true
+    this.lastHit = id
+    if (id === target) this.found++
+    else this.errors.add(target)
+    this.renderStudy()
+    return true
+  }
+
+  private startPractice(ids: string[]): void {
+    this.stateMachine?.setRegionFilter(null, "dim")
+    this.targets = ids
+    this.errors.clear()
+    this.found = 0
+    this.lastHit = ""
+    this.menu = false
+    this.renderStudy()
+  }
+
   private renderStudy(): void {
     const ctx = this.stateMachine?.getContext()
     if (!ctx) return
@@ -430,6 +461,31 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     if (this.detail === 1 && ctx.selectedGroupId && !AnatomyCatalogService.isUnitId(ctx.selectedGroupId)) {
       labels[3] = es ? "Volver" : "Restore"
     }
+    if (!ctx.selectedGroupId && this.quiz < 0) labels[3] = es ? "Lecciones" : "Lessons"
+    if (this.menu || this.targets.length) {
+      const exit = es ? "Libre" : "Free"
+      const lang = es ? "EN" : "ES"
+      if (this.menu) {
+        const names = es ? ["Codo", "Rodilla", "Giro"] : ["Elbow", "Knee", "Rotation"]
+        this.dock.showStudy([es ? "Busca 3D" : "Find 3D", exit, lang, ...names],
+          (es ? "Pruebas completas " : "Quizzes completed ") + this.completed.size + "/3\n" +
+          (es ? "Elige una guía o Busca 3D" : "Choose a guide or Find 3D"))
+        return
+      }
+      const total = this.targets.length
+      const current = this.targets[this.found]
+      const name = (id: string) => AnatomyCatalogService.getUnit(id)?.name[es ? "es" : "en"] ?? ""
+      const retry = this.errors.size ? (es ? "Repasar" : "Review") : (es ? "Repetir" : "Repeat")
+      const hit = this.lastHit === this.targets[this.found - 1]
+      const feedback = !this.lastHit ? (es ? "Pellizca en el modelo" : "Pinch on the model") :
+        hit ? (es ? "Correcto" : "Correct") : (es ? "Elegiste " : "Picked ") + name(this.lastHit)
+      const text = current ? (this.found + 1) + "/" + total + " · " + name(current) + "\n" + feedback :
+        total + "/" + total + (es ? " · Completado" : " · Complete") + "\n" +
+        (es ? "Al primer intento " : "First try ") + (total - this.errors.size) + "/" + total
+      this.dock.showStudy([es ? "Menú" : "Menu", exit, lang, es ? "Reiniciar" : "Restart",
+        es ? "Codo" : "Elbow", current ? (es ? "Rodilla" : "Knee") : retry], text)
+      return
+    }
     let prompt = es ? "Apunta y junta pulgar e índice" : "Aim and pinch thumb to index"
     if (ctx.regionId) prompt = AnatomyCatalogService.getRegionShortLabel(ctx.regionId) + (es ? " · Guía para estudiar" : " · Guide to study")
     if (ctx.selectedGroupId) {
@@ -437,16 +493,18 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       prompt = canZoom ? (es ? "Aislar > 2x" : "Focus > 2x") : (es ? "Aislar grupo" : "Focus group")
       if (ctx.motion.movementId) prompt += es ? " · Play para mover" : " · Play for motion"
     }
-    if (guided && this.route !== this.elbow && this.route !== this.knee && this.cursor + 1 === this.route.length) {
+    if (guided && this.route !== this.forearm && this.route !== this.elbow && this.route !== this.knee && this.cursor + 1 === this.route.length) {
       labels[0] = es ? "Codo" : "Elbow"
     }
     if (guided) {
-      const hints = knee ? (es ? ["Fémur · muslo", "Rótula · mejora la palanca", "Tibia · observa la rótula"] :
+      const hints = this.rotationLesson ? (es ?
+        ["Húmero · brazo", "Cúbito · lado del meñique", "Radio · observa el giro"] :
+        ["Humerus · upper arm", "Ulna · little finger side", "Radius · watch rotation"]) : knee ? (es ? ["Fémur · muslo", "Rótula · mejora la palanca", "Tibia · observa la rótula"] :
         ["Femur · thigh", "Patella · improves leverage", "Tibia · watch the kneecap"]) : es ? ["Húmero · brazo", "Radio · lado del pulgar", "Cúbito · observa la flexión"] :
         ["Humerus · upper arm", "Radius · thumb side", "Ulna · watch flexion"]
       const unit = AnatomyCatalogService.getUnit(this.route[this.cursor])
       prompt = (this.cursor + 1) + "/" + this.route.length + " · " +
-        (this.route === this.elbow || knee ? hints[this.cursor] : unit?.name[es ? "es" : "en"] ?? "")
+        (this.rotationLesson || this.route === this.elbow || knee ? hints[this.cursor] : unit?.name[es ? "es" : "en"] ?? "")
     }
     if (this.quiz >= 0) {
       labels[0] = this.quiz === this.answers.length ? (es ? "Repetir" : "Retry") : (es ? "Reiniciar" : "Restart")
@@ -457,7 +515,13 @@ export class SpatialUIPresenter extends BaseScriptComponent {
           ["¿Hueso del muslo?", "¿Mejora la palanca?", "¿Soporta más peso en la pierna?", "¿Plano de flexión de rodilla?"] :
           ["Thigh bone?", "Improves muscle leverage?", "Main load-bearing shin bone?", "Knee flexion plane?"]))
       }
-      const choices = this.quiz === 3 ? (es ? ["Frontal", "Axial", "Sagital"] : ["Frontal", "Axial", "Sagittal"]) :
+      if (this.rotationLesson) {
+        questions[1] = es ? "¿Qué hueso gira sobre el cúbito?" : "Which bone rotates about the ulna?"
+        questions[3] = es ? "¿Qué eje sigue el giro?" : "Forearm rotation axis?"
+      }
+      const choices = this.quiz === 3 && this.rotationLesson ?
+        (es ? ["Ant-post", "Lateral", "Largo"] : ["Front-back", "Side-side", "Long"]) :
+        this.quiz === 3 ? (es ? ["Frontal", "Axial", "Sagital"] : ["Frontal", "Axial", "Sagittal"]) :
         knee ? (es ? ["Fémur", "Rótula", "Tibia"] : ["Femur", "Patella", "Tibia"]) :
         (es ? ["Húmero", "Radio", "Cúbito"] : ["Humerus", "Radius", "Ulna"])
       labels.splice(3, 3, ...(this.quiz === this.answers.length ? (es ? ["Guía", "Libre", "Repetir"] : ["Guide", "Free", "Retry"]) : choices))
@@ -467,6 +531,10 @@ export class SpatialUIPresenter extends BaseScriptComponent {
         hints.splice(0, 3, ...(es ?
           ["De la cadera a la rodilla", "Delante de la rodilla", "Entre rodilla y tobillo"] :
           ["From hip to knee", "In front of the knee", "Between knee and ankle"]))
+      }
+      if (this.rotationLesson) {
+        hints[1] = es ? "Del lado del pulgar" : "Thumb side"
+        hints[3] = es ? "Del codo a la muñeca" : "From elbow to wrist"
       }
       if (this.quiz === this.answers.length) {
         prompt = questions[this.quiz] + "\n" + (es ? "Al primer intento " : "First try ") + this.firstTry + "/4"
@@ -485,13 +553,40 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     const sm = this.stateMachine
     if (!sm || !sm.isPlaced()) return
     const ctx = sm.getContext()
+    if ((this.menu || this.targets.length) && i !== 2) {
+      const practice = this.targets.length > 0
+      if (practice && i === 5 && this.found === this.targets.length) {
+        this.startPractice(this.errors.size ? Array.from(this.errors) : this.targets)
+        return
+      }
+      if ((!practice && i === 0) || (practice && i === 3)) {
+        this.startPractice([...this.elbow, ...this.knee])
+        return
+      }
+      this.targets = []
+      this.menu = practice && i === 0
+      if (i >= 3) {
+        const choice = practice ? i - 1 : i
+        sm.setRegionFilter(choice === 4 ? this.legs : this.arms, "dim")
+        this.rotationLesson = choice === 5
+        this.studyPress(0)
+        return
+      }
+      this.renderStudy()
+      return
+    }
+    if (i === 3 && !ctx.selectedGroupId && this.quiz < 0) {
+      this.menu = true
+      this.renderStudy()
+      return
+    }
     if (this.quiz === this.answers.length && i >= 3) {
       this.quiz = i === 3 ? -1 : this.quiz
       if (i === 3) sm.setRegionFilter(ctx.regionId === this.legs ? this.legs : this.arms, "dim")
       i = i === 4 ? 1 : 0
     }
     const active = this.route.length > 0 || this.quiz >= 0
-    if (i === 0 && this.route.length && this.route !== this.elbow && this.route !== this.knee && this.cursor + 1 === this.route.length) {
+    if (i === 0 && this.route.length && this.route !== this.forearm && this.route !== this.elbow && this.route !== this.knee && this.cursor + 1 === this.route.length) {
       sm.setRegionFilter(this.arms, "dim")
       this.studyPress(0)
       return
@@ -500,6 +595,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       this.es = !this.es
       this.applyCard(ctx)
     } else if (i === 1 && active) {
+      this.rotationLesson = false
       this.route = []
       this.quiz = -1
       this.detail = 0
@@ -519,6 +615,9 @@ export class SpatialUIPresenter extends BaseScriptComponent {
         if (correct) {
           if (!this.missed) this.firstTry++
           this.quiz++
+          if (this.quiz === this.answers.length) {
+            this.completed.add(this.rotationLesson ? "rotation" : ctx.regionId === this.legs ? "knee" : "elbow")
+          }
         }
         this.correctLast = correct
         this.missed = !correct
@@ -528,7 +627,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
         const region = ctx.regionId ?? this.arms
         sm.setMode("side_by_side")
         sm.setRegionFilter(region, "dim")
-        this.route = region === this.arms ? this.elbow : region === this.legs ? this.knee : AnatomyCatalogService.getGroupsForRegion(region).map(g => g.groupId)
+        this.route = this.rotationLesson ? this.forearm : region === this.arms ? this.elbow : region === this.legs ? this.knee : AnatomyCatalogService.getGroupsForRegion(region).map(g => g.groupId)
         this.cursor = 0
       } else this.cursor++
       this.showLessonStep(sm)
@@ -553,7 +652,10 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     const target = this.route[this.cursor]
     if (target && sm.getContext().selectedGroupId !== target) sm.selectGroup(target)
     else this.applyCard(sm.getContext())
-    if (target === this.elbow[2] || target === this.knee[2]) {
+    if (this.rotationLesson && target === this.forearm[2]) {
+      sm.selectMotion("mov_forearm_pronation_L")
+      sm.playMotion()
+    } else if (!this.rotationLesson && (target === this.elbow[2] || target === this.knee[2])) {
       sm.selectMotion(target === this.knee[2] ? "mov_knee_flexion_L" : "mov_elbow_flexion_L")
       sm.playMotion()
     }
@@ -562,9 +664,15 @@ export class SpatialUIPresenter extends BaseScriptComponent {
 
   private onStateChange(change: StateChange): void {
     const ctx = change.context
+    if (!ctx.placed || change.command.type === "SET_REGION" || change.command.type === "SELECT_GROUP") {
+      this.menu = false
+      this.targets = []
+    }
+    if (change.command.type === "RESET") this.completed.clear()
     if (!ctx.placed || change.command.type === "SET_REGION" ||
         (change.command.type === "SELECT_GROUP" && ctx.selectedGroupId !== this.route[this.cursor]) ||
         (change.command.type === "CLEAR_SELECTION" && this.route.length)) {
+      this.rotationLesson = false
       this.route = []
       this.quiz = -1
     }
@@ -680,7 +788,9 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       ]
     }
     const joint = m.jointId ? AnatomyCatalogService.getJoint(m.jointId) : null
-    const sub = active.startsWith("mov_knee_flexion_")
+    const sub = active.startsWith("mov_forearm_pronation_")
+      ? (this.es ? "Eje longitudinal · radio y cúbito" : "Long axis · radius and ulna")
+      : active.startsWith("mov_knee_flexion_")
       ? (this.es ? "Eje ML · sagital · tibia + rótula" : "ML axis · sagittal · tibia + patella")
       : active.startsWith("mov_elbow_flexion_")
       ? (this.es ? "Eje ML · sagital · radio + cúbito" : "ML axis · sagittal · radius + ulna")
@@ -701,6 +811,11 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   private motionReadout(m: MovementRecord): string {
     const joint = m.jointId ? AnatomyCatalogService.getJoint(m.jointId) : null
     const v = this.articulation ? this.articulation.getEffectiveValue(m.movementId) : 0
+    if (m.movementId.startsWith("mov_forearm_pronation_")) {
+      const a = Math.round(v + m.anatomicalAtRest)
+      const label = a === 0 ? "Neutral" : a > 0 ? (this.es ? "Pronación" : "Pronation") : (this.es ? "Supinación" : "Supination")
+      return label + " " + Math.abs(a) + "° · " + m.defaultSpeed * this.rate + "°/s"
+    }
     const knee = m.movementId.startsWith("mov_knee_flexion_")
     if (knee || m.movementId.startsWith("mov_elbow_flexion_")) {
       const angle = Math.round(v + m.anatomicalAtRest)

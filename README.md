@@ -11,6 +11,12 @@ Explore two life-size skeletons side by side in a Lens Studio spatial experience
 5. For the **knee**, choose **Regions → Legs → Done → Guide**. Follow femur, patella and tibia. Watch the kneecap during flexion. The card reports model angle, playback range and average speed. Try the knee quiz and replay the guide.
 6. In free exploration, use **Bones** for small or occluded units. **Focus → 2x → Restore** isolates, enlarges and restores an individual selection. Groups skip enlargement. Restore before comparing sizes. **Reset** returns to floor placement.
 
+## Choose a lesson or practise on the model
+
+Close any open card and choose **Lessons**. The menu counts distinct quizzes completed since Reset. Choose Elbow, Knee or Rotation. For Rotation, follow the humerus, ulna and radius. Watch the radius rotate around the ulna. In the full arc the readout moves from 80° of supination through neutral to 80° of pronation. The values describe the model. Use Quiz to test the longitudinal axis and bone relationships.
+
+Choose **Lessons → Find 3D** for six left-sided targets. Use the skeleton’s own left, even when it faces you. Pinch a bone on either model. A miss names the bone you picked and keeps the same target. Switch views or language without losing your place. After the sixth target, **Review** repeats just the ones you missed. A perfect round offers **Repeat**. Use Menu to return to lessons or Free to restore normal selection. Picking a part from Bones returns to exploration. Progress stays in memory.
+
 ## Verification
 
 Offline checks run with Python 3, Node 22+ and TypeScript 5.7.3 available to Node. For an existing external TypeScript installation, set NODE_PATH to its node_modules directory.
@@ -22,7 +28,7 @@ node tools/study-test.cjs
 
 These checks exercise asset structure, dock callbacks with simulated UIKit, guide and quiz logic, pose calculations and projected panel geometry. They cannot verify Lens compilation, device tracking, display clipping or physical gestures.
 
-**Pending editor checks** — Run the scenarios registered in `Assets/Scripts/Testing/Leaf/AnatomyLabScenarioIndex.ts` in LEAF. Check `t8_articulation` for synchronized elbow motion, a wrong answer, EN to ES switching, 4/4 completion with 3/4 first try and restart. Manually replay the knee flow above. Check both edges of the display while walking, opening panels and looking down at the knee. Confirm text remains readable and controls reachable. See [technical notes](docs/architecture.md#9-aprendizaje-local-y-verificación-de-la-rama-learningelbow) for the test procedure.
+**Pending editor checks** — Run the scenarios registered in `Assets/Scripts/Testing/Leaf/AnatomyLabScenarioIndex.ts` in LEAF. Check `t8_articulation` for synchronized elbow motion, a wrong answer, EN to ES switching, 4/4 completion with 3/4 first try and restart. The same scenario also attempts a wrong model hit and a correct hit on the other skeleton. Manually replay the knee and rotation flows above. Check both edges of the display while walking, opening panels and looking down at the knee. Confirm text remains readable and controls reachable. See [technical notes](docs/architecture.md#9-aprendizaje-local-y-verificación-de-la-rama-learningelbow) for the test procedure.
 
 ## Scope and credits
 

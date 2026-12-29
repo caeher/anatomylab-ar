@@ -223,6 +223,15 @@ export class BiomechanicalArticulationScenario extends Scenario {
     await t.press("StudyButton1")
     await t.press("Btn_ResetPose")
     await t.waitFor("free exploration at rest", x => !x.posed && !x.activeRegionId)
+    await t.press("StudyButton3")
+    await t.waitFor("session progress", x => x.studyText.includes("1/3"))
+    await t.press("StudyButton0")
+    await t.waitFor("identify left humerus", x => x.studyText.includes("1/6"))
+    await t.pinchGroup(ULNA_L, "male")
+    await t.waitFor("wrong bone keeps target", x => x.studyText.includes("Picked") && x.studyText.includes("1/6"))
+    await t.pinchGroup("grp_arm_humerus_L", "female")
+    await t.waitFor("correct on other model", x => x.studyText.includes("2/6") && x.visibleCardCount === 0)
+    await t.press("StudyButton1")
     t.log("RESULT", t.summary())
   }
 

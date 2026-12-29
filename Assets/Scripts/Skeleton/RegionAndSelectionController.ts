@@ -552,8 +552,12 @@ export class RegionAndSelectionController extends BaseScriptComponent {
 
   // ---- Input ----------------------------------------------------------------------
 
+  // Only direct model hits can answer an identification challenge.
+  onStudyPick: (id: string) => boolean = () => false
+
   private onGroupPicked(n: GroupNode): void {
     if (!this.stateMachine || !n.interactive || !n.node.isEnabledInHierarchy) return
+    if (this.onStudyPick(n.groupId)) return
     this.lastPickedSex = n.sex
     print(`[RegionAndSelection] picked ${n.root.name}/${n.groupId}`)
     this.stateMachine.selectGroup(n.groupId)

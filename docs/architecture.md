@@ -2219,3 +2219,11 @@ La prueba ejecuta los callbacks reales de ControlDock, el presentador, el reduct
 Regions → Legs → Done → Guide inicia el recorrido izquierdo por fémur, rótula y tibia. En el tercer paso se activa mov_knee_flexion_L con las curvas existentes de rodilla y rótula. La prueba de esta región evalúa muslo, palanca muscular, carga y plano sagital. Guide desde el resultado conserva la región. Otras regiones mantienen su recorrido de catálogo y Arms conserva la lección de codo.
 
 La tarjeta intenta acercarse al centro de la mirada si su lado habitual la alejaría del eje visual. El cálculo es heurístico. El panel se sitúa 24 cm a la izquierda y 25 cm por debajo de la referencia del usuario. Verificar los bordes y la lectura de las dos líneas en Preview. TestHooks expone studyText de solo lectura para que t8_articulation compruebe lo mostrado tras pulsar los botones reales. La prueba offline no ejecuta LEAF.
+
+### 9.3 Lecciones y práctica de identificación
+
+Sin tarjeta, Lecciones ocupa el botón de aislamiento. Ofrece Codo, Rodilla, Giro y Busca 3D. Giro comparte Arms con Codo y selecciona húmero, cúbito y radio izquierdos. En el último paso activa mov_forearm_pronation_L. La lectura suma −80° de reposo al valor efectivo (0–160° del catálogo). El signo negativo indica supinación. Los extremos mostrados son ilustrativos.
+
+RegionAndSelectionController ofrece cada acierto de interacción al presentador antes de cambiar la selección. En Busca 3D solo cuentan los impactos directos en unidades interactivas. Cada respuesta se compara con el identificador lateralizado, independientemente del modelo. Un conjunto de errores evita duplicados al repasar. Cambiar de vista o idioma conserva el ejercicio. Seleccionar otra región o una unidad desde Bones sale de la práctica. Reset borra los cuestionarios completados y la ronda actual. No hay persistencia externa.
+
+En Preview, comprobar manualmente que el panel deja ver los objetivos inferiores y que los colisionadores permiten distinguir radio y cúbito. Ejecutar t8_articulation desde una sesión nueva. La prueba offline simula el impacto y no mide la precisión del gesto.
