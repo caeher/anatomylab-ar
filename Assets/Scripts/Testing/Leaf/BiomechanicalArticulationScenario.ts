@@ -231,6 +231,8 @@ export class BiomechanicalArticulationScenario extends Scenario {
     await t.waitFor("wrong bone keeps target", x => x.studyText.includes("Picked") && x.studyText.includes("1/6"))
     await t.pinchGroup("grp_arm_humerus_L", "female")
     await t.waitFor("correct on other model", x => x.studyText.includes("2/6") && x.visibleCardCount === 0)
+    await t.pinchGroup("grp_arm_humerus_L", "female")
+    await t.waitFor("repeated humerus misses radius", x => x.studyText.includes("2/6") && x.studyText.includes("Picked Humerus"))
     await t.press("StudyButton1")
     t.log("RESULT", t.summary())
   }

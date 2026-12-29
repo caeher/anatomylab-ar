@@ -422,13 +422,15 @@ export class SpatialUIPresenter extends BaseScriptComponent {
   private errors = new Set<string>()
   private found = 0
   private lastHit = ""
+  private lastHitCorrect = false
 
   private identify(id: string): boolean {
     if (!this.targets.length) return false
     const target = this.targets[this.found]
     if (!target) return true
     this.lastHit = id
-    if (id === target) this.found++
+    this.lastHitCorrect = id === target
+    if (this.lastHitCorrect) this.found++
     else this.errors.add(target)
     this.renderStudy()
     return true
@@ -440,6 +442,7 @@ export class SpatialUIPresenter extends BaseScriptComponent {
     this.errors.clear()
     this.found = 0
     this.lastHit = ""
+    this.lastHitCorrect = false
     this.menu = false
     this.renderStudy()
   }
@@ -476,9 +479,8 @@ export class SpatialUIPresenter extends BaseScriptComponent {
       const current = this.targets[this.found]
       const name = (id: string) => AnatomyCatalogService.getUnit(id)?.name[es ? "es" : "en"] ?? ""
       const retry = this.errors.size ? (es ? "Repasar" : "Review") : (es ? "Repetir" : "Repeat")
-      const hit = this.lastHit === this.targets[this.found - 1]
       const feedback = !this.lastHit ? (es ? "Pellizca en el modelo" : "Pinch on the model") :
-        hit ? (es ? "Correcto" : "Correct") : (es ? "Elegiste " : "Picked ") + name(this.lastHit)
+        this.lastHitCorrect ? (es ? "Correcto" : "Correct") : (es ? "Elegiste " : "Picked ") + name(this.lastHit)
       const text = current ? (this.found + 1) + "/" + total + " · " + name(current) + "\n" + feedback :
         total + "/" + total + (es ? " · Completado" : " · Complete") + "\n" +
         (es ? "Al primer intento " : "First try ") + (total - this.errors.size) + "/" + total
